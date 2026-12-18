@@ -1,4 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap");
+@font-face{font-family:Overpass;font-style:normal;font-weight:400;font-display:swap;src:url("fonts/overpass-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Overpass;font-style:normal;font-weight:600;font-display:swap;src:url("fonts/overpass-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:Overpass;font-style:normal;font-weight:800;font-display:swap;src:url("fonts/overpass-latin-800-normal.woff2") format("woff2")}
 :root{color-scheme:dark;--bg:#0f1419;--bg2:#161d25;--line:#26313c;--ink:#eef3f5;--mut:#9aa8b4;--soft:#cdd7de;--acc:#ff6a2b;--on-acc:#1a0a00;--ice:#bfe3ee;--blue:#5aa9ff;--navbg:#0f1419ee;--barbg:#0f1419f5;--hover:#3b4a59;--pink:#ffb3c6;--warnbg:#2a1408;--warnline:#6b3215;--sosbg:#2a1418;--sosline:#5a2a30;--sl0:#e9edf1;--shadow:none}
 /* thème clair : suit le téléphone, sauf choix manuel (bouton ☀/☾) */
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f2f6f9;--bg2:#ffffff;--line:#d8e1e9;--ink:#0f1e2b;--mut:#566778;--soft:#2f3f4d;--acc:#e8561c;--on-acc:#ffffff;--ice:#1a5f9e;--blue:#3b82d6;--navbg:#f2f6f9eb;--barbg:#ffffffef;--hover:#a9bccc;--pink:#c0264f;--warnbg:#fff2e6;--warnline:#f2c39c;--sosbg:#fff0f1;--sosline:#f3b6bd;--sl0:#c3ced8;--shadow:0 1px 2px #0f1e2b0d,0 4px 14px #0f1e2b0a}}

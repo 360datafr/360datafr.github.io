@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sources – 360 data</title>
 <meta name="claude:search" content="Page sources et avertissement de 360 data : d'où viennent les observations d'avalanches, le relief et les pentes, comment les chiffres sont calculés, et rappel que le site est informatif et ne sert pas à décider d'une sortie en montagne.">
@@ -31,6 +33,7 @@ dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:10px 24p
   <dt>Carte Station</dt><dd>Pistes : <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© contributeurs OpenStreetMap</a> (licence ODbL), relevé du 18 décembre 2026. Remontées : IGN BD TOPO. Fonds Plan et Photo : IGN (Géoplateforme). Ce n'est pas le plan officiel de la station : l'ouverture des pistes et remontées et les horaires sont sur le site officiel de la station. Les numéros du bouton Secours sont ceux de la régulation des secours des pistes de Saint-François-Longchamp et de Valmorel ; la position GPS reste sur le téléphone et n'est envoyée nulle part.</dd>
   <dt>Zones d'avalanche connues</dt><dd>Pour savoir où des avalanches sont passées depuis des décennies (enquêtes, témoignages, photos aériennes) : la <a href="https://map.avalanches.fr/?nom=clpa" target="_blank" rel="noopener">carte CLPA officielle sur avalanches.fr</a> (INRAE, ministère de la Transition écologique, ONF). Ses données ne sont pas reprises ici : c'est un complément, à consulter à côté.</dd>
   <dt>Bulletin d'avalanche</dt><dd><a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Météo-France, météo montagne</a>. Échelle européenne du risque : <a href="https://www.avalanches.org" target="_blank" rel="noopener">EAWS</a>.</dd>
+  <dt>Logiciels et vie privée</dt><dd>Cartes : Three.js (licence MIT) et Leaflet (licence BSD), police Overpass (licence SIL OFL), tous hébergés sur ce site : aucune visite n'est transmise à un service tiers, sans cookie ni mesure d'audience. Seuls les fonds Plan et Photo de la carte Station sont chargés depuis l'IGN. Météo et bulletin d'avalanche récupérés chaque heure par le site lui-même (Météo-France).</dd>
   <dt>Se former</dt><dd><a href="https://www.anena.org" target="_blank" rel="noopener">ANENA</a>, Association nationale pour l'étude de la neige et des avalanches.</dd>
  </dl>
 </div></section>
