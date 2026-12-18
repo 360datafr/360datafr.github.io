@@ -1,0 +1,28 @@
+name: Diagnostic Overpass (temporaire)
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/diag-overpass.yml"]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Tester les serveurs Overpass
+        run: |
+          python3 - <<'PY'
+          import time, json, urllib.request, urllib.parse
+          UA = {"User-Agent": "360data.fr carte des stations (contact via github.com/360datafr)"}
+          q = '[out:json][timeout:60];(way["aerialway"](45.40,6.36,45.45,6.42););out geom qt;'
+          for url in ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+                      "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]:
+              t = time.time()
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(), headers=UA), timeout=90) as r:
+                      n = len(json.loads(r.read())["elements"])
+                  print(url, "OK", n, "éléments en", round(time.time() - t, 1), "s", flush=True)
+              except Exception as e:
+                  print(url, "ERREUR", str(e)[:120], "après", round(time.time() - t, 1), "s", flush=True)
+          PY
