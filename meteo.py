@@ -9,6 +9,17 @@ MASSIF_VANOISE = 10
 os.makedirs("data", exist_ok=True)
 out = {"maj": datetime.now(timezone.utc).isoformat(timespec="minutes"), "bera": None, "vigilance": None, "erreurs": [], "info": {"longueur_cle": len(KEY)}}
 
+TOKEN = None
+def token():
+    """Si la clé est un identifiant d'application (client_id:secret en base64), on obtient un jeton d'une heure."""
+    global TOKEN
+    if TOKEN is None:
+        req = urllib.request.Request("https://portail-api.meteofrance.fr/token", data=b"grant_type=client_credentials",
+                                     headers={"Authorization": f"Basic {KEY}", "Content-Type": "application/x-www-form-urlencoded"})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            TOKEN = json.loads(r.read())["access_token"]
+    return TOKEN
+
 def get(url):
     # clé de type "API Key" (en-tête apikey) ; si refusée, essai en jeton OAuth2 (Bearer)
     last = None
@@ -21,7 +32,13 @@ def get(url):
             last = e
             if e.code not in (401, 403):
                 raise
-    raise last
+    try:
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token()}", "accept": "*/*"})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            out["info"]["mode"] = "identifiant d'application"
+            return r.read()
+    except urllib.error.HTTPError as e:
+        raise last if e.code in (401, 403) else e
 
 if not KEY:
     out["erreurs"].append("secret MF_API_KEY absent")
