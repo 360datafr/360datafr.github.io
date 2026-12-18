@@ -80,7 +80,24 @@
   ]
  },
  "manigod": {
-  "erreur": "Overpass : HTTP Error 502: Bad Gateway"
+  "pistes": 58,
+  "nommees": 37,
+  "remontees": 23,
+  "reperes": 30,
+  "bbox": [
+   45.84,
+   6.39,
+   45.885,
+   6.46
+  ],
+  "exemples": [
+   "Baby",
+   "Baby Chou",
+   "Belvédère",
+   "Blanchot",
+   "Chevrette",
+   "Chevreuil"
+  ]
  },
  "risoul": {
   "pistes": 83,
@@ -320,7 +337,24 @@
   ]
  },
  "chatel": {
-  "erreur": "Overpass : HTTP Error 502: Bad Gateway"
+  "pistes": 383,
+  "nommees": 71,
+  "remontees": 67,
+  "reperes": 215,
+  "bbox": [
+   46.2052,
+   6.755,
+   46.3146,
+   6.8815
+  ],
+  "exemples": [
+   "Ardent",
+   "Bambi",
+   "Barbossine",
+   "Bochasses",
+   "Bossons",
+   "Chalet Neuf 1"
+  ]
  },
  "flaine": {
   "pistes": 368,
@@ -623,7 +657,24 @@
   ]
  },
  "valcenis": {
-  "erreur": "Overpass : HTTP Error 502: Bad Gateway"
+  "pistes": 186,
+  "nommees": 60,
+  "remontees": 28,
+  "reperes": 83,
+  "bbox": [
+   45.2528,
+   6.8287,
+   45.2963,
+   6.9511
+  ],
+  "exemples": [
+   "Arcelle",
+   "Arcellins",
+   "Buffa",
+   "Colomba",
+   "Essarts",
+   "Féma"
+  ]
  },
  "valloire": {
   "pistes": 210,
@@ -866,7 +917,24 @@
   ]
  },
  "villard": {
-  "erreur": "Overpass : HTTP Error 504: Gateway Timeout"
+  "pistes": 180,
+  "nommees": 39,
+  "remontees": 28,
+  "reperes": 112,
+  "bbox": [
+   44.9999,
+   5.5176,
+   45.072,
+   5.5819
+  ],
+  "exemples": [
+   "Arolles",
+   "Bamby",
+   "Belvédère",
+   "Clos de la Balme",
+   "Crêtes",
+   "Côte 2000"
+  ]
  },
  "septlaux": {
   "pistes": 124,
