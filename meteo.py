@@ -1,6 +1,6 @@
 """Récupère le BERA Vanoise et la vigilance Savoie (API Météo-France) et écrit data/meteo.json.
 La clé vient du secret GitHub MF_API_KEY : elle n'est jamais écrite dans le dépôt."""
-import json, os, sys, urllib.request, urllib.error, xml.etree.ElementTree as ET
+import json, os, sys, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 KEYS = [k for k in (os.environ.get(n, "").strip().removeprefix("Bearer ").strip() for n in ("MF_API_KEY", "VI_API_KEY", "OB_API_KEY", "OBS_API_KEY")) if k]
@@ -179,24 +179,39 @@ try:
                     "couleur": COUL.get(int(dom.get("max_color_id", 1))), "phenomenes": ph})
 except Exception as e:
     out["erreurs"].append(f"vigilance stations : {e}")
+try:
+    AVANT = json.load(open("data/meteo.json")).get("stations", {})   # passage précédent : repli si une source ne répond pas
+except Exception:
+    AVANT = {}
 for f in sorted(os.listdir("data/stations")) if os.path.isdir("data/stations") else []:
     if not f.endswith(".json") or f == "rapport.json": continue
     st = json.load(open(f"data/stations/{f}")); sid = st["id"]; la, lo = st["centre"]; o = {"nom": st["nom"]}
-    try:
+    for essai in range(3):
+      try:
         u = (f"https://api.open-meteo.com/v1/forecast?latitude={la:.4f}&longitude={lo:.4f}&models=meteofrance_seamless&timezone=Europe%2FParis&forecast_days=3"
              "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
              "&daily=weather_code,temperature_2m_min,temperature_2m_max,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant")
         with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "360data.fr"}), timeout=40) as r:
             w = json.loads(r.read()); o["prevision"] = {"current": w.get("current"), "daily": w.get("daily"), "altitude": w.get("elevation")}
-    except Exception as e:
-        o["erreur_prevision"] = str(e)[:80]
+        o.pop("erreur_prevision", None); break
+      except Exception as e:
+        o["erreur_prevision"] = str(e)[:80]; time.sleep(4 * (essai + 1))
+    if "prevision" not in o and AVANT.get(sid, {}).get("prevision"):
+        o["prevision"] = AVANT[sid]["prevision"]; o["prevision_ancienne"] = True
     m = next(((c, n) for c, n, polys in massifs for poly in polys if poly and in_poly((lo, la), poly[0])), None)
     if m:
         o["massif"] = m[1]
         if m[0] not in bra_cache:
-            try: bra_cache[m[0]] = parse_bra(get(f"{BASE}/DPBRA/v1/massif/BRA?id-massif={m[0]}&format=xml"))
-            except Exception as e: bra_cache[m[0]] = {"erreur": str(e)[:80]}
+            for essai in range(3):
+                try:
+                    bra_cache[m[0]] = parse_bra(get(f"{BASE}/DPBRA/v1/massif/BRA?id-massif={m[0]}&format=xml")); break
+                except Exception as e:
+                    bra_cache[m[0]] = {"erreur": str(e)[:80]}; time.sleep(4 * (essai + 1))
         o["bera"] = bra_cache[m[0]]
+        if "erreur" in o["bera"]:
+            prev = AVANT.get(sid, {}).get("bera")
+            if prev and "erreur" not in prev: o["bera"] = dict(prev, ancien=True)
+            else: o.pop("bera")
     o["vigilance"] = {"departement": st["dep"], "jours": vig.get(st["dep"], [])}
     out["stations"][sid] = o
 
