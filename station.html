@@ -688,9 +688,10 @@ button,a.b{font:inherit;cursor:pointer}
 .seg button{border:0;background:none;color:var(--mut);padding:6px 9px;border-radius:8px;font-size:12.5px;font-weight:600}
 .seg button.on{background:var(--btn);color:var(--tx)}
 /* boutons flottants */
-#locate{position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:1000;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--pnl);color:var(--tx);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0007}
-#locate svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
-#locate.on{background:var(--gps);border-color:var(--gps)}
+#locate{position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:1000;height:54px;padding:0 20px 0 16px;border-radius:27px;border:0;background:#2f8cff;color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;font:inherit;font-size:16px;font-weight:800;box-shadow:0 6px 20px #2f8cff66,0 2px 8px #0005;cursor:pointer}
+#locate svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4}
+#locate.on{background:#1f6fe0}
+#locate.on svg circle:first-child{fill:#fff}
 #legBtn{position:fixed;left:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:1000;height:40px;padding:0 13px;border-radius:20px;border:1px solid var(--line);background:var(--pnl);color:var(--tx);font-size:13px;font-weight:600;box-shadow:0 4px 14px #0007}
 #legend{position:fixed;left:12px;bottom:calc(198px + env(safe-area-inset-bottom));z-index:1000;background:var(--pnl);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;display:none;min-width:180px}
 #legend.on{display:block}
@@ -855,10 +856,10 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
  <div style="color:var(--mut);font-size:12px;display:block;margin-top:6px">Touche une piste, une remontée ou n'importe quel endroit de la carte pour savoir où c'est.<br>Pistes, remontées et repères : OpenStreetMap (remontées de Saint-François : IGN BD TOPO).<br>Touche une remontée pour voir ses horaires habituels (relevés chaque semaine).<br>La carte ne dit pas si une piste ou une remontée est ouverte aujourd'hui : ouverture du jour sur le site officiel de la station (bouton « Pistes ouvertes &amp; horaires »).<br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
  <button id="offl" type="button">⬇ Garder cette station hors réseau</button>
 </div>
-<button id="locate" aria-label="Me localiser"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button>
+<button id="locate" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg><span>Me localiser</span></button>
 <div id="bottom">
  <button id="wx" aria-label="Météo et risque d'avalanche"></button>
- <div id="where">Touche <b>◎</b> pour te voir sur la carte.</div>
+ <div id="where">Touche <b>Me localiser</b> pour te voir sur la carte.</div>
  <div class="row">
   <button id="sos"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>SECOURS</button>
   <a id="open" class="b" href="https://stfrancois.labellemontagne.com/fr/ouverture-des-pistes/" target="_blank" rel="noopener">Pistes ouvertes &amp; horaires ↗</a>
@@ -1050,15 +1051,16 @@ function nearest(p){let bl=null,bld=1e9,bp=null,bpd=1e9;
  return {lift:bl,ld:bld,piste:bp,pd:bpd,sec:bl&&bl.sec?bl.sec:"sfl",inside:!!D.box&&D.box.pad(0.1).contains(p)&&Math.min(bld,bpd)<1500}}
 function nearTxt(n){const out=[];if(n.piste&&n.pd<250)out.push(`piste <b>${esc(n.piste.name)}</b> (${DNAME[n.piste.diff]||"?"}${n.pd>40?", à "+Math.round(n.pd)+" m":""})`);if(n.lift&&n.ld<600)out.push(`<b>${esc(n.lift.n||(LT[n.lift.ty]||["Remontée"])[0])}</b>${n.ld>40?" à "+Math.round(n.ld)+" m":""}`);return out.length?"Près de : "+out.join(" · "):"Loin des pistes et remontées connues"}
 // ---------- GPS
-let me=null,acc=null,last=null,watch=null,follow=true,firstFix=true;
+let me=null,acc=null,last=null,watch=null,follow=true,firstFix=true,zoomNext=false;
 function toast(t,ms){const e=$("#toast");e.innerHTML=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",ms||4000)}
 function geoErr(e){const m=!window.isSecureContext?"La position GPS ne marche qu'en <b>https</b> : ouvre https://360data.fr":e&&e.code==1?"Position refusée : autorise la localisation pour ce site dans les réglages du téléphone.":"Position introuvable pour l'instant (réseau ou GPS). Réessaie à découvert.";toast(m,6000);$("#pw").innerHTML=m.replace(/<[^>]+>/g,"");$("#locate").classList.remove("on")}
 function onPos(p,quiet){last=p;const ll=[p.coords.latitude,p.coords.longitude],a=p.coords.accuracy;
  if(!me){me=L.marker(ll,{icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000,interactive:false}).addTo(map);acc=L.circle(ll,{radius:a,color:"#2f8cff",weight:1,fillOpacity:.12,interactive:false}).addTo(map)}
  else{me.setLatLng(ll);acc.setLatLng(ll).setRadius(a)}
  const inBox=!!D.box&&D.box.pad(0.1).contains(ll);
- if(!quiet&&firstFix){firstFix=false;if(!inBox){const sid=STS.find(s=>s.id!=cur&&boxOf(s.id)&&boxOf(s.id).contains(ll));if(sid){toast("Tu es à <b>"+esc(sid.nom)+"</b> : je t'y emmène.",3500);loadStation(sid.id,{then:()=>map.setView(ll,15)});return}}}
- if(follow&&!quiet&&inBox)map.setView(ll,Math.max(map.getZoom(),15),{animate:true});
+ if(!quiet&&firstFix){firstFix=false;if(!inBox){const sid=STS.find(s=>s.id!=cur&&boxOf(s.id)&&boxOf(s.id).contains(ll));if(sid){toast("Tu es à <b>"+esc(sid.nom)+"</b> : je t'y emmène.",3500);zoomNext=false;loadStation(sid.id,{then:()=>map.setView(ll,16)});return}}}
+ if(zoomNext&&!quiet){zoomNext=false;if(inBox)map.flyTo(ll,17,{duration:.8});else toast("Tu es en dehors de la carte de <b>"+esc(SBY[cur].court)+"</b>. Tes coordonnées GPS sont affichées en bas.",5000)}
+ else if(follow&&!quiet&&inBox)map.setView(ll,Math.max(map.getZoom(),15),{animate:true});
  const n=nearest(ll);$("#where").innerHTML=`<span class="gps">GPS <b>${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}</b> <span style="color:var(--mut)">±${Math.round(a)} m · copier</span></span>`+(n.inside?nearTxt(n):"Tu es hors du domaine skiable affiché.");
  if($("#sheet").classList.contains("on"))fillSheet()}
 // cadres connus sans rien télécharger (pour reconnaître la station où l'on est)
@@ -1066,7 +1068,7 @@ const BOX={sfl:[45.39,6.33,45.50,6.47],flumet:[45.775,6.48,45.83,6.56],praz:[45.
 function boxOf(id){const b=BOX[id];return b?L.latLngBounds([b[0],b[1]],[b[2],b[3]]):null}
 function startGeo(){if(!navigator.geolocation){geoErr();return}if(!window.isSecureContext){geoErr();return}
  if(watch==null){watch=navigator.geolocation.watchPosition(p=>onPos(p),geoErr,{enableHighAccuracy:true,maximumAge:5000,timeout:20000});$("#locate").classList.add("on")}}
-$("#locate").onclick=()=>{follow=true;if(last){const ll=[last.coords.latitude,last.coords.longitude];if(D.box.pad(0.1).contains(ll))map.setView(ll,Math.max(map.getZoom(),15));else{firstFix=true;onPos(last)}}startGeo()};
+$("#locate").onclick=()=>{follow=true;zoomNext=true;if(last){const ll=[last.coords.latitude,last.coords.longitude];if(!D.box.pad(0.1).contains(ll))firstFix=true;onPos(last)}startGeo()};
 map.on("dragstart",()=>{follow=false});
 // ---------- secours
 const PH='<svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>';
@@ -1186,6 +1188,10 @@ let start=fromHash();let sid=start.id;if(!sid){try{sid=localStorage.getItem("st-
 if(!start.id&&start.pt){const s=STS.find(s=>boxOf(s.id).contains(start.pt));if(s)sid=s.id}
 loadStation(sid||"sfl",{then:()=>{if(start.pt){showShared(start.pt);start.pt=null}if(start.sos){start.sos=false;$("#sos").click()}}});
 addEventListener("hashchange",()=>{const h=fromHash();if(h.id&&h.id!=cur)loadStation(h.id,{then:()=>showShared(h.pt)});else showShared(h.pt);if(h.sos)$("#sos").click()});
+// position demandée dès l'ouverture : invite du téléphone si pas encore décidé, rappel des réglages si refusé
+(async()=>{if(!navigator.geolocation||!window.isSecureContext)return;let st="prompt";try{st=(await navigator.permissions.query({name:"geolocation"})).state}catch(e){}
+ if(st=="denied"){toast("La position est bloquée pour 360data.fr. Pour la réactiver : réglages du navigateur, site 360data.fr, Localisation, Autoriser. Puis touche <b>Me localiser</b>.",9000);return}
+ zoomNext=true;startGeo()})();
 // ---------- garder la station hors réseau (fond Plan IGN, zooms 12 à 16)
 function tilesFor(b){const out=[],tpl=layers.plan._url;const X=(lo,z)=>Math.floor((lo+180)/360*2**z),Y=(la,z)=>{const r=la*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z)};
  for(let z=12;z<=16;z++){const x0=X(b.getWest(),z),x1=X(b.getEast(),z),y0=Y(b.getNorth(),z),y1=Y(b.getSouth(),z);if(out.length+(x1-x0+1)*(y1-y0+1)>1800)break;for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)out.push(L.Util.template(tpl,{z,x,y}))}return out}
