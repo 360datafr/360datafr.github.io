@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-18T14:19+00:00",
+ "maj": "2026-12-18T14:25+00:00",
  "bera": {
   "massif": "Vanoise",
   "date": "2026-12-18T08:00:00",
@@ -15,20 +15,26 @@
   "accidentel": "quelques plaques dans la neige ventée, plutôt en versant froid.",
   "naturel": "petits départs linéaires sous le foehn / rares avalanches de glissement."
  },
- "vigilance": null,
- "erreurs": [
-  "vigilance : Expecting value: line 1 column 1 (char 0)"
- ],
+ "vigilance": {
+  "departement": "73",
+  "couleur": "jaune"
+ },
+ "erreurs": [],
  "info": {
-  "longueur_cle": 3062,
-  "points_dans_cle": 2,
-  "espaces_dans_cle": 0
+  "cles": 2,
+  "longueurs": [
+   3062,
+   3762
+  ]
  },
  "abonnements": {
   "BRA (avalanche)": 200,
-  "Vigilance": 403,
-  "Observations": 403,
-  "Paquet observations": 403
+  "Vigilance": 200,
+  "Observations": 200,
+  "Paquet observations": [
+   403,
+   403
+  ]
  },
  "prevision": {
   "current": {
