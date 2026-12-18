@@ -11,17 +11,19 @@ SERVEURS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.sy
 UA = {"User-Agent": "360data.fr carte des stations (contact via github.com/360datafr)"}
 MIN_PISTES = 4          # en dessous, on garde l'ancien fichier et on le signale dans le rapport
 MARGE_KM = 0.6          # marge autour des pistes trouvées
+BUDGET_S = float(os.environ.get("BUDGET_MIN", "55")) * 60   # au-delà, on s'arrête et on garde ce qui est fait
+T0 = time.time()
 
 def overpass(q):
     last = None
-    for essai in range(3):
+    for essai in range(2):
         for url in SERVEURS:
             try:
                 data = urllib.parse.urlencode({"data": q}).encode()
-                with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=UA), timeout=200) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=UA), timeout=110) as r:
                     return json.loads(r.read())["elements"]
             except Exception as ex:
-                last = ex; time.sleep(15 * (essai + 1))
+                last = ex; print("  Overpass", url.split("/")[2], str(ex)[:80], flush=True); time.sleep(10 * (essai + 1))
     raise last
 
 def requete(zone):
@@ -31,7 +33,7 @@ def requete(zone):
          'node["tourism"="alpine_hut"]', 'way["tourism"="alpine_hut"]',
          'node["tourism"="information"]["information"="office"]', 'way["tourism"="information"]["information"="office"]',
          'node["place"~"^(village|hamlet|town)$"]', 'node["mountain_pass"="yes"]', 'node["natural"="peak"]["name"]']
-    return "[out:json][timeout:180];(" + "".join(x + zone + ";" for x in q) + ");out geom qt;"
+    return "[out:json][timeout:100];(" + "".join(x + zone + ";" for x in q) + ");out geom qt;"
 
 def poi_kind(t):
     a = t.get("amenity")
@@ -58,13 +60,18 @@ try:
     rapport = json.load(open("data/stations/rapport.json", encoding="utf-8"))
 except Exception:
     rapport = {}
-for cfg in CAT:
+# d'abord les stations qui n'ont pas encore de carte
+for cfg in sorted(CAT, key=lambda c: os.path.exists(f"data/stations/{c['id']}.json")):
     sid = cfg["id"]
     if seul and sid not in seul: continue
+    if time.time() - T0 > BUDGET_S:
+        print(sid, "reporté au prochain passage (temps écoulé)", flush=True); continue
     if "bbox" in cfg:
-        s, w, n, e = cfg["bbox"]; zone = f"({s},{w},{n},{e})"
+        s, w, n, e = cfg["bbox"]
     else:
-        la, lo = cfg["centre"]; zone = f"(around:{int(cfg['rayon_km'] * 1000)},{la},{lo})"
+        la, lo = cfg["centre"]; dl = cfg["rayon_km"] / 111.2; dg = dl / math.cos(math.radians(la))
+        s, w, n, e = round(la - dl, 4), round(lo - dg, 4), round(la + dl, 4), round(lo + dg, 4)
+    zone = f"({s},{w},{n},{e})"
     try:
         els = overpass(requete(zone))
     except Exception as ex:
@@ -108,7 +115,7 @@ for cfg in CAT:
     noms = sorted({x[0] for x in L if x[0]})
     rapport[sid] = {"pistes": len(P), "nommees": len({p[0] for p in P if p[0]}), "remontees": len(L), "reperes": len(POI),
                     "bbox": bbox, "exemples": noms[:6]}
-    print(sid, json.dumps(rapport[sid], ensure_ascii=False))
+    print(sid, json.dumps(rapport[sid], ensure_ascii=False), flush=True)
     time.sleep(8)
 rapport = {c["id"]: rapport[c["id"]] for c in CAT if c["id"] in rapport}
 json.dump(rapport, open("data/stations/rapport.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

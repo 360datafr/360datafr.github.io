@@ -23,6 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python outils/stations.py
+        continue-on-error: true
       - name: Météo des stations (nouvelles stations comprises)
         env:
           MF_API_KEY: ${{ secrets.MF_API_KEY }}
@@ -30,6 +31,7 @@ jobs:
           OB_API_KEY: ${{ secrets.OB_API_KEY }}
           OBS_API_KEY: ${{ secrets.OBS_API_KEY }}
         run: python meteo.py
+        continue-on-error: true
       - name: Enregistrer
         run: |
           git config user.name "360data-robot"
