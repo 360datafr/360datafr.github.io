@@ -2,7 +2,7 @@
    Pages et données : réseau d'abord, copie gardée sinon.
    Bibliothèques, polices, images : copie gardée d'abord.
    Fonds de carte IGN : copie gardée d'abord, jusqu'à MAXT tuiles. */
-const V = "360data-v1";
+const V = "360data-v2";
 const CORE = "core-" + V, TILES = "tuiles-v1", MAXT = 4000;
 const SHELL = ["./", "index.html", "station.html", "carte.html", "comprendre.html", "chiffres.html", "sources.html",
   "style.css", "hero.jpg", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
@@ -63,8 +63,9 @@ self.addEventListener("fetch", e => {
   const u = new URL(req.url);
   if (u.hostname == "data.geopf.fr" && u.searchParams.get("REQUEST") == "GetTile") { e.respondWith(tile(req)); return; }
   if (u.origin != location.origin) return;
-  if (req.mode == "navigate" || u.pathname.endsWith(".html") || u.pathname.endsWith(".json") || u.pathname.endsWith("/")) { e.respondWith(networkFirst(req)); return; }
-  e.respondWith(cacheFirst(req));
+  // bibliothèques, polices et icônes ne changent pas : copie gardée d'abord ; tout le reste : réseau d'abord
+  if (/\/(vendor|fonts|icons)\//.test(u.pathname)) { e.respondWith(cacheFirst(req)); return; }
+  e.respondWith(networkFirst(req));
 });
 
 /* Préchargement d'une station pour le hors réseau : la page envoie la liste des tuiles. */
