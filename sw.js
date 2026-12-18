@@ -8,7 +8,7 @@ const SHELL = ["./", "index.html", "station.html", "carte.html", "comprendre.htm
   "style.css", "hero.jpg", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "vendor/leaflet.js", "vendor/three.min.js", "vendor/OrbitControls.js",
   "fonts/overpass-latin-400-normal.woff2", "fonts/overpass-latin-600-normal.woff2", "fonts/overpass-latin-800-normal.woff2",
-  "data/meteo.json",
+  "data/meteo.json", "data/horaires.json",
   "data/stations/sfl.json", "data/stations/flumet.json", "data/stations/ndb.json", "data/stations/praz.json",
   "data/stations/manigod.json", "data/stations/risoul.json", "data/stations/bresse.json", "data/stations/schlucht.json"];
 

@@ -850,7 +850,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
  <div class="pl"><span class="poi R">🍴</span>Restaurant / bar</div>
  <div class="pl"><span class="poi W">WC</span>Toilettes</div>
  <div class="pl"><span class="poi I">i</span>Office de tourisme</div>
- <div style="color:var(--mut);font-size:12px;display:block;margin-top:6px">Touche une piste, une remontée ou n'importe quel endroit de la carte pour savoir où c'est.<br>Pistes, remontées et repères : OpenStreetMap (remontées de Saint-François : IGN BD TOPO).<br>La carte ne dit pas si une piste est ouverte : ouverture et horaires sur le site officiel de la station (bouton « Pistes ouvertes &amp; horaires »).<br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
+ <div style="color:var(--mut);font-size:12px;display:block;margin-top:6px">Touche une piste, une remontée ou n'importe quel endroit de la carte pour savoir où c'est.<br>Pistes, remontées et repères : OpenStreetMap (remontées de Saint-François : IGN BD TOPO).<br>Touche une remontée pour voir ses horaires habituels (relevés chaque semaine).<br>La carte ne dit pas si une piste ou une remontée est ouverte aujourd'hui : ouverture du jour sur le site officiel de la station (bouton « Pistes ouvertes &amp; horaires »).<br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
  <button id="offl" type="button">⬇ Garder cette station hors réseau</button>
 </div>
 <button id="locate" aria-label="Me localiser"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button>
@@ -948,7 +948,7 @@ const poiTxt={D:"Défibrillateur",M:"Médecin",P:"Pharmacie",I:"Office de touris
 function plen(p){let d=0;for(let i=1;i<p.length;i++)d+=Math.hypot((p[i][0]-p[i-1][0])*MZ,(p[i][1]-p[i-1][1])*MX);return d}
 function nearestV(ll){if(!ll)return "";let b=null,bd=4000;D.villages.forEach(v=>{const d=Math.hypot((v.ll[0]-ll[0])*MZ,(v.ll[1]-ll[1])*MX);if(d<bd){bd=d;b=v.n}});return b||""}
 const STN={ouvert:["Ouverte","#16a34a"],ferme:["Fermée","#8a94a0"],hors_periode:["Hors période","#8a94a0"],prevu:["Ouverture prévue","#f2a93a"],retarde:["Ouverture retardée","#f2a93a"]};
-function stLine(x){if(!x.st||!D.ouv)return "";const t=x.st=="ferme"&&x.jo?["Fermée pour ce soir · ouverte aujourd'hui","#16a34a"]:(STN[x.st]||[x.st,"#8a94a0"]);return `<br><span class="stl"><i style="background:${t[1]}"></i>${D.ouv.fresh?"":"Hier : "}${t[0]}${x.hr?" · "+esc(x.hr):""}</span>`}
+function stLine(x){if(D.ouv&&D.ouv.hor)return x.hr?`<br><span class="stl">Horaires habituels : ${esc(x.hr)}<small> · relevés le ${esc(D.ouv.rel)}, le site officiel fait foi</small></span>`:"";if(!x.st||!D.ouv)return "";const t=x.st=="ferme"&&x.jo?["Fermée pour ce soir · ouverte aujourd'hui","#16a34a"]:(STN[x.st]||[x.st,"#8a94a0"]);return `<br><span class="stl"><i style="background:${t[1]}"></i>${D.ouv.fresh?"":"Hier : "}${t[0]}${x.hr?" · "+esc(x.hr):""}</span>`}
 function pisteInfo(p){const n=nearestV(p.pts[0]);return `<b>${esc(p.name||"Piste sans nom")}</b><br><small>${DNAME[p.diff]||"Difficulté non renseignée"}${n?" · secteur "+esc(n):""}</small>${stLine(p)}`}
 function altAt(ll){return D.alt&&RB.contains(ll)?Math.round(hAt(ll[0],ll[1])):null}
 function render(m){
@@ -1164,15 +1164,17 @@ function applyOuv(){if(!D.box)return;D.pistes.forEach(p=>{p.st=null;p.hr="";p.jo
   matchAll(o.items,pn,ln,(p,k)=>p[k].map(x=>x.diff),(p,k)=>p[k][0].ty).forEach(([it,ks,pool])=>ks.forEach(k=>pool[k].forEach(x=>{x.st=it.s;x.hr=it.h;x.jo=!!it.jo&&it.jo==OUV.jour})));
   const t=o.total||{},k=o.calcul;
   // mémoire de la journée incomplète (ex. robot démarré après la fermeture) : on ne grise pas, pour ne pas contredire les compteurs officiels
+  if(OUV.releve){const r=OUV.releve.split("-");D.ouv={o,hor:true,rel:r[2]+"/"+r[1],fresh:false,sur:false};styleOuv();ouvPill();return}
   D.ouv={o,fresh:isToday(o.maj),sur:!(t.zone||(t.officiel&&k&&(k.L_ouvert+k.P_ouvert)<(t.L_ouvert+t.P_ouvert)))}}
  styleOuv();ouvPill()}
 function styleOuv(){const on=grey&&D.ouv&&D.ouv.fresh&&D.ouv.sur,off=x=>on&&(x.st=="ferme"||x.st=="hors_periode")&&!x.jo;
  D.pistes.forEach(p=>{if(!p.ly||p.area)return;const f=off(p);p.ly.setStyle({color:f?"#8f99a3":p.c,opacity:f?.7:.95,dashArray:f?"1 7":(p.fr?"6 6":null),weight:f?3:(p.fr?2.5:4),lineCap:"round"});if(p.cas)p.cas.setStyle({opacity:f?.35:.85})});
  D.lifts.forEach(l=>{if(!l.ln)return;const f=off(l);l.ln.setStyle({color:f?"#8f99a3":l.c,dashArray:f?"2 6":null});if(l.cas)l.cas.setStyle({opacity:f?.35:.8})})}
-function ouvPill(){const b=$("#ouv");if(!D.ouv){b.classList.remove("on");return}const o=D.ouv.o,t=o.total,h=(/à (\d{1,2}:\d{2})/.exec(o.maj)||[])[1]||"";
+function ouvPill(){const b=$("#ouv");if(!D.ouv||D.ouv.hor){b.classList.remove("on");return}const o=D.ouv.o,t=o.total,h=(/à (\d{1,2}:\d{2})/.exec(o.maj)||[])[1]||"";
  b.innerHTML=D.ouv.fresh?`<i class="dot"></i><span><b>${t.L_ouvert}/${t.L}</b> remontées · <b>${t.P_ouvert}/${t.P}</b> pistes ouvertes${t.zone?` <small>(${esc(t.zone)})</small>`:""}${h?` <small>· vérifié à ${h}</small>`:""}</span>${D.ouv.sur?`<small class="sw">${grey?"Fermées en gris":"Tout en couleur"}</small>`:""}`:`<i class="dot old"></i><span>Bulletin d'ouverture pas encore publié aujourd'hui</span>`;
  b.classList.add("on")}
 $("#ouv").onclick=()=>{if(!D.ouv||!D.ouv.fresh||!D.ouv.sur){const a=$("#open");if(a.href&&a.href!="#")window.open(a.href,"_blank","noopener");return}grey=!grey;try{localStorage.setItem("st-grey",grey?"1":"0")}catch(e){}styleOuv();ouvPill();toast(grey?"Pistes et remontées fermées en gris.":"Toutes les pistes en couleur.",2200)};
+fetch("data/horaires.json").then(r=>r.ok?r.json():null).then(j=>{if(j){OUV=j;applyOuv()}}).catch(()=>{});
 fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;MJ=j;if(cur)wxFor(cur);if($("#pick").classList.contains("on"))pickList()}).catch(()=>{});
 // ---------- démarrage : #station dans l'adresse, sinon la dernière vue, sinon Saint-François
 function fromHash(){const raw=location.hash.slice(1).toLowerCase(),[h,at]=raw.split("@");const [id,act]=h.split("-");let pt=null;if(at){const m=at.split(",").map(Number);if(m.length==2&&m.every(isFinite)&&Math.abs(m[0])<=90&&Math.abs(m[1])<=180)pt=m}return {id:SBY[id]?id:(SBY[h]?h:null),sos:h=="secours"||act=="secours",pt}}
