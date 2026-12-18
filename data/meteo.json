@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-18T14:55+00:00",
+ "maj": "2026-12-18T15:46+00:00",
  "bera": {
   "massif": "Vanoise",
   "date": "2026-12-18T16:00:00",
@@ -30,9 +30,14 @@
   "jours": [
    {
     "echeance": "J",
-    "debut": "2026-12-18T09:00:00Z",
-    "couleur": "verte",
-    "phenomenes": []
+    "debut": "2026-12-18T15:00:00Z",
+    "couleur": "jaune",
+    "phenomenes": [
+     {
+      "phenomene": "avalanches",
+      "couleur": "jaune"
+     }
+    ]
    },
    {
     "echeance": "J1",
@@ -71,8 +76,8 @@
    "station": "Montgellafrey",
    "alt": 1057,
    "km": 6,
-   "heure": "2026-12-18T14:00:00Z",
-   "temp": 10.0,
+   "heure": "2026-12-18T15:00:00Z",
+   "temp": 7.9,
    "vent_kmh": null,
    "rafale_kmh": null,
    "vent_dir": null,
@@ -83,8 +88,8 @@
    "station": "St-Martin-de-Belleville",
    "alt": 1443,
    "km": 12,
-   "heure": "2026-12-18T14:00:00Z",
-   "temp": 6.0,
+   "heure": "2026-12-18T15:00:00Z",
+   "temp": 5.0,
    "vent_kmh": null,
    "rafale_kmh": null,
    "vent_dir": null,
@@ -95,7 +100,7 @@
    "station": "Val Thorens",
    "alt": 2277,
    "km": 22,
-   "heure": "2026-12-18T14:00:00Z",
+   "heure": "2026-12-18T15:00:00Z",
    "temp": -2.4,
    "vent_kmh": null,
    "rafale_kmh": null,
@@ -107,10 +112,10 @@
    "station": "La Masse",
    "alt": 2800,
    "km": 18,
-   "heure": "2026-12-18T14:00:00Z",
-   "temp": -6.5,
-   "vent_kmh": 68,
-   "rafale_kmh": 69,
+   "heure": "2026-12-18T15:00:00Z",
+   "temp": -6.7,
+   "vent_kmh": 40,
+   "rafale_kmh": 68,
    "vent_dir": "S",
    "neige_cm": null,
    "pluie_1h_mm": null
@@ -118,13 +123,13 @@
  ],
  "prevision": {
   "current": {
-   "time": "2026-12-18T15:45",
+   "time": "2026-12-18T16:45",
    "interval": 900,
-   "temperature_2m": -1.9,
-   "weather_code": 3,
-   "wind_speed_10m": 5.7,
-   "wind_direction_10m": 252,
-   "wind_gusts_10m": 15.1
+   "temperature_2m": -3.8,
+   "weather_code": 1,
+   "wind_speed_10m": 5.2,
+   "wind_direction_10m": 236,
+   "wind_gusts_10m": 16.6
   },
   "daily": {
    "time": [
@@ -148,12 +153,12 @@
     -0.4
    ],
    "snowfall_sum": [
-    0.19,
+    0.04,
     2.8,
     6.58
    ],
    "wind_speed_10m_max": [
-    13.3,
+    12.5,
     21.5,
     15.2
    ],
@@ -163,7 +168,7 @@
     34.9
    ],
    "wind_direction_10m_dominant": [
-    192,
+    189,
     214,
     226
    ]
@@ -174,13 +179,13 @@
    "nom": "La Bresse-Hohneck",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:45",
+     "time": "2026-12-18T16:45",
      "interval": 900,
-     "temperature_2m": 5.8,
-     "weather_code": 3,
-     "wind_speed_10m": 7.9,
-     "wind_direction_10m": 223,
-     "wind_gusts_10m": 23.0
+     "temperature_2m": 4.5,
+     "weather_code": 51,
+     "wind_speed_10m": 12.8,
+     "wind_direction_10m": 191,
+     "wind_gusts_10m": 33.8
     },
     "daily": {
      "time": [
@@ -209,7 +214,7 @@
       0.0
      ],
      "wind_speed_10m_max": [
-      17.9,
+      18.0,
       21.1,
       16.5
      ],
@@ -219,7 +224,7 @@
       46.1
      ],
      "wind_direction_10m_dominant": [
-      181,
+      183,
       211,
       217
      ]
@@ -246,13 +251,13 @@
    "nom": "Flumet",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:45",
+     "time": "2026-12-18T16:45",
      "interval": 900,
-     "temperature_2m": 5.3,
+     "temperature_2m": 4.2,
      "weather_code": 3,
-     "wind_speed_10m": 5.2,
-     "wind_direction_10m": 236,
-     "wind_gusts_10m": 16.9
+     "wind_speed_10m": 4.9,
+     "wind_direction_10m": 253,
+     "wind_gusts_10m": 21.2
     },
     "daily": {
      "time": [
@@ -281,17 +286,17 @@
       0.21
      ],
      "wind_speed_10m_max": [
-      9.0,
+      8.6,
       13.2,
       8.9
      ],
      "wind_gusts_10m_max": [
-      33.6,
+      30.6,
       39.2,
       28.4
      ],
      "wind_direction_10m_dominant": [
-      240,
+      252,
       219,
       207
      ]
@@ -323,8 +328,13 @@
     "jours": [
      {
       "echeance": "J",
-      "couleur": "verte",
-      "phenomenes": []
+      "couleur": "jaune",
+      "phenomenes": [
+       {
+        "phenomene": "avalanches",
+        "couleur": "jaune"
+       }
+      ]
      },
      {
       "echeance": "J1",
@@ -343,13 +353,13 @@
    "nom": "Manigod",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:45",
+     "time": "2026-12-18T16:45",
      "interval": 900,
-     "temperature_2m": 1.8,
-     "weather_code": 2,
-     "wind_speed_10m": 10.3,
-     "wind_direction_10m": 192,
-     "wind_gusts_10m": 32.8
+     "temperature_2m": -0.0,
+     "weather_code": 3,
+     "wind_speed_10m": 8.0,
+     "wind_direction_10m": 198,
+     "wind_gusts_10m": 23.0
     },
     "daily": {
      "time": [
@@ -373,7 +383,7 @@
       0.7
      ],
      "snowfall_sum": [
-      0.32,
+      0.44,
       4.97,
       6.56
      ],
@@ -388,7 +398,7 @@
       49.7
      ],
      "wind_direction_10m_dominant": [
-      158,
+      156,
       195,
       201
      ]
@@ -397,18 +407,7 @@
    },
    "massif": "Aravis",
    "bera": {
-    "massif": "Aravis",
-    "date": "2026-12-17T16:00:00",
-    "risque1": "2",
-    "risquemaxi": "2",
-    "pentes": [
-     "N",
-     "NE",
-     "E",
-     "W",
-     "NW"
-    ],
-    "resume": "Départs spontanés : Avalanches de fond Déclenchements skieurs : Formation de plaques à vent sous le vent de sud-ouest"
+    "erreur": "<urlopen error [Errno 111] Connection refused>"
    },
    "vigilance": {
     "departement": "74",
@@ -440,13 +439,13 @@
    "nom": "Notre-Dame-de-Bellecombe",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:45",
+     "time": "2026-12-18T16:45",
      "interval": 900,
-     "temperature_2m": 2.8,
+     "temperature_2m": 1.2,
      "weather_code": 3,
-     "wind_speed_10m": 7.5,
-     "wind_direction_10m": 215,
-     "wind_gusts_10m": 10.8
+     "wind_speed_10m": 8.9,
+     "wind_direction_10m": 220,
+     "wind_gusts_10m": 16.2
     },
     "daily": {
      "time": [
@@ -470,7 +469,7 @@
       2.0
      ],
      "snowfall_sum": [
-      0.32,
+      0.11,
       3.99,
       7.56
      ],
@@ -485,7 +484,7 @@
       29.9
      ],
      "wind_direction_10m_dominant": [
-      175,
+      176,
       189,
       199
      ]
@@ -517,8 +516,13 @@
     "jours": [
      {
       "echeance": "J",
-      "couleur": "verte",
-      "phenomenes": []
+      "couleur": "jaune",
+      "phenomenes": [
+       {
+        "phenomene": "avalanches",
+        "couleur": "jaune"
+       }
+      ]
      },
      {
       "echeance": "J1",
@@ -537,13 +541,13 @@
    "nom": "Praz-sur-Arly",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:45",
+     "time": "2026-12-18T16:45",
      "interval": 900,
-     "temperature_2m": 4.2,
+     "temperature_2m": 3.0,
      "weather_code": 3,
-     "wind_speed_10m": 7.4,
-     "wind_direction_10m": 241,
-     "wind_gusts_10m": 13.7
+     "wind_speed_10m": 6.7,
+     "wind_direction_10m": 254,
+     "wind_gusts_10m": 14.0
     },
     "daily": {
      "time": [
@@ -577,12 +581,12 @@
       11.8
      ],
      "wind_gusts_10m_max": [
-      30.2,
+      25.9,
       44.3,
       38.5
      ],
      "wind_direction_10m_dominant": [
-      240,
+      242,
       241,
       227
      ]
@@ -592,9 +596,9 @@
    "massif": "Mont-Blanc",
    "bera": {
     "massif": "Mont-Blanc",
-    "date": "2026-12-17T16:00:00",
+    "date": "2026-12-18T16:00:00",
     "risque1": "2",
-    "altitude": "2800",
+    "altitude": "2200",
     "risque2": "3",
     "risquemaxi": "3",
     "pentes": [
@@ -604,7 +608,7 @@
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Peu probable à basse altitude Déclenchements skieurs : Formation de plaques à vent sous le vent de sud-ouest"
+    "resume": "Départs spontanés : Départs sous les chutes de neige ventée, principalement le soir. Déclenchements skieurs : Formation de plaques à vent, de plus en plus bas en altitude."
    },
    "vigilance": {
     "departement": "74",
@@ -636,13 +640,13 @@
    "nom": "Risoul 1850",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:45",
+     "time": "2026-12-18T16:45",
      "interval": 900,
-     "temperature_2m": 0.8,
+     "temperature_2m": 0.4,
      "weather_code": 3,
-     "wind_speed_10m": 1.9,
-     "wind_direction_10m": 292,
-     "wind_gusts_10m": 2.2
+     "wind_speed_10m": 3.6,
+     "wind_direction_10m": 276,
+     "wind_gusts_10m": 1.1
     },
     "daily": {
      "time": [
@@ -666,7 +670,7 @@
       1.4
      ],
      "snowfall_sum": [
-      2.01,
+      2.28,
       0.07,
       1.96
      ],
@@ -681,7 +685,7 @@
       22.0
      ],
      "wind_direction_10m_dominant": [
-      46,
+      23,
       63,
       125
      ]
@@ -691,9 +695,11 @@
    "massif": "Embrunais-Parpaillon",
    "bera": {
     "massif": "Embrunais Parpaillon",
-    "date": "2026-12-17T16:00:00",
+    "date": "2026-12-18T16:00:00",
     "risque1": "2",
-    "risquemaxi": "2",
+    "altitude": "2000",
+    "risque2": "2",
+    "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
@@ -701,7 +707,7 @@
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : en neige fraîche ventée pendant les chutes. Taille limitée. Déclenchements skieurs : plaques à vent en formation avec les faibles chutes ventées"
+    "resume": "Départs spontanés : en neige fraîche ventée pendant les chutes. Taille 1 à 2. Déclenchements skieurs : plaques en formation avec les fortes chutes ventées, parfois épaisses en altitude"
    },
    "vigilance": {
     "departement": "05",
@@ -723,6 +729,10 @@
        {
         "phenomene": "avalanches",
         "couleur": "jaune"
+       },
+       {
+        "phenomene": "neige-verglas",
+        "couleur": "jaune"
        }
       ]
      }
@@ -731,60 +741,7 @@
   },
   "schlucht": {
    "nom": "La Schlucht",
-   "prevision": {
-    "current": {
-     "time": "2026-12-18T15:45",
-     "interval": 900,
-     "temperature_2m": 5.0,
-     "weather_code": 3,
-     "wind_speed_10m": 10.8,
-     "wind_direction_10m": 266,
-     "wind_gusts_10m": 30.2
-    },
-    "daily": {
-     "time": [
-      "2026-12-18",
-      "2026-12-19",
-      "2026-12-20"
-     ],
-     "weather_code": [
-      55,
-      61,
-      51
-     ],
-     "temperature_2m_min": [
-      2.1,
-      1.6,
-      1.1
-     ],
-     "temperature_2m_max": [
-      7.6,
-      4.8,
-      4.2
-     ],
-     "snowfall_sum": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "wind_speed_10m_max": [
-      18.7,
-      20.6,
-      15.2
-     ],
-     "wind_gusts_10m_max": [
-      58.3,
-      63.4,
-      50.4
-     ],
-     "wind_direction_10m_dominant": [
-      223,
-      234,
-      224
-     ]
-    },
-    "altitude": 1157.0
-   },
+   "erreur_prevision": "<urlopen error _ssl.c:994: The handshake operation timed out>",
    "vigilance": {
     "departement": "88",
     "jours": [
@@ -805,13 +762,13 @@
    "nom": "Saint-François-Longchamp · Valmorel",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:45",
+     "time": "2026-12-18T16:45",
      "interval": 900,
-     "temperature_2m": 0.4,
+     "temperature_2m": -1.0,
      "weather_code": 3,
-     "wind_speed_10m": 7.4,
-     "wind_direction_10m": 256,
-     "wind_gusts_10m": 15.8
+     "wind_speed_10m": 6.5,
+     "wind_direction_10m": 236,
+     "wind_gusts_10m": 13.3
     },
     "daily": {
      "time": [
@@ -835,22 +792,22 @@
       1.3
      ],
      "snowfall_sum": [
-      0.28,
+      0.09,
       3.01,
       6.16
      ],
      "wind_speed_10m_max": [
-      12.4,
+      11.5,
       12.8,
       14.1
      ],
      "wind_gusts_10m_max": [
-      28.7,
+      25.4,
       36.0,
       36.4
      ],
      "wind_direction_10m_dominant": [
-      243,
+      246,
       229,
       243
      ]
@@ -882,8 +839,13 @@
     "jours": [
      {
       "echeance": "J",
-      "couleur": "verte",
-      "phenomenes": []
+      "couleur": "jaune",
+      "phenomenes": [
+       {
+        "phenomene": "avalanches",
+        "couleur": "jaune"
+       }
+      ]
      },
      {
       "echeance": "J1",
