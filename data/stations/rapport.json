@@ -1,0 +1,50 @@
+{
+ "sfl": {
+  "pistes": 340,
+  "nommees": 116,
+  "remontees": 57,
+  "reperes": 181
+ },
+ "flumet": {
+  "pistes": 142,
+  "nommees": 68,
+  "remontees": 42,
+  "reperes": 106
+ },
+ "praz": {
+  "pistes": 99,
+  "nommees": 46,
+  "remontees": 26,
+  "reperes": 79
+ },
+ "ndb": {
+  "pistes": 192,
+  "nommees": 79,
+  "remontees": 43,
+  "reperes": 75
+ },
+ "manigod": {
+  "pistes": 58,
+  "nommees": 37,
+  "remontees": 23,
+  "reperes": 37
+ },
+ "risoul": {
+  "pistes": 83,
+  "nommees": 43,
+  "remontees": 18,
+  "reperes": 73
+ },
+ "bresse": {
+  "pistes": 84,
+  "nommees": 42,
+  "remontees": 22,
+  "reperes": 28
+ },
+ "schlucht": {
+  "pistes": 5,
+  "nommees": 2,
+  "remontees": 3,
+  "reperes": 12
+ }
+}
