@@ -707,7 +707,8 @@ button,a.b{font:inherit;cursor:pointer}
 .row{display:flex;gap:8px;align-items:stretch}
 #sos{flex:1;border:0;border-radius:16px;background:var(--red);color:#fff;font-size:19px;font-weight:800;letter-spacing:.3px;padding:15px 10px;box-shadow:0 6px 22px #e3263a66;display:flex;align-items:center;justify-content:center;gap:10px}
 #sos svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2}
-#open{flex:none;width:96px;border-radius:16px;border:1px solid var(--line);background:var(--pnl);color:var(--tx);font-size:12px;font-weight:600;line-height:1.2;padding:6px 8px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+#open,#buy{flex:none;width:96px;border-radius:16px;border:1px solid var(--line);background:var(--pnl);color:var(--tx);font-size:12px;font-weight:600;line-height:1.2;padding:6px 8px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+#buy{border-color:#ff6a2b;color:#ff6a2b;font-weight:800}
 /* feuille secours */
 #sheet{position:fixed;inset:0;z-index:2000;display:none;background:#000a;align-items:flex-end;justify-content:center}
 #sheet.on{display:flex}
@@ -813,6 +814,8 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 #pick.on{display:block}
 #pickIn{position:absolute;left:10px;right:10px;top:calc(96px + env(safe-area-inset-top));max-width:440px;max-height:calc(100% - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 18px 50px #0009}
 #pickIn .ph{font-weight:800;font-size:17px;margin:2px 4px 4px}
+#pickQ{position:sticky;top:-12px;z-index:1;box-shadow:0 -12px 0 var(--panel);display:block;width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--tx);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 4px}
+#pickQ:focus{outline:2px solid var(--acc);outline-offset:-1px}
 .pg{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);font-weight:700;margin:12px 4px 4px}
 .pi{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:12px;padding:9px 12px;margin:6px 0;text-align:left}
 .pi:hover{border-color:var(--mut)}
@@ -839,7 +842,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
  <div class="seg" role="group" aria-label="Fond de carte"><button data-bg="plan" class="on">Plan</button><button data-bg="relief">Relief</button><button data-bg="photo">Photo</button></div>
 </div>
 <div id="ouvRow"><button id="ouv" type="button" aria-label="Ouverture des pistes du jour"></button></div>
-<div id="pick" role="dialog" aria-modal="true" aria-label="Choisir la station"><div id="pickIn"><div class="ph">Choisis ta station</div><div id="pickL"></div></div></div>
+<div id="pick" role="dialog" aria-modal="true" aria-label="Choisir la station"><div id="pickIn"><div class="ph">Choisis ta station</div><input id="pickQ" type="search" placeholder="Écris ta station" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chercher une station"><div id="pickL"></div></div></div>
 <div id="toast" role="status"></div>
 <button id="legBtn" aria-expanded="false">Légende</button>
 <div id="legend">
@@ -863,6 +866,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
  <div id="where">Touche <b>Me localiser</b> pour te voir sur la carte.</div>
  <div class="row">
   <button id="sos"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>SECOURS</button>
+  <a id="buy" class="b" href="#" target="_blank" rel="noopener" style="display:none">Acheter mon forfait ↗</a>
   <a id="open" class="b" href="https://stfrancois.labellemontagne.com/fr/ouverture-des-pistes/" target="_blank" rel="noopener">Pistes ouvertes &amp; horaires ↗</a>
  </div>
 </div>
@@ -885,17 +889,9 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 (function(){
 const $=s=>document.querySelector(s);
 // ---------- les stations
-const STS=[
- {id:"sfl",nom:"Saint-François-Longchamp",court:"Saint-François",reg:"Savoie · Vanoise · avec Valmorel",grp:"Alpes du Nord",dep:"73"},
- {id:"flumet",nom:"Flumet",court:"Flumet",reg:"Savoie · Val d'Arly",grp:"Alpes du Nord",dep:"73"},
- {id:"ndb",nom:"Notre-Dame-de-Bellecombe",court:"N.-D.-de-Bellecombe",reg:"Savoie · Val d'Arly",grp:"Alpes du Nord",dep:"73"},
- {id:"praz",nom:"Praz-sur-Arly",court:"Praz-sur-Arly",reg:"Haute-Savoie · Val d'Arly",grp:"Alpes du Nord",dep:"74"},
- {id:"manigod",nom:"Manigod",court:"Manigod",reg:"Haute-Savoie · Aravis",grp:"Alpes du Nord",dep:"74"},
- {id:"risoul",nom:"Risoul 1850",court:"Risoul 1850",reg:"Hautes-Alpes · Forêt Blanche",grp:"Alpes du Sud",dep:"05"},
- {id:"bresse",nom:"La Bresse-Hohneck",court:"La Bresse-Hohneck",reg:"Vosges · Hautes-Vosges",grp:"Vosges",dep:"88"},
- {id:"schlucht",nom:"La Schlucht",court:"La Schlucht",reg:"Vosges · col de la Schlucht",grp:"Vosges",dep:"88"}];
+const STS=/*catalogue*/[{"id":"sfl","nom":"Saint-François-Longchamp","court":"Saint-François","reg":"Savoie · Vanoise · avec Valmorel","grp":"Alpes du Nord","dep":"73","al":["Valmorel","Saint-François · Valmorel","Grand Domaine","Longchamp"],"fo":"https://stfrancois.labellemontagne.com/fr/forfaits/"},{"id":"flumet","nom":"Flumet","court":"Flumet","reg":"Savoie · Val d'Arly","grp":"Alpes du Nord","dep":"73","al":["Espace Diamant","Val d'Arly"],"fo":"https://flumet.labellemontagne.com/fr/forfaits/"},{"id":"ndb","nom":"Notre-Dame-de-Bellecombe","court":"N.-D.-de-Bellecombe","reg":"Savoie · Val d'Arly","grp":"Alpes du Nord","dep":"73","al":["Bellecombe","Espace Diamant","Val d'Arly"],"fo":"https://notredamebellecombe.labellemontagne.com/fr/forfaits/"},{"id":"praz","nom":"Praz-sur-Arly","court":"Praz-sur-Arly","reg":"Haute-Savoie · Val d'Arly","grp":"Alpes du Nord","dep":"74","al":["Espace Diamant","Val d'Arly"],"fo":"https://prazsurarly.labellemontagne.com/fr/forfaits/"},{"id":"manigod","nom":"Manigod","court":"Manigod","reg":"Haute-Savoie · Aravis","grp":"Alpes du Nord","dep":"74","al":["Aravis","Col de la Croix Fry","Merdassier"],"fo":"https://manigod.labellemontagne.com/fr/forfaits/"},{"id":"risoul","nom":"Risoul 1850","court":"Risoul 1850","reg":"Hautes-Alpes · Forêt Blanche","grp":"Alpes du Sud","dep":"05","al":["Forêt Blanche"],"fo":"https://risoul.labellemontagne.com/fr/forfaits/"},{"id":"bresse","nom":"La Bresse-Hohneck","court":"La Bresse-Hohneck","reg":"Vosges · Hautes-Vosges","grp":"Vosges","dep":"88","al":["Hohneck"],"fo":"https://labresse.labellemontagne.com/fr/forfaits/"},{"id":"schlucht","nom":"La Schlucht","court":"La Schlucht","reg":"Vosges · col de la Schlucht","grp":"Vosges","dep":"88","al":["Col de la Schlucht"],"fo":"https://laschlucht.labellemontagne.com/fr/forfaits/"}];/*fin*/
 const SBY={};STS.forEach(s=>SBY[s.id]=s);
-const DEPN={"73":"Savoie","74":"Haute-Savoie","05":"Hautes-Alpes","88":"Vosges"};
+const DEPN={"73":"Savoie","74":"Haute-Savoie","38":"Isère","05":"Hautes-Alpes","04":"Alpes-de-Haute-Provence","06":"Alpes-Maritimes","88":"Vosges"};
 const COL={novice:"#16a34a",easy:"#1d6fe0",intermediate:"#e0262f",advanced:"#111111",expert:"#111111",freeride:"#f08a24",extreme:"#111111"};
 const DNAME={novice:"Verte",easy:"Bleue",intermediate:"Rouge",advanced:"Noire",expert:"Noire",freeride:"Itinéraire / freeride",extreme:"Noire"};
 const LT={TS:["Télésiège",0],TK:["Téléski",0],TC:["Télécabine",1],chair_lift:["Télésiège",0],gondola:["Télécabine",1],cable_car:["Téléphérique",1],mixed_lift:["Télémix",1],drag_lift:["Téléski",0],"t-bar":["Téléski",0],"j-bar":["Téléski",0],platter:["Téléski",0],rope_tow:["Fil-neige",0],magic_carpet:["Tapis roulant",0]};
@@ -1018,6 +1014,7 @@ function loadStation(id,opt){if(!SBY[id])id="sfl";opt=opt||{};const s=SBY[id];
   document.querySelector(".seg [data-bg=relief]").hidden=id!="sfl";setBg(id=="sfl"?pref:(pref=="relief"?"plan":pref));
   $("#stN").textContent=s.court;$("#stR").textContent=s.reg;document.title=s.nom+" · carte station · 360 data";
   const o=m.ouverture[0];$("#open").href=o?o[1]:"#";$("#open").style.display=o?"":"none";
+  const fo=SBY[id]&&SBY[id].fo;$("#buy").href=fo||"#";$("#buy").style.display=fo?"":"none";$("#buy").title=fo?"Site officiel : "+new URL(fo).hostname:"";
   try{localStorage.setItem("st-id",id)}catch(e){}
   if(!$("#offl").disabled)$("#offl").textContent="⬇ Garder "+s.court+" hors réseau";
   if(location.hash.slice(1)!=id)history.replaceState(null,"","#"+id);
@@ -1030,17 +1027,24 @@ function loadStation(id,opt){if(!SBY[id])id="sfl";opt=opt||{};const s=SBY[id];
  fetch("data/stations/"+id+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{cache[id]=j;go(modelJson(j))}).catch(()=>toast("Impossible de charger "+esc(s.nom)+". Vérifie ta connexion.",5000));
 }
 // ---------- choix de la station
-function pickList(){const by={};STS.forEach(s=>(by[s.grp]=by[s.grp]||[]).push(s));
- $("#pickL").innerHTML=Object.keys(by).map(g=>`<div class="pg">${g}</div>`+by[g].map(s=>{const w=wxOf(s.id);let r="";
+const NO=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean).map(w=>w=="st"?"saint":w=="ste"?"sainte":w=="trois"?"3":w=="deux"?"2":w).join(" ");
+const ART=/^(les?|la|l) /,hasW=(h,w)=>(" "+h).includes(" "+w);
+function pickList(){const q=NO(($("#pickQ")||{}).value||""),ws=q?q.split(" "):[];const by={};
+ const list=STS.map(s=>({s,nn:NO(s.nom),key:NO(s.nom).replace(ART,""),all:[NO(s.nom),NO(s.court),...(s.al||[]).map(NO),NO(s.reg)].join(" ")})).filter(x=>ws.every(w=>hasW(x.all,w)));
+ if(q)list.sort((a,b)=>(+!a.nn.startsWith(q)-+!b.nn.startsWith(q))||a.key.localeCompare(b.key)).forEach(x=>(by[""]=by[""]||[]).push(x.s));
+ else{list.sort((a,b)=>a.key.localeCompare(b.key));["Alpes du Nord","Alpes du Sud","Vosges"].forEach(g=>list.filter(x=>x.s.grp==g).forEach(x=>(by[g]=by[g]||[]).push(x.s)))}
+ $("#pickL").innerHTML=(list.length?"":`<div class="note2" style="margin:12px 4px">Aucune station trouvée. 360 data couvre ${STS.length} stations pour l'instant.</div>`)+Object.keys(by).map(g=>(g?`<div class="pg">${g}</div>`:"")+by[g].map(s=>{const w=wxOf(s.id);let r="";
   if(w.t!=null)r+=`<span class="tp">${w.t}°</span>`;
   if(w.lv)r+=`<span class="rk" style="background:${RC[w.lv-1]};${w.lv>=4?"color:#fff":""}" title="Risque d'avalanche">${w.lv}/5</span>`;
   return `<button class="pi${s.id==cur?" on":""}" data-id="${s.id}"><span><b>${esc(s.nom)}</b><small>${esc(s.reg)}</small></span><span class="r">${r}</span></button>`}).join("")).join("")+
   `<div class="note2" style="margin:10px 4px 2px">Le chiffre sur 5 est le risque d'avalanche maximal du bulletin Météo-France du massif. Les Vosges n'ont pas de bulletin.</div>`;
  document.querySelectorAll(".pi").forEach(b=>b.onclick=()=>{closePick();if(b.dataset.id!=cur){follow=false;loadStation(b.dataset.id)}})}
-function openPick(){pickList();$("#pick").classList.add("on");$("#stBtn").setAttribute("aria-expanded","true");const o=$(".pi.on");if(o)o.focus()}
+function openPick(){if($("#pickQ"))$("#pickQ").value="";pickList();$("#pick").classList.add("on");$("#stBtn").setAttribute("aria-expanded","true");if(matchMedia("(pointer:fine)").matches)$("#pickQ").focus();else{const o=$(".pi.on");if(o)o.focus()}}
 function closePick(){$("#pick").classList.remove("on");$("#stBtn").setAttribute("aria-expanded","false")}
 $("#stBtn").onclick=()=>$("#pick").classList.contains("on")?closePick():openPick();
 $("#pick").onclick=e=>{if(e.target.id=="pick")closePick()};
+$("#pickQ").addEventListener("input",pickList);
+$("#pickQ").addEventListener("keydown",e=>{if(e.key=="Enter"){e.preventDefault();const b=$(".pi");if(b)b.click()}});
 // toucher n'importe où : où est-ce ?
 map.on("click",e=>{const p=[e.latlng.lat,e.latlng.lng],n=nearest(p),v=nearestV(p),a=altAt(p);L.popup().setLatLng(e.latlng).setContent(`<b>Ici</b>${v?" · secteur "+esc(v):""}<br><small>${nearTxt(n).replace("Près de : ","")}${a!=null?"<br>Altitude ≈ "+a+" m":""}</small>`).openOn(map)});
 // ---------- géométrie

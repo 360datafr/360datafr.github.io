@@ -37,13 +37,25 @@
 @media (prefers-reduced-motion:reduce){.pickl .ar{animation:none}}
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--bg2);border:1.5px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow)}
 .psel{position:relative;flex:1 1 300px;min-width:0}
-.psel select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:21px;font-weight:800;color:var(--ink);background:transparent;border:0;border-radius:12px;padding:12px 42px 12px 46px;cursor:pointer;text-overflow:ellipsis}
-.psel select:hover{background:var(--bg)}
+.psel input{appearance:none;-webkit-appearance:none;width:100%;min-width:0;font:inherit;font-size:21px;font-weight:800;color:var(--ink);background:transparent;border:0;border-radius:12px;padding:12px 42px 12px 46px;cursor:pointer;text-overflow:ellipsis}
+.psel input:hover{background:var(--bg)}
+.psel input::placeholder{color:var(--mut);font-weight:700}
 .warnl{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#f0a8201f;border:1px solid #f0b43c99;font-size:13.5px;line-height:1.45}
 .warnl a{color:inherit;font-weight:700}
-.psel select:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.psel input:focus{outline:2px solid var(--acc);outline-offset:-2px;background:var(--bg)}
+.psel{scroll-margin-top:12px}
 .psel svg{position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.psel .pin{left:14px}.psel .chev{right:12px;stroke:var(--mut)}
+.psel .pin{left:14px}
+.chevb{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;padding:0;cursor:pointer;border-radius:10px}
+.chevb svg{position:static;transform:none;stroke:var(--mut);transition:transform .15s}
+.psel.open .chevb svg{transform:rotate(180deg)}
+.stl{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:40;background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #0003;max-height:min(52vh,430px);overflow:auto;padding:6px;overscroll-behavior:contain}
+.stl .sg{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);font-weight:800;margin:10px 8px 4px}
+.sto{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:9px 10px;border-radius:10px;cursor:pointer}
+.sto span{display:flex;flex-direction:column;min-width:0}.sto b{font-size:16px;font-weight:800}.sto small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sto.on,.sto:hover{background:var(--bg)}.sto[aria-selected=true] b{color:var(--acc)}
+.sto.near{color:var(--acc);font-weight:800;font-size:15px;gap:8px}.sto.near svg{position:static;transform:none;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stl .none{padding:12px 10px;color:var(--mut);font-size:14px}
 .gomap{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:15px;color:var(--on-acc);background:var(--acc);border-radius:12px;padding:12px 16px}
 .gomap svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .gomap:hover{filter:brightness(1.07)}
@@ -94,7 +106,7 @@
 .trio a{display:block;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
 .trio b{display:block;font-size:18px;margin-bottom:3px}.trio span{font-size:14px;color:var(--mut)}
 .trio a:hover{border-color:var(--hover)}
-@media (max-width:760px){.avb{grid-template-columns:1fr}.avb .go{width:100%}.trio{grid-template-columns:1fr}.band{padding:18px 16px;border-radius:20px}.hx{padding:16px 0 0}.hx h1{margin:10px 0 0}.lead{font-size:15px}.pick{gap:0;padding:4px 4px 10px}.psel{flex-basis:100%}.psel select{font-size:19px;padding:12px 40px 8px 46px}.gomap{margin-left:46px;padding:7px 12px;font-size:14px;border-radius:10px}.gomap svg{width:16px;height:16px}.now{gap:6px}.ch{font-size:13px;padding:5px 10px;gap:6px}.ch .ic{font-size:16px}.gauge{grid-template-columns:repeat(5,8px)}.sosb{padding:16px 18px;min-height:84px;gap:14px}.sosb svg{width:34px;height:34px}.sosb b{font-size:23px}.sosb small{font-size:13px}}
+@media (max-width:760px){.avb{grid-template-columns:1fr}.avb .go{width:100%}.trio{grid-template-columns:1fr}.band{padding:18px 16px;border-radius:20px}.hx{padding:16px 0 0}.hx h1{margin:10px 0 0}.lead{font-size:15px}.pick{gap:0;padding:4px 4px 10px}.psel{flex-basis:100%}.psel input{font-size:19px;padding:12px 40px 8px 46px}.gomap{margin-left:46px;padding:7px 12px;font-size:14px;border-radius:10px}.gomap svg{width:16px;height:16px}.now{gap:6px}.ch{font-size:13px;padding:5px 10px;gap:6px}.ch .ic{font-size:16px}.gauge{grid-template-columns:repeat(5,8px)}.sosb{padding:16px 18px;min-height:84px;gap:14px}.sosb svg{width:34px;height:34px}.sosb b{font-size:23px}.sosb small{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.kick i,.live .ago i{animation:none}}
 </style>
 
@@ -108,9 +120,9 @@
 <div class="wrap">
  <section class="band stb" aria-labelledby="stT">
   <h2 id="stT">Carte des stations</h2>
-  <label class="pickl" for="stSel">Sélectionne ta station<svg class="ar" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 4h13v17"/><path d="m10 16 5 5 5-5"/></svg></label>
+  <label class="pickl" for="stQ">Sélectionne ta station<svg class="ar" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 4h13v17"/><path d="m10 16 5 5 5-5"/></svg></label>
   <div class="pick">
-   <div class="psel"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="stSel"></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+   <div class="psel"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><input id="stQ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="stList" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Écris ta station"><button class="chevb" id="stTog" type="button" tabindex="-1" aria-label="Voir toutes les stations"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="stl" id="stList" role="listbox" aria-label="Stations" hidden></div></div>
    <a class="gomap" id="goMap" href="station.html#sfl">Voir la carte<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
   <div class="now" id="now" aria-live="polite"></div>
@@ -155,13 +167,47 @@ return `<a href="carte.html#${k}-${id}"><span class="ago${g>10?" old":""}"><i></
 </script>
 <script>
 {
-const S=[["sfl","Saint-François · Valmorel","Savoie"],["flumet","Flumet","Savoie"],["ndb","Notre-Dame-de-Bellecombe","Savoie"],["praz","Praz-sur-Arly","Haute-Savoie"],["manigod","Manigod","Haute-Savoie"],["risoul","Risoul 1850","Hautes-Alpes"],["bresse","La Bresse-Hohneck","Vosges"],["schlucht","La Schlucht","Vosges"]];
+const S=/*catalogue*/[["sfl","Saint-François · Valmorel","Savoie · Vanoise · avec Valmorel",[45.445,6.4],["Valmorel","Saint-François · Valmorel","Grand Domaine","Longchamp"]],["flumet","Flumet","Savoie · Val d'Arly",[45.802,6.52],["Espace Diamant","Val d'Arly"]],["ndb","Notre-Dame-de-Bellecombe","Savoie · Val d'Arly",[45.788,6.555],["Bellecombe","Espace Diamant","Val d'Arly"]],["praz","Praz-sur-Arly","Haute-Savoie · Val d'Arly",[45.822,6.565],["Espace Diamant","Val d'Arly"]],["manigod","Manigod","Haute-Savoie · Aravis",[45.862,6.425],["Aravis","Col de la Croix Fry","Merdassier"]],["risoul","Risoul 1850","Hautes-Alpes · Forêt Blanche",[44.63,6.64],["Forêt Blanche"]],["bresse","La Bresse-Hohneck","Vosges · Hautes-Vosges",[48.038,6.98],["Hohneck"]],["schlucht","La Schlucht","Vosges · col de la Schlucht",[48.062,7.02],["Col de la Schlucht"]]];/*fin*/
 const RC=["#9ccc65","#f2d43a","#f08a24","#d7263d","#7b1f3a"],NM=["","Faible","Limité","Marqué","Fort","Très fort"],VC={jaune:"#f2d43a",orange:"#f08a24",rouge:"#d7263d"};
 const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const WI=c=>c==0?"☀️":c<=2?"🌤️":c==3?"☁️":c<=48?"🌫️":c<=57?"🌦️":c<=67?"🌧️":c<=77?"🌨️":c<=82?"🌦️":c<=86?"🌨️":"⛈️";
 const WT=c=>c==0?"Ciel clair":c<=2?"Peu nuageux":c==3?"Couvert":c<=48?"Brouillard":c<=57?"Bruine":c<=67?"Pluie":c<=77?"Neige":c<=82?"Averses":c<=86?"Averses de neige":"Orage";
-const sel$=document.getElementById("stSel");let sel="sfl",MJ=null;try{const s=localStorage.getItem("st-id");if(S.some(x=>x[0]==s))sel=s}catch(e){}
-sel$.innerHTML=S.map(([id,n,r])=>`<option value="${id}">${E(n)}</option>`).join("");sel$.value=sel;
+const q$=document.getElementById("stQ"),L$=document.getElementById("stList"),P$=q$.parentNode;let sel="sfl",MJ=null;try{const s=localStorage.getItem("st-id");if(S.some(x=>x[0]==s))sel=s}catch(e){}
+// ---------- recherche de station : « la grave », « st francois », « 3 vallees »…
+const NO=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean).map(w=>w=="st"?"saint":w=="ste"?"sainte":w=="trois"?"3":w=="deux"?"2":w).join(" ");
+const ART=/^(les?|la|l) /,IX=S.map(([id,n,r,c,al])=>({id,n,r,dep:r.split(" · ")[0],nn:NO(n),key:NO(n).replace(ART,""),al:al.map(NO),rr:NO(r)}));
+const hasW=(h,w)=>(" "+h).includes(" "+w);
+function find(q){q=NO(q);if(!q)return null;const ws=q.split(" ");const out=[];
+ IX.forEach(x=>{const all=[x.nn,...x.al,x.rr].join(" ");if(!ws.every(w=>hasW(all,w)))return;
+  const sc=(x.nn.startsWith(q)||x.key.startsWith(q))?0:ws.every(w=>hasW(x.nn,w))?1:x.al.some(a=>a.startsWith(q))?2:ws.every(w=>hasW(x.nn+" "+x.al.join(" "),w))?3:4;out.push([sc,x])});
+ return out.sort((a,b)=>a[0]-b[0]||a[1].key.localeCompare(b[1].key)).map(a=>a[1])}
+const PINI='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>';
+let act=-1,opts=[],nearMsg="";
+const nameOf=id=>S.find(x=>x[0]==id)[1];
+function opt(x){return `<button type="button" class="sto" role="option" id="o-${x.id}" data-id="${x.id}" aria-selected="${x.id==sel}"><span><b>${E(x.n)}</b><small>${E(x.r)}</small></span></button>`}
+function render(){const r=find(q$.value==nameOf(sel)?"":q$.value);let h=`<button type="button" class="sto near" data-id="@near">${PINI}${nearMsg||"La station la plus proche de moi"}</button>`;
+ if(r)h+=r.length?r.map(opt).join(""):`<div class="none">Aucune station trouvée. 360 data couvre ${S.length} stations pour l'instant.</div>`;
+ else{const by={};[...IX].sort((a,b)=>a.key.localeCompare(b.key)).forEach(x=>(by[x.dep]=by[x.dep]||[]).push(x));const ORD=["Haute-Savoie","Savoie","Isère","Hautes-Alpes","Alpes-de-Haute-Provence","Alpes-Maritimes","Vosges"];h+=Object.keys(by).sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99||a.localeCompare(b)).map(d=>`<div class="sg">${E(d)}</div>`+by[d].map(opt).join("")).join("")}
+ L$.innerHTML=h;opts=[...L$.querySelectorAll(".sto")];act=r&&r.length?1:-1;mark()}
+function mark(){opts.forEach((o,i)=>o.classList.toggle("on",i==act));const o=opts[act];if(o){q$.setAttribute("aria-activedescendant",o.id||"");o.scrollIntoView({block:"nearest"})}else q$.removeAttribute("aria-activedescendant")}
+function openL(){if(!L$.hidden)return;L$.hidden=false;P$.classList.add("open");q$.setAttribute("aria-expanded","true");render();if(innerWidth<760)P$.scrollIntoView({block:"start",behavior:"smooth"})}
+function closeL(){L$.hidden=true;P$.classList.remove("open");q$.setAttribute("aria-expanded","false");q$.removeAttribute("aria-activedescendant")}
+function choose(id){sel=id;q$.value=nameOf(id);closeL();q$.blur();try{localStorage.setItem("st-id",sel)}catch(err){}draw();const gm=document.getElementById("goMap");gm.classList.remove("pop");void gm.offsetWidth;gm.classList.add("pop")}
+function nearest(){if(!navigator.geolocation){nearMsg="Position indisponible sur cet appareil";render();return}nearMsg="Recherche de ta position…";render();
+ navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,k=Math.cos(la*Math.PI/180);let b=null,bd=1e9;S.forEach(x=>{const d=Math.hypot(x[3][0]-la,(x[3][1]-lo)*k)*111.2;if(d<bd){bd=d;b=x}});nearMsg="";choose(b[0])},
+  e=>{nearMsg=e&&e.code==1?"Position refusée : autorise la localisation pour ce site":"Position introuvable, réessaie dehors";render()},{enableHighAccuracy:false,timeout:12000,maximumAge:600000})}
+q$.value=nameOf(sel);
+q$.addEventListener("focus",()=>{q$.select();openL()});
+q$.addEventListener("click",openL);
+q$.addEventListener("input",()=>{nearMsg="";if(L$.hidden)openL();else render()});
+q$.addEventListener("keydown",e=>{if(e.key=="ArrowDown"||e.key=="ArrowUp"){e.preventDefault();openL();act=Math.max(0,Math.min(opts.length-1,act+(e.key=="ArrowDown"?1:-1)));mark()}
+ else if(e.key=="Enter"){e.preventDefault();const o=opts[act]||opts.find(o=>o.dataset.id!="@near");if(o)o.click()}
+ else if(e.key=="Escape"){q$.value=nameOf(sel);closeL()}});
+L$.addEventListener("mousedown",e=>e.preventDefault());
+L$.addEventListener("click",e=>{const b=e.target.closest(".sto");if(!b)return;if(b.dataset.id=="@near")nearest();else choose(b.dataset.id)});
+document.getElementById("stTog").onclick=()=>{if(L$.hidden){q$.focus()}else{q$.value=nameOf(sel);closeL()}};
+document.addEventListener("click",e=>{if(!P$.contains(e.target)&&!L$.hidden){q$.value=nameOf(sel);closeL()}});
+q$.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==q$&&!L$.hidden&&!nearMsg.startsWith("Recherche")){q$.value=nameOf(sel);closeL()}},150));
 const draw=()=>{const nm=S.find(x=>x[0]==sel)[1];const gm=document.getElementById("goMap");gm.href="station.html#"+sel;gm.setAttribute("aria-label","Voir la carte de "+nm);document.getElementById("aSos").href="station.html#"+sel+"-secours";
  const box=document.getElementById("now");if(!MJ){box.innerHTML='<div class="skel">Météo en cours de chargement…</div>';return}
  const s=MJ.stations&&MJ.stations[sel]||{},pv=sel=="sfl"&&MJ.prevision?MJ.prevision:s.prevision,br=sel=="sfl"&&MJ.bera?MJ.bera:s.bera,vg=sel=="sfl"&&MJ.vigilance?MJ.vigilance:s.vigilance,c=pv&&pv.current,lv=br?+(br.risquemaxi||br.risque1||0):0,v=vg&&vg.jours&&vg.jours[0];
@@ -169,7 +215,6 @@ const draw=()=>{const nm=S.find(x=>x[0]==sel)[1];const gm=document.getElementByI
  h+=lv?`<span class="ch" title="Bulletin Météo-France${br.massif?" · massif "+E(br.massif):""}">Avalanche <b>${lv}/5 ${NM[lv]}</b><span class="gauge" aria-hidden="true">${[1,2,3,4,5].map(k=>`<i style="${k<=lv?"background:"+RC[lv-1]:""}"></i>`).join("")}</span></span>`:`<span class="ch">Avalanche : pas de bulletin pour ce massif</span>`;
  if(v&&VC[v.couleur])h+=`<span class="ch"><i class="dot" style="background:${VC[v.couleur]}"></i>Vigilance <b>${E(v.couleur)}</b></span>`;
  box.innerHTML=h};
-sel$.onchange=()=>{sel=sel$.value;try{localStorage.setItem("st-id",sel)}catch(err){}draw();const gm=document.getElementById("goMap");gm.classList.remove("pop");void gm.offsetWidth;gm.classList.add("pop")};
 draw();fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){MJ=j;draw()}}).catch(()=>{});
 }
 </script>
