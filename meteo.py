@@ -83,5 +83,17 @@ else:
     except Exception as e:
         out["erreurs"].append(f"vigilance : {e}")
 
+# --- Prévisions Météo-France (AROME/ARPEGE) via Open-Meteo, 2000 m vers le col de la Madeleine (sans clé)
+try:
+    u = ("https://api.open-meteo.com/v1/forecast?latitude=45.432&longitude=6.378&elevation=2000"
+         "&models=meteofrance_seamless&timezone=Europe%2FParis&forecast_days=3"
+         "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
+         "&daily=weather_code,temperature_2m_min,temperature_2m_max,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant")
+    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "360data.fr"}), timeout=40) as r:
+        w = json.loads(r.read())
+    out["prevision"] = {"current": w.get("current"), "daily": w.get("daily")}
+except Exception as e:
+    out["erreurs"].append(f"prévisions : {e}")
+
 json.dump(out, open("data/meteo.json", "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1)[:3000])

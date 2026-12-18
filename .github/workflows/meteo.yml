@@ -1,14 +1,17 @@
 name: Météo 360 data
 on:
   schedule:
-    - cron: "40 5 * * *"    # 6 h 40 à Paris (heure d'hiver)
-    - cron: "25 16 * * *"   # 17 h 25 à Paris, après le BERA du soir
+    - cron: "17 5-19 * * *"   # chaque heure de 6 h 17 à 20 h 17 (heure d'hiver de Paris)
   workflow_dispatch: {}
 permissions:
   contents: write
+concurrency:
+  group: meteo
+  cancel-in-progress: false
 jobs:
   meteo:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
