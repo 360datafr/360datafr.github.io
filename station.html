@@ -700,6 +700,8 @@ button,a.b{font:inherit;cursor:pointer}
 #bottom{position:fixed;left:0;right:0;bottom:0;z-index:1001;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:var(--botg)}
 #where{font-size:13px;color:var(--soft);margin:0 2px 8px;min-height:18px;text-shadow:var(--tsh)}
 #where b{color:var(--tx)}
+#where .gps{display:block;font-size:15px;margin-bottom:2px;cursor:pointer}
+#where .gps b{font-variant-numeric:tabular-nums;letter-spacing:.2px}
 .row{display:flex;gap:8px;align-items:stretch}
 #sos{flex:1;border:0;border-radius:16px;background:var(--red);color:#fff;font-size:19px;font-weight:800;letter-spacing:.3px;padding:15px 10px;box-shadow:0 6px 22px #e3263a66;display:flex;align-items:center;justify-content:center;gap:10px}
 #sos svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2}
@@ -1057,7 +1059,7 @@ function onPos(p,quiet){last=p;const ll=[p.coords.latitude,p.coords.longitude],a
  const inBox=!!D.box&&D.box.pad(0.1).contains(ll);
  if(!quiet&&firstFix){firstFix=false;if(!inBox){const sid=STS.find(s=>s.id!=cur&&boxOf(s.id)&&boxOf(s.id).contains(ll));if(sid){toast("Tu es à <b>"+esc(sid.nom)+"</b> : je t'y emmène.",3500);loadStation(sid.id,{then:()=>map.setView(ll,15)});return}}}
  if(follow&&!quiet&&inBox)map.setView(ll,Math.max(map.getZoom(),15),{animate:true});
- const n=nearest(ll);$("#where").innerHTML=(n.inside?nearTxt(n):"Tu es hors du domaine skiable affiché.")+` <span style="color:var(--mut)">· ±${Math.round(a)} m</span>`;
+ const n=nearest(ll);$("#where").innerHTML=`<span class="gps">GPS <b>${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}</b> <span style="color:var(--mut)">±${Math.round(a)} m · copier</span></span>`+(n.inside?nearTxt(n):"Tu es hors du domaine skiable affiché.");
  if($("#sheet").classList.contains("on"))fillSheet()}
 // cadres connus sans rien télécharger (pour reconnaître la station où l'on est)
 const BOX={sfl:[45.39,6.33,45.50,6.47],flumet:[45.775,6.48,45.83,6.56],praz:[45.80,6.53,45.845,6.60],ndb:[45.765,6.50,45.81,6.61],manigod:[45.84,6.39,45.885,6.46],risoul:[44.595,6.59,44.665,6.69],bresse:[48.015,6.94,48.06,7.02],schlucht:[48.048,7.0,48.075,7.04]};
@@ -1174,6 +1176,7 @@ function ouvPill(){const b=$("#ouv");if(!D.ouv||D.ouv.hor){b.classList.remove("o
  b.innerHTML=D.ouv.fresh?`<i class="dot"></i><span><b>${t.L_ouvert}/${t.L}</b> remontées · <b>${t.P_ouvert}/${t.P}</b> pistes ouvertes${t.zone?` <small>(${esc(t.zone)})</small>`:""}${h?` <small>· vérifié à ${h}</small>`:""}</span>${D.ouv.sur?`<small class="sw">${grey?"Fermées en gris":"Tout en couleur"}</small>`:""}`:`<i class="dot old"></i><span>Bulletin d'ouverture pas encore publié aujourd'hui</span>`;
  b.classList.add("on")}
 $("#ouv").onclick=()=>{if(!D.ouv||!D.ouv.fresh||!D.ouv.sur){const a=$("#open");if(a.href&&a.href!="#")window.open(a.href,"_blank","noopener");return}grey=!grey;try{localStorage.setItem("st-grey",grey?"1":"0")}catch(e){}styleOuv();ouvPill();toast(grey?"Pistes et remontées fermées en gris.":"Toutes les pistes en couleur.",2200)};
+$("#where").onclick=async e=>{if(!last||!e.target.closest(".gps"))return;const t=last.coords.latitude.toFixed(5)+", "+last.coords.longitude.toFixed(5);try{await navigator.clipboard.writeText(t);toast("Coordonnées copiées : "+t,2500)}catch(err){toast("Coordonnées : "+t,6000)}};
 fetch("data/horaires.json").then(r=>r.ok?r.json():null).then(j=>{if(j){OUV=j;applyOuv()}}).catch(()=>{});
 fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;MJ=j;if(cur)wxFor(cur);if($("#pick").classList.contains("on"))pickList()}).catch(()=>{});
 // ---------- démarrage : #station dans l'adresse, sinon la dernière vue, sinon Saint-François
