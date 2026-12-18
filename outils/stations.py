@@ -1,37 +1,40 @@
-"""Télécharge depuis OpenStreetMap les pistes, remontées et repères de chaque station
-et écrit data/stations/<id>.json (carte Station de 360 data). © contributeurs OpenStreetMap, ODbL."""
-import json, os, time, urllib.request, math
+"""Télécharge depuis OpenStreetMap (API Overpass) les pistes, remontées et repères de chaque station
+du catalogue (outils/catalogue.json) et écrit data/stations/<id>.json (carte Station de 360 data).
+© contributeurs OpenStreetMap, ODbL.
 
-STATIONS = {
-    "sfl":     {"nom": "Saint-François-Longchamp · Valmorel", "bbox": [45.39, 6.33, 45.50, 6.47], "dep": "73",
-                "ouverture": [["Saint-François", "https://stfrancois.labellemontagne.com/fr/ouverture-des-pistes/"], ["Valmorel", "https://www.valmorel.com/"]],
-                "secours": [["Saint-François-Longchamp", "+33479591038", "04 79 59 10 38"], ["Valmorel", "+33479098026", "04 79 09 80 26"]]},
-    "flumet":  {"nom": "Flumet", "bbox": [45.775, 6.48, 45.83, 6.56], "dep": "73", "ouverture": [["Flumet", "https://flumet.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["Val d'Arly · Espace Diamant", "+33479316195", "04 79 31 61 95"]]},
-    "praz":    {"nom": "Praz-sur-Arly", "bbox": [45.80, 6.53, 45.845, 6.60], "dep": "74", "ouverture": [["Praz-sur-Arly", "https://prazsurarly.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["Val d'Arly · Espace Diamant", "+33479316195", "04 79 31 61 95"]]},
-    "ndb":     {"nom": "Notre-Dame-de-Bellecombe", "bbox": [45.765, 6.50, 45.81, 6.61], "dep": "73", "ouverture": [["Notre-Dame-de-Bellecombe", "https://notredamebellecombe.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["Val d'Arly · Espace Diamant", "+33479316195", "04 79 31 61 95"]]},
-    "manigod": {"nom": "Manigod", "bbox": [45.84, 6.39, 45.885, 6.46], "dep": "74", "ouverture": [["Manigod", "https://manigod.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["Manigod", "+33450326784", "04 50 32 67 84"], ["La Clusaz (domaine relié)", "+33450326515", "04 50 32 65 15"]]},
-    "risoul":  {"nom": "Risoul 1850", "bbox": [44.595, 6.59, 44.665, 6.69], "dep": "05", "ouverture": [["Risoul", "https://risoul.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["Risoul", "+33492462957", "04 92 46 29 57"]]},
-    "bresse":  {"nom": "La Bresse-Hohneck", "bbox": [48.015, 6.94, 48.06, 7.02], "dep": "88", "ouverture": [["La Bresse", "https://labresse.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["La Bresse-Hohneck", "+33329256558", "03 29 25 65 58"]]},
-    "schlucht": {"nom": "La Schlucht", "bbox": [48.048, 7.0, 48.075, 7.04], "dep": "88", "ouverture": [["La Schlucht", "https://laschlucht.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["La Schlucht", "+33329256474", "03 29 25 64 74"]]},
-}
+Une station du catalogue a soit une emprise fixe (bbox), soit un centre approximatif et un rayon :
+dans ce cas l'emprise est calculée à partir des pistes et remontées trouvées dans le rayon."""
+import json, math, os, sys, time, urllib.parse, urllib.request
+
+CAT = json.load(open(os.path.join(os.path.dirname(__file__), "catalogue.json"), encoding="utf-8"))
+SERVEURS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 UA = {"User-Agent": "360data.fr carte des stations (contact via github.com/360datafr)"}
+MIN_PISTES = 4          # en dessous, on garde l'ancien fichier et on le signale dans le rapport
+MARGE_KM = 0.6          # marge autour des pistes trouvées
 
-def osm(b):
-    s, w, n, e = b
-    u = f"https://api.openstreetmap.org/api/0.6/map.json?bbox={w},{s},{e},{n}"
-    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=90) as r:
-        return json.loads(r.read())["elements"]
+def overpass(q):
+    last = None
+    for essai in range(3):
+        for url in SERVEURS:
+            try:
+                data = urllib.parse.urlencode({"data": q}).encode()
+                with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=UA), timeout=200) as r:
+                    return json.loads(r.read())["elements"]
+            except Exception as ex:
+                last = ex; time.sleep(15 * (essai + 1))
+    raise last
 
-def tiles(b, step=0.03):
-    s, w, n, e = b; out = []
-    ny, nx = max(1, math.ceil((n - s) / step)), max(1, math.ceil((e - w) / step))
-    for i in range(ny):
-        for j in range(nx):
-            out.append([s + (n - s) * i / ny, w + (e - w) * j / nx, s + (n - s) * (i + 1) / ny, w + (e - w) * (j + 1) / nx])
-    return out
+def requete(zone):
+    q = ['way["piste:type"="downhill"]', 'way["aerialway"]', 'node["emergency"="defibrillator"]',
+         'node["amenity"~"^(doctors|clinic|pharmacy|restaurant|cafe|bar|fast_food|pub|ski_school|toilets)$"]',
+         'way["amenity"~"^(doctors|clinic|pharmacy|restaurant|cafe|bar|fast_food|pub|ski_school|toilets)$"]',
+         'node["tourism"="alpine_hut"]', 'way["tourism"="alpine_hut"]',
+         'node["tourism"="information"]["information"="office"]', 'way["tourism"="information"]["information"="office"]',
+         'node["place"~"^(village|hamlet|town)$"]', 'node["mountain_pass"="yes"]', 'node["natural"="peak"]["name"]']
+    return "[out:json][timeout:180];(" + "".join(x + zone + ";" for x in q) + ");out geom qt;"
 
 def poi_kind(t):
-    a = t.get("amenity"); 
+    a = t.get("amenity")
     if t.get("emergency") == "defibrillator": return "D"
     if a == "doctors" or a == "clinic": return "M"
     if a == "pharmacy": return "P"
@@ -44,41 +47,68 @@ def poi_kind(t):
     if t.get("natural") == "peak" and t.get("name"): return "K"
     return None
 
+def km(a, b):
+    dy = (a[0] - b[0]) * 111.2; dx = (a[1] - b[1]) * 111.2 * math.cos(math.radians((a[0] + b[0]) / 2))
+    return math.hypot(dx, dy)
+
+rd = lambda v: round(v, 5)
+seul = set(sys.argv[1:])          # python outils/stations.py chamonix lagrave : seulement ces stations
 os.makedirs("data/stations", exist_ok=True)
-rapport = {}
-for sid, cfg in STATIONS.items():
-    nodes, ways = {}, {}
+try:
+    rapport = json.load(open("data/stations/rapport.json", encoding="utf-8"))
+except Exception:
+    rapport = {}
+for cfg in CAT:
+    sid = cfg["id"]
+    if seul and sid not in seul: continue
+    if "bbox" in cfg:
+        s, w, n, e = cfg["bbox"]; zone = f"({s},{w},{n},{e})"
+    else:
+        la, lo = cfg["centre"]; zone = f"(around:{int(cfg['rayon_km'] * 1000)},{la},{lo})"
     try:
-        for t in tiles(cfg["bbox"]):
-            for el in osm(t):
-                if el["type"] == "node": nodes[el["id"]] = el
-                elif el["type"] == "way": ways[el["id"]] = el
-            time.sleep(1.5)
+        els = overpass(requete(zone))
     except Exception as ex:
-        rapport[sid] = f"erreur OSM : {ex}"; continue
+        rapport[sid] = {"erreur": f"Overpass : {str(ex)[:120]}"}; print(sid, rapport[sid]); continue
     P, L, POI = [], [], []
-    rd = lambda v: round(v, 5)
-    for w in ways.values():
-        tg = w.get("tags", {}); pts = [(rd(nodes[n]["lat"]), rd(nodes[n]["lon"])) for n in w.get("nodes", []) if n in nodes]
-        if len(pts) < 2: continue
-        if tg.get("piste:type") == "downhill":
-            P.append([tg.get("name") or tg.get("piste:name") or "", tg.get("piste:difficulty", ""), 1 if tg.get("area") == "yes" else 0, pts])
-        elif tg.get("aerialway") and tg["aerialway"] not in ("station", "pylon", "goods"):
-            L.append([tg.get("name", ""), tg["aerialway"], pts])
-    for el in list(nodes.values()) + list(ways.values()):
-        tg = el.get("tags", {}); k = poi_kind(tg)
+    for el in els:
+        tg = el.get("tags", {})
+        if el["type"] == "way":
+            pts = [(rd(g["lat"]), rd(g["lon"])) for g in el.get("geometry", []) if g]
+            if len(pts) >= 2:
+                if tg.get("piste:type") == "downhill":
+                    P.append([tg.get("name") or tg.get("piste:name") or "", tg.get("piste:difficulty", ""), 1 if tg.get("area") == "yes" else 0, pts])
+                    continue
+                if tg.get("aerialway") and tg["aerialway"] not in ("station", "pylon", "goods", "zip_line"):
+                    L.append([tg.get("name", ""), tg["aerialway"], pts])
+                    continue
+        k = poi_kind(tg)
         if not k or (not tg.get("name") and k in "VCKRIE"): continue
-        if el["type"] == "node": la, lo = el["lat"], el["lon"]
+        if el["type"] == "node": pla, plo = el["lat"], el["lon"]
         else:
-            ps = [nodes[n] for n in el.get("nodes", []) if n in nodes]
-            if not ps: continue
-            la, lo = sum(p["lat"] for p in ps) / len(ps), sum(p["lon"] for p in ps) / len(ps)
-        POI.append([k, tg.get("name", ""), rd(la), rd(lo), tg.get("ele", "")])
-    s, w, n, e = cfg["bbox"]
-    json.dump({"id": sid, "nom": cfg["nom"], "bbox": cfg["bbox"], "centre": [(s + n) / 2, (w + e) / 2], "dep": cfg["dep"],
-               "ouverture": cfg["ouverture"], "secours": cfg["secours"], "pistes": P, "remontees": L, "poi": POI,
+            g = [x for x in el.get("geometry", []) if x]
+            if not g: continue
+            pla, plo = sum(x["lat"] for x in g) / len(g), sum(x["lon"] for x in g) / len(g)
+        POI.append([k, tg.get("name", ""), rd(pla), rd(plo), tg.get("ele", "")])
+    if "bbox" in cfg:
+        bbox = cfg["bbox"]; centre = [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2]
+    else:
+        c = cfg["centre"]; R = cfg["rayon_km"]
+        pts = [p for x in P + L for p in x[-1] if km(p, c) <= R]
+        if len(P) < MIN_PISTES or len(pts) < 10:
+            rapport[sid] = {"erreur": f"trop peu de pistes dans le rayon ({len(P)} pistes, {len(L)} remontées)"}; print(sid, rapport[sid]); continue
+        dl = MARGE_KM / 111.2; dg = MARGE_KM / (111.2 * math.cos(math.radians(c[0])))
+        bbox = [round(min(p[0] for p in pts) - dl, 4), round(min(p[1] for p in pts) - dg, 4),
+                round(max(p[0] for p in pts) + dl, 4), round(max(p[1] for p in pts) + dg, 4)]
+        centre = c
+        POI = [x for x in POI if bbox[0] <= x[2] <= bbox[2] and bbox[1] <= x[3] <= bbox[3]]
+    json.dump({"id": sid, "nom": cfg["nom"], "bbox": bbox, "centre": centre, "dep": cfg["dep"],
+               "ouverture": cfg.get("ouverture", []), "secours": cfg.get("secours", []), "pistes": P, "remontees": L, "poi": POI,
                "source": "© contributeurs OpenStreetMap (ODbL)"},
-              open(f"data/stations/{sid}.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    rapport[sid] = {"pistes": len(P), "nommees": len({p[0] for p in P if p[0]}), "remontees": len(L), "reperes": len(POI)}
-json.dump(rapport, open("data/stations/rapport.json", "w"), ensure_ascii=False, indent=1)
-print(json.dumps(rapport, ensure_ascii=False, indent=1))
+              open(f"data/stations/{sid}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    noms = sorted({x[0] for x in L if x[0]})
+    rapport[sid] = {"pistes": len(P), "nommees": len({p[0] for p in P if p[0]}), "remontees": len(L), "reperes": len(POI),
+                    "bbox": bbox, "exemples": noms[:6]}
+    print(sid, json.dumps(rapport[sid], ensure_ascii=False))
+    time.sleep(8)
+rapport = {c["id"]: rapport[c["id"]] for c in CAT if c["id"] in rapport}
+json.dump(rapport, open("data/stations/rapport.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
