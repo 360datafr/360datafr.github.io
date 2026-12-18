@@ -745,7 +745,8 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 .poi.S{background:#e3263a;width:28px;height:28px;font-size:17px}.poi.D{background:#0e9f6e}.poi.M,.poi.P{background:#0e9f6e;font-size:15px}.poi.I{background:#2563eb;font-family:Georgia,serif;font-style:italic}.poi.R{background:#7c3aed;font-size:13px}.poi.E{background:#ea580c;font-size:8px;width:26px}.poi.W{background:#64748b;font-size:9px}
 .share{display:flex;gap:8px;margin:4px 0 6px}
 .share button,.share a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:12px;padding:11px 8px;font-size:14px;font-weight:700;text-decoration:none;min-height:46px}
-.share button:first-child{flex:1.6}
+.share button:first-child{flex:2.4}
+.shl{font-size:13px;color:var(--mut);margin:12px 2px 6px;line-height:1.4}.shl b{color:var(--tx)}
 .share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .share [aria-disabled=true]{opacity:.45;pointer-events:none}
 .pin{width:26px;height:26px;border-radius:50% 50% 50% 0;background:#e3263a;border:3px solid #fff;transform:rotate(-45deg);box-shadow:0 3px 10px #0007}
@@ -867,7 +868,8 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
   <div class="shs" id="shS"></div>
   <div id="pos"><div class="lbl">Ta position</div><div class="co" id="co">Recherche GPS…</div><div class="near" id="near"></div><div class="warn" id="pw"></div></div>
   <div id="calls"></div>
-  <div class="share"><button id="shr" type="button" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Partager ma position</button><a id="sms" aria-disabled="true" href="#"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>SMS</a><button id="cpy" type="button" aria-disabled="true"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copier</button></div>
+  <div class="shl">Les secours des pistes répondent sur une ligne fixe : <b>appelle</b> et lis-leur ta position. Pour prévenir un ami ou un proche :</div>
+  <div class="share"><button id="shr" type="button" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Envoyer ma position à un proche</button><button id="cpy" type="button" aria-disabled="true"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copier</button></div>
   <div class="e112">Hors du domaine skiable, ou si personne ne répond : <a href="tel:112">112</a></div>
   <ul class="tips"><li>Lis ta position au secouriste et dis ce qui s'est passé.</li><li>Reste où tu es, protège la victime (skis plantés en croix au-dessus).</li><li>Garde ton téléphone allumé et joignable.</li></ul>
  </div>
@@ -1088,8 +1090,8 @@ function shareText(){if(!last)return "";const ll=[last.coords.latitude,last.coor
  const near=n.piste&&n.pd<250?"piste "+n.piste.name:(n.lift&&n.ld<600?(n.lift.n||"une remontée"):"");
  const la=ll[0].toFixed(5),lo=ll[1].toFixed(5);
  return `📍 Ma position (360 data)\n${la}, ${lo} (±${Math.round(last.coords.accuracy)} m)\n${s.nom}${v?" · "+v:""}${near?" · près de "+near:""}\nCarte : https://360data.fr/station.html#${cur}@${la},${lo}`}
-function shareUi(){const t=shareText(),on=!!t;["#shr","#sms","#cpy"].forEach(k=>$(k).setAttribute("aria-disabled",on?"false":"true"));$("#sms").href=on?"sms:?&body="+encodeURIComponent(t):"#"}
-$("#shr").onclick=async()=>{const t=shareText();if(!t)return;if(navigator.share){try{await navigator.share({title:"Ma position",text:t})}catch(e){}}else{$("#cpy").click()}};
+function shareUi(){const on=!!shareText();["#shr","#cpy"].forEach(k=>$(k).setAttribute("aria-disabled",on?"false":"true"))}
+$("#shr").onclick=async()=>{const t=shareText();if(!t)return;if(navigator.share){try{await navigator.share({title:"Ma position",text:t})}catch(e){}}else{location.href="sms:?&body="+encodeURIComponent(t)}};
 $("#cpy").onclick=async()=>{const t=shareText();if(!t)return;try{await navigator.clipboard.writeText(t);toast("Position copiée : colle-la dans un message.",3000)}catch(e){toast(esc(t).replace(/\n/g,"<br>"),9000)}};
 $("#sos").onclick=()=>{$("#co").textContent="Recherche GPS…";$("#near").textContent="";$("#pw").textContent="";$("#sheet").classList.add("on");if(last){const ll=[last.coords.latitude,last.coords.longitude],s=STS.find(s=>boxOf(s.id).contains(ll));if(s&&s.id!=cur){loadStation(s.id,{keepView:true});}}fillSheet();startGeo()};
 $("#shX").onclick=()=>$("#sheet").classList.remove("on");
