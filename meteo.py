@@ -83,6 +83,21 @@ else:
     except Exception as e:
         out["erreurs"].append(f"vigilance : {e}")
 
+# --- Quelles API répondent avec cette clé ? (200 = abonnée, 401/403 = pas abonnée)
+out["abonnements"] = {}
+if KEY:
+    for nom, u in {"BRA (avalanche)": f"{BASE}/DPBRA/v1/liste-massifs",
+                   "Vigilance": f"{BASE}/DPVigilance/v1/cartevigilance/encours",
+                   "Observations": f"{BASE}/DPObs/v1/liste-stations",
+                   "Paquet observations": f"{BASE}/DPPaquetObs/v1/liste-stations"}.items():
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"apikey": KEY}), timeout=30) as r:
+                out["abonnements"][nom] = r.status
+        except urllib.error.HTTPError as e:
+            out["abonnements"][nom] = e.code
+        except Exception as e:
+            out["abonnements"][nom] = str(e)[:60]
+
 # --- Prévisions Météo-France (AROME/ARPEGE) via Open-Meteo, 2000 m vers le col de la Madeleine (sans clé)
 try:
     u = ("https://api.open-meteo.com/v1/forecast?latitude=45.432&longitude=6.378&elevation=2000"
