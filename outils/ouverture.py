@@ -148,6 +148,10 @@ def main():
                 # bulletin propre à la station : on reprend ses compteurs officiels tels quels
                 if sid not in SECT and "LIFTS" in tot and "DOWNHILL_SKIING" in tot:
                     total = {"L_ouvert": tot["LIFTS"][0], "L": tot["LIFTS"][1], "P_ouvert": tot["DOWNHILL_SKIING"][0], "P": tot["DOWNHILL_SKIING"][1], "officiel": True}
+                elif "LIFTS" in tot and "DOWNHILL_SKIING" in tot and calc["L_ouvert"] + calc["P_ouvert"] == 0 and tot["LIFTS"][0] + tot["DOWNHILL_SKIING"][0] > 0:
+                    # bulletin commun et pas encore de mémoire de la journée : compteurs officiels de tout le bulletin, en le disant
+                    total = {"L_ouvert": tot["LIFTS"][0], "L": tot["LIFTS"][1], "P_ouvert": tot["DOWNHILL_SKIING"][0], "P": tot["DOWNHILL_SKIING"][1],
+                             "officiel": True, "zone": {"val-d-arly": "tout le Val d'Arly", "manigod": "Manigod + La Clusaz"}.get(slug, slug)}
                 else:
                     total = dict(calc, officiel=False)
                 res["stations"][sid] = {"bulletin": slug, "maj": maj, "items": items, "total": total, "calcul": calc, "totaux_bulletin": tot}
