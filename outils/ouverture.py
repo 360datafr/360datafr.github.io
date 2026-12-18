@@ -164,7 +164,7 @@ def main():
     f = "data/ouverture.json"
     try:
         old = json.load(open(f))
-        same = {k: v["items"] for k, v in old.get("stations", {}).items()} == {k: v["items"] for k, v in res["stations"].items()}
+        same = {k: (v["items"], v.get("total")) for k, v in old.get("stations", {}).items()} == {k: (v["items"], v.get("total")) for k, v in res["stations"].items()}
         age = time.time() - time.mktime(time.strptime(old["maj"][:16], "%Y-%m-%dT%H:%M")) + time.timezone
         if same and age < 3600 and not res["erreurs"]:
             print("rien de changé"); return
