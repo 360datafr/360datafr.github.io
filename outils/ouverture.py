@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 # station du site -> bulletin Lumiplan (Flumet, N.-D.-de-Bellecombe et Praz partagent celui du Val d'Arly)
 SLUG = {"sfl": "saint-francois-longchamp", "flumet": "val-d-arly", "ndb": "val-d-arly", "praz": "val-d-arly",
         "manigod": "manigod", "risoul": "risoul", "schlucht": "la-schlucht",
-        "bresse": ["la-bresse-hohneck", "labresse-hohneck", "bresse-hohneck", "la-bresse", "hohneck", "labresse"]}
+        "bresse": "bresse"}
 CAND = {
   "sfl": ["saint-francois-longchamp", "st-francois-longchamp", "saint-francois", "stfrancois"],
   "val": ["valmorel"],
@@ -128,17 +128,19 @@ def main():
     json.dump(res, open(f, "w"), ensure_ascii=False, separators=(",", ":"))
 
 if os.environ.get("SONDE"):
-    for sid, cs in CAND.items():
-        for c in cs:
-            try:
-                h = get(URL.format(c)); t = toks(h)
-            except Exception as e:
-                print(sid, c, "ERREUR", e); continue
-            n = sum(1 for x in t if x[0] == "img" and "runway" in x[1])
-            print(f"== {sid} {c} : {len(h)} octets, {len(t)} jetons, {n} icones d'etat")
-            if n and sid in ("sfl", "schlucht"):
-                for x in t[:900]: print("   ", x)
-            time.sleep(1)
+    for c in [x.strip() for x in os.environ["SONDE"].split(",") if x.strip()]:
+        u = c if c.startswith("http") else URL.format(c)
+        try:
+            h = get(u); t = toks(h)
+        except Exception as e:
+            print("==", c, "ERREUR", e); continue
+        n = sum(1 for x in t if x[0] == "img" and "runway" in x[1])
+        print(f"== {c} : {len(h)} octets, {len(t)} jetons, {n} icones d'etat")
+        if "totaux" in h:
+            i = h.index("totaux"); print("   TOTAUX:", re.sub(r"\s+", " ", h[i-200:i+1800]))
+        if n == 0 and len(h) > 2000:
+            for x in t[:400]: print("   ", x)
+        time.sleep(1)
     sys.exit(0)
 
 if __name__ == "__main__" and not os.environ.get("SONDE"):
