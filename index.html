@@ -30,8 +30,26 @@
 .band h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.5px;margin:0 0 4px}
 .band .sub{margin:0 0 14px;color:var(--soft)}
 .stb{background:linear-gradient(160deg,var(--st1),var(--bg2) 55%)}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.sc{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 9px;min-height:58px;transition:border-color .15s}
+.pickl{display:block;font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px}
+.pick{position:relative;max-width:560px}
+.pick select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:20px;font-weight:800;color:var(--ink);background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:14px 46px 14px 50px;cursor:pointer;box-shadow:var(--shadow)}
+.pick select:hover{border-color:var(--hover)}
+.pick select:focus-visible{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--g1)}
+.pick svg{position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pick .pin{left:16px}.pick .chev{right:16px;stroke:var(--mut)}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.now>div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
+.now small{display:block;font-size:12.5px;color:var(--mut);line-height:1.35}
+.nw{display:flex;align-items:center;gap:12px}
+.nw .ic{font-size:30px;line-height:1}
+.nw b{font-size:28px;line-height:1;font-weight:800}
+.nr b{display:block;font-size:19px;line-height:1.2;margin:2px 0 8px}
+.gauge{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.gauge i{height:8px;border-radius:4px;background:var(--line)}
+.nv{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.nv i{width:12px;height:12px;border-radius:50%;flex:none}
+.now .skel{color:var(--mut);font-size:14px}
+.sc-old{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 9px;min-height:58px;transition:border-color .15s}
 .sc:hover,.sc:focus-visible{border-color:var(--hover)}
 .sc[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px var(--g1)}
 .sc b{font-size:15px;line-height:1.2}
@@ -61,7 +79,7 @@
 .trio a{display:block;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
 .trio b{display:block;font-size:18px;margin-bottom:3px}.trio span{font-size:14px;color:var(--mut)}
 .trio a:hover{border-color:var(--hover)}
-@media (max-width:760px){.acts{grid-template-columns:1fr}.avb{grid-template-columns:1fr}.avb .go{width:100%}.trio{grid-template-columns:1fr}.band{padding:18px 16px;border-radius:20px}.chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sc{min-height:0;padding:8px 10px 7px}.sc b{font-size:14px}.hx{padding:16px 0 0}.hx h1{margin:10px 0 0}.lead{display:none}.band .sub{margin-bottom:10px}.acts{margin-top:12px}}
+@media (max-width:760px){.acts{grid-template-columns:1fr}.avb{grid-template-columns:1fr}.avb .go{width:100%}.trio{grid-template-columns:1fr}.band{padding:18px 16px;border-radius:20px}.pick select{font-size:18px}.now{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.nv{grid-column:1/-1}.nw b{font-size:24px}.hx{padding:16px 0 0}.hx h1{margin:10px 0 0}.lead{display:none}.band .sub{margin-bottom:10px}.acts{margin-top:12px}}
 @media (prefers-reduced-motion:reduce){.kick i,.live .ago i{animation:none}}
 </style>
 
@@ -75,13 +93,14 @@
 <div class="wrap">
  <section class="band stb" aria-labelledby="stT">
   <h2 id="stT">Carte des stations</h2>
-  <p class="sub">Sélectionne ta station</p>
-  <div class="chips" id="chips"></div>
+  <label class="pickl" for="stSel">Sélectionne ta station</label>
+  <div class="pick"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="stSel"></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+  <div class="now" id="now" aria-live="polite"></div>
   <div class="acts">
    <a class="open" id="aOpen" href="station.html#sfl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b id="aOpenT">Ouvrir la carte</b><small>Pistes, remontées, horaires, météo, ta position</small></span></a>
    <a class="sos" id="aSos" href="station.html#sfl-secours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span><b>Secours</b><small>Appeler les secours et donner ta position GPS</small></span></a>
   </div>
-  <p class="fine">Le chiffre sur 5 : risque d'avalanche maximal du bulletin Météo-France du massif. Urgence vitale : 112.</p>
+  <p class="fine" id="src">Météo et risque d'avalanche : Météo-France. Urgence vitale : 112.</p>
  </section>
 
  <section class="band avb" aria-labelledby="avT">
@@ -120,14 +139,21 @@ return `<a href="carte.html#${k}-${id}"><span class="ago${g>10?" old":""}"><i></
 </script>
 <script>
 {
-const S=[["sfl","Saint-François · Valmorel","Savoie"],["flumet","Flumet","Savoie"],["ndb","N.-D.-de-Bellecombe","Savoie"],["praz","Praz-sur-Arly","Haute-Savoie"],["manigod","Manigod","Haute-Savoie"],["risoul","Risoul 1850","Hautes-Alpes"],["bresse","La Bresse-Hohneck","Vosges"],["schlucht","La Schlucht","Vosges"]];
-const RC=["#cfe3a6","#f2d43a","#f08a24","#d7263d","#7b1f3a"],E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let sel="sfl",MJ=null;try{const s=localStorage.getItem("st-id");if(S.some(x=>x[0]==s))sel=s}catch(e){}
-const draw=()=>{document.getElementById("chips").innerHTML=S.map(([id,nm,r])=>{let m=E(r);if(MJ){const s=MJ.stations&&MJ.stations[id]||{},pv=id=="sfl"&&MJ.prevision?MJ.prevision:s.prevision,br=id=="sfl"&&MJ.bera?MJ.bera:s.bera,lv=br?+(br.risquemaxi||br.risque1||0):0,t=pv&&pv.current?Math.round(pv.current.temperature_2m):null;
- m=(lv?`<span class="rk" style="background:${RC[lv-1]};${lv>=4?"color:#fff":""}">${lv}/5</span>`:`<span>pas de bulletin</span>`)+(t!=null?`<span>${t}°</span>`:"")}
- return `<button type="button" class="sc" data-id="${id}" aria-pressed="${id==sel}"><b>${E(nm)}</b><span class="mt">${m}</span></button>`}).join("");
- const nm=S.find(x=>x[0]==sel)[1];document.getElementById("aOpen").href="station.html#"+sel;document.getElementById("aSos").href="station.html#"+sel+"-secours";document.getElementById("aOpenT").textContent="Carte · "+nm};
-document.getElementById("chips").onclick=e=>{const b=e.target.closest(".sc");if(!b)return;sel=b.dataset.id;try{localStorage.setItem("st-id",sel)}catch(err){}draw()};
+const S=[["sfl","Saint-François · Valmorel","Savoie"],["flumet","Flumet","Savoie"],["ndb","Notre-Dame-de-Bellecombe","Savoie"],["praz","Praz-sur-Arly","Haute-Savoie"],["manigod","Manigod","Haute-Savoie"],["risoul","Risoul 1850","Hautes-Alpes"],["bresse","La Bresse-Hohneck","Vosges"],["schlucht","La Schlucht","Vosges"]];
+const RC=["#9ccc65","#f2d43a","#f08a24","#d7263d","#7b1f3a"],NM=["","Faible","Limité","Marqué","Fort","Très fort"],VC={jaune:"#f2d43a",orange:"#f08a24",rouge:"#d7263d"};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const WI=c=>c==0?"☀️":c<=2?"🌤️":c==3?"☁️":c<=48?"🌫️":c<=57?"🌦️":c<=67?"🌧️":c<=77?"🌨️":c<=82?"🌦️":c<=86?"🌨️":"⛈️";
+const WT=c=>c==0?"Ciel clair":c<=2?"Peu nuageux":c==3?"Couvert":c<=48?"Brouillard":c<=57?"Bruine":c<=67?"Pluie":c<=77?"Neige":c<=82?"Averses":c<=86?"Averses de neige":"Orage";
+const sel$=document.getElementById("stSel");let sel="sfl",MJ=null;try{const s=localStorage.getItem("st-id");if(S.some(x=>x[0]==s))sel=s}catch(e){}
+sel$.innerHTML=S.map(([id,n,r])=>`<option value="${id}">${E(n)}</option>`).join("");sel$.value=sel;
+const draw=()=>{const nm=S.find(x=>x[0]==sel)[1];document.getElementById("aOpen").href="station.html#"+sel;document.getElementById("aSos").href="station.html#"+sel+"-secours";document.getElementById("aOpenT").textContent="Carte · "+nm;
+ const box=document.getElementById("now");if(!MJ){box.innerHTML='<div class="skel">Météo en cours de chargement…</div>';return}
+ const s=MJ.stations&&MJ.stations[sel]||{},pv=sel=="sfl"&&MJ.prevision?MJ.prevision:s.prevision,br=sel=="sfl"&&MJ.bera?MJ.bera:s.bera,vg=sel=="sfl"&&MJ.vigilance?MJ.vigilance:s.vigilance,c=pv&&pv.current,lv=br?+(br.risquemaxi||br.risque1||0):0,v=vg&&vg.jours&&vg.jours[0];
+ let h=c?`<div class="nw"><span class="ic" aria-hidden="true">${WI(c.weather_code)}</span><span><b>${Math.round(c.temperature_2m)}°</b><small>${WT(c.weather_code)} · vent ${Math.round(c.wind_speed_10m)} km/h</small></span></div>`:`<div class="skel">Météo indisponible</div>`;
+ h+=lv?`<div class="nr"><small>Risque d'avalanche${br.massif?" · "+E(br.massif):""}</small><b>${lv}/5 · ${NM[lv]}</b><div class="gauge" aria-hidden="true">${[1,2,3,4,5].map(k=>`<i style="${k<=lv?"background:"+RC[lv-1]:""}"></i>`).join("")}</div></div>`:`<div class="nr"><small>Risque d'avalanche</small><b style="font-size:15px">Pas de bulletin Météo-France pour ce massif</b></div>`;
+ if(v&&VC[v.couleur])h+=`<div class="nv"><i style="background:${VC[v.couleur]}"></i>Vigilance ${E(v.couleur)}${v.phenomenes&&v.phenomenes.length?" : "+v.phenomenes.filter(p=>VC[p.couleur]).map(p=>E(p.phenomene)).join(", "):""}</div>`;
+ box.innerHTML=h};
+sel$.onchange=()=>{sel=sel$.value;try{localStorage.setItem("st-id",sel)}catch(err){}draw()};
 draw();fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){MJ=j;draw()}}).catch(()=>{});
 }
 </script>
