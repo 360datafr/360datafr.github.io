@@ -55,6 +55,21 @@ LIFT = ("CHAIRLIFT", "SURFACE_LIFT", "GONDOLA", "CABLE", "ROPE_TOW", "MAGIC_CARP
 PISTE = ("DOWNHILL_SKIING", "BOARDERCROSS", "SNOWPARK", "SLEDDING", "FREERIDE", "SKI_TOURING", "NORDIC", "SNOWSHOE", "COASTER", "LUGE")
 COUL = {"GREEN": "v", "BLUE": "b", "RED": "r", "BLACK": "n"}
 
+def totaux(t):
+    """Compteurs officiels affichés en tête du bulletin : {'LIFTS': [ouvertes, total], 'DOWNHILL_SKIING': [...], ...}."""
+    res, cur, nums = {}, None, []
+    for k, a, b in t:
+        if k == "img" and b == "activité":
+            if cur and len(nums) >= 2: res[cur] = nums[:2]
+            cur, nums = a.rsplit(".", 1)[0].upper(), []
+            continue
+        if cur and k == "txt":
+            m = re.findall(r"\d+", a)
+            if m and re.fullmatch(r"/?\s*\d+", a.strip()): nums.append(int(m[0]))
+        if cur and k == "cls" and "POI_title" in b: break
+    if cur and len(nums) >= 2: res[cur] = nums[:2]
+    return res
+
 def parse(t):
     """Jetons -> liste d'éléments {k: 'L' remontée / 'P' piste / 'A' autre, ty, n, h, s, sec}."""
     out, sec, it, maj, want = [], "", None, "", None
@@ -95,22 +110,28 @@ def main():
         for slug in ([slugs] if isinstance(slugs, str) else slugs):
             if slug not in cache:
                 try:
-                    items, maj = parse(toks(get(URL.format(slug))))
-                    cache[slug] = (items, maj)
+                    tk = toks(get(URL.format(slug)))
+                    items, maj = parse(tk)
+                    cache[slug] = (items, maj, totaux(tk))
                 except Exception as e:
-                    cache[slug] = ([], ""); res["erreurs"].append(f"{slug} : {e}")
+                    cache[slug] = ([], "", {}); res["erreurs"].append(f"{slug} : {e}")
                 time.sleep(1)
-            items, maj = cache[slug]
+            items, maj, tot = cache[slug]
             if sid in SECT:
                 items = [x for x in items if SECT[sid] in nr(x["sec"])]
             if items:
                 # même calcul que le site officiel : remontées = toutes ; pistes = ski alpin seulement
                 L_ = [x for x in items if x["k"] == "L"]
                 A_ = [x for x in items if x["ty"].startswith("DOWNHILL_SKIING")]
-                res["stations"][sid] = {"bulletin": slug, "maj": maj, "items": items,
-                    "total": {"L_ouvert": sum(x["s"] == "ouvert" for x in L_), "L": len(L_),
-                              "P_ouvert": sum(x["s"] == "ouvert" for x in A_), "P": len(A_)}}
-                print(f"{sid:9} {slug:26} {len(items):3} éléments  {res['stations'][sid]['total']}  {maj}")
+                calc = {"L_ouvert": sum(x["s"] == "ouvert" for x in L_), "L": len(L_),
+                        "P_ouvert": sum(x["s"] == "ouvert" for x in A_), "P": len(A_)}
+                # bulletin propre à la station : on reprend ses compteurs officiels tels quels
+                if sid not in SECT and "LIFTS" in tot and "DOWNHILL_SKIING" in tot:
+                    total = {"L_ouvert": tot["LIFTS"][0], "L": tot["LIFTS"][1], "P_ouvert": tot["DOWNHILL_SKIING"][0], "P": tot["DOWNHILL_SKIING"][1], "officiel": True}
+                else:
+                    total = dict(calc, officiel=False)
+                res["stations"][sid] = {"bulletin": slug, "maj": maj, "items": items, "total": total, "calcul": calc, "totaux_bulletin": tot}
+                print(f"{sid:9} {slug:26} {len(items):3} éléments  affiché {total}  recalculé {calc}  bulletin {tot}  {maj}")
                 break
         else:
             print(f"{sid:9} pas de bulletin trouvé")
