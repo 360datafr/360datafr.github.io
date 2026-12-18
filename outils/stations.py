@@ -5,19 +5,21 @@ du catalogue (outils/catalogue.json) et écrit data/stations/<id>.json (carte St
 Une station du catalogue a soit une emprise fixe (bbox), soit un centre approximatif et un rayon :
 dans ce cas l'emprise est calculée à partir des pistes et remontées trouvées dans le rayon."""
 import json, math, os, sys, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 CAT = json.load(open(os.path.join(os.path.dirname(__file__), "catalogue.json"), encoding="utf-8"))
-SERVEURS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+# deux serveurs publics, une requête à la fois sur chacun
+SERVEURS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 UA = {"User-Agent": "360data.fr carte des stations (contact via github.com/360datafr)"}
 MIN_PISTES = 4          # en dessous, on garde l'ancien fichier et on le signale dans le rapport
 MARGE_KM = 0.6          # marge autour des pistes trouvées
 BUDGET_S = float(os.environ.get("BUDGET_MIN", "55")) * 60   # au-delà, on s'arrête et on garde ce qui est fait
 T0 = time.time()
 
-def overpass(q):
+def overpass(q, prefere=0):
     last = None
     for essai in range(2):
-        for url in SERVEURS:
+        for url in SERVEURS[prefere:] + SERVEURS[:prefere]:
             try:
                 data = urllib.parse.urlencode({"data": q}).encode()
                 with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=UA), timeout=110) as r:
@@ -60,12 +62,10 @@ try:
     rapport = json.load(open("data/stations/rapport.json", encoding="utf-8"))
 except Exception:
     rapport = {}
-# d'abord les stations qui n'ont pas encore de carte
-for cfg in sorted(CAT, key=lambda c: os.path.exists(f"data/stations/{c['id']}.json")):
+def traiter(cfg, prefere):
     sid = cfg["id"]
-    if seul and sid not in seul: continue
     if time.time() - T0 > BUDGET_S:
-        print(sid, "reporté au prochain passage (temps écoulé)", flush=True); continue
+        print(sid, "reporté au prochain passage (temps écoulé)", flush=True); return
     if "bbox" in cfg:
         s, w, n, e = cfg["bbox"]
     else:
@@ -73,9 +73,9 @@ for cfg in sorted(CAT, key=lambda c: os.path.exists(f"data/stations/{c['id']}.js
         s, w, n, e = round(la - dl, 4), round(lo - dg, 4), round(la + dl, 4), round(lo + dg, 4)
     zone = f"({s},{w},{n},{e})"
     try:
-        els = overpass(requete(zone))
+        els = overpass(requete(zone), prefere)
     except Exception as ex:
-        rapport[sid] = {"erreur": f"Overpass : {str(ex)[:120]}"}; print(sid, rapport[sid]); continue
+        rapport[sid] = {"erreur": f"Overpass : {str(ex)[:120]}"}; print(sid, rapport[sid], flush=True); return
     P, L, POI = [], [], []
     for el in els:
         tg = el.get("tags", {})
@@ -102,7 +102,7 @@ for cfg in sorted(CAT, key=lambda c: os.path.exists(f"data/stations/{c['id']}.js
         c = cfg["centre"]; R = cfg["rayon_km"]
         pts = [p for x in P + L for p in x[-1] if km(p, c) <= R]
         if len(P) < MIN_PISTES or len(pts) < 10:
-            rapport[sid] = {"erreur": f"trop peu de pistes dans le rayon ({len(P)} pistes, {len(L)} remontées)"}; print(sid, rapport[sid]); continue
+            rapport[sid] = {"erreur": f"trop peu de pistes dans le rayon ({len(P)} pistes, {len(L)} remontées)"}; print(sid, rapport[sid], flush=True); return
         dl = MARGE_KM / 111.2; dg = MARGE_KM / (111.2 * math.cos(math.radians(c[0])))
         bbox = [round(min(p[0] for p in pts) - dl, 4), round(min(p[1] for p in pts) - dg, 4),
                 round(max(p[0] for p in pts) + dl, 4), round(max(p[1] for p in pts) + dg, 4)]
@@ -116,6 +116,14 @@ for cfg in sorted(CAT, key=lambda c: os.path.exists(f"data/stations/{c['id']}.js
     rapport[sid] = {"pistes": len(P), "nommees": len({p[0] for p in P if p[0]}), "remontees": len(L), "reperes": len(POI),
                     "bbox": bbox, "exemples": noms[:6]}
     print(sid, json.dumps(rapport[sid], ensure_ascii=False), flush=True)
-    time.sleep(8)
+    time.sleep(5)
+
+# d'abord les stations qui n'ont pas encore de carte ; deux à la fois, une par serveur
+todo = [c for c in sorted(CAT, key=lambda c: os.path.exists(f"data/stations/{c['id']}.json")) if not seul or c["id"] in seul]
+with ThreadPoolExecutor(max_workers=2) as ex:
+    def sur(ic):
+        try: traiter(ic[1], ic[0] % 2)
+        except Exception as e: rapport[ic[1]["id"]] = {"erreur": str(e)[:120]}; print(ic[1]["id"], "erreur", e, flush=True)
+    list(ex.map(sur, enumerate(todo)))
 rapport = {c["id"]: rapport[c["id"]] for c in CAT if c["id"] in rapport}
 json.dump(rapport, open("data/stations/rapport.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
