@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sources – 360 data</title>
+<meta name="claude:search" content="Page sources et avertissement de 360 data : d'où viennent les observations d'avalanches, le relief et les pentes, comment les chiffres sont calculés, et rappel que le site est informatif et ne sert pas à décider d'une sortie en montagne.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="index.html">360 <b>data</b></a><a class="l" href="index.html">Accueil</a><a class="l" href="station.html">Station</a><a class="l" href="carte.html">Avalanches 3D</a><a class="l" href="comprendre.html">Comprendre</a><a class="l" href="chiffres.html">Chiffres</a><a class="l on" href="sources.html">Sources</a></div></nav>
+<style>
+.warn{background:#2a1408;border:1px solid #6b3215;border-radius:14px;padding:22px;margin:40px 0 10px}
+.warn h2{color:var(--acc)}
+@media(max-width:700px){.warn{margin:22px 0 6px;padding:18px}}
+dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:10px 24px}dt{font-weight:700}dd{margin:0;color:#cdd7de}
+@media(max-width:700px){dl{grid-template-columns:1fr}dd{margin-bottom:10px}}
+</style>
+<div class="wrap">
+ <div class="warn"><h2>Avertissement</h2><p style="margin:0">360 data montre des avalanches passées pour aider à comprendre la montagne. Ce n'est pas un outil de décision. Avant toute sortie hors des pistes balisées et ouvertes : bulletin d'avalanche du jour, conditions locales, matériel DVA-pelle-sonde, et en cas de doute un professionnel.</p></div>
+</div>
+<section><div class="wrap">
+ <h2>D'où viennent les données</h2>
+ <dl>
+  <dt>Avalanches</dt><dd><a href="https://www.data-avalanche.org" target="_blank" rel="noopener">data-avalanche.org</a> : observations déclarées par des pisteurs, secouristes, guides et pratiquants. Position, date, orientation, altitudes, risque du jour et déclenchement sont repris tels que déclarés. Chaque point renvoie à sa fiche d'origine, avec photos et récit.</dd>
+  <dt>Pente et exposition au point</dt><dd>Calculées sur le modèle numérique de terrain IGN RGE ALTI (<a href="https://geoservices.ign.fr" target="_blank" rel="noopener">Géoplateforme IGN</a>), par un plan ajusté sur 40 m × 40 m autour du point déclaré.</dd>
+  <dt>Relief 3D</dt><dd>Alpes : SRTM 1 seconde d'arc (NASA, environ 30 m, affiché à 60–90 m). Vosges : IGN RGE ALTI rééchantillonné à environ 90 m.</dd>
+  <dt>Risque du jour</dt><dd>Bulletins d'estimation du risque d'avalanche de Météo-France, archives ouvertes (Licence Ouverte) disponibles au format exploitable de 2017 à 2023 : on retient le bulletin publié la veille pour le massif où se trouve l'avalanche, et le niveau à son altitude de départ. Massif déterminé avec les contours officiels des massifs du Centre d'études de la neige (Météo-France). Pour les autres années, risque indiqué par l'observateur s'il l'a renseigné.</dd>
+  <dt>Remontées mécaniques et noms</dt><dd>IGN BD TOPO (transport par câble en service, d'après le registre STRMTG ; sommets et cols), Licence Ouverte.</dd>
+  <dt>Carte Station</dt><dd>Pistes : <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© contributeurs OpenStreetMap</a> (licence ODbL), relevé du 18 décembre 2026. Remontées : IGN BD TOPO. Fonds Plan et Photo : IGN (Géoplateforme). Ce n'est pas le plan officiel de la station : l'ouverture des pistes et remontées et les horaires sont sur le site officiel de la station. Les numéros du bouton Secours sont ceux de la régulation des secours des pistes de Saint-François-Longchamp et de Valmorel ; la position GPS reste sur le téléphone et n'est envoyée nulle part.</dd>
+  <dt>Zones d'avalanche connues</dt><dd>Pour savoir où des avalanches sont passées depuis des décennies (enquêtes, témoignages, photos aériennes) : la <a href="https://map.avalanches.fr/?nom=clpa" target="_blank" rel="noopener">carte CLPA officielle sur avalanches.fr</a> (INRAE, ministère de la Transition écologique, ONF). Ses données ne sont pas reprises ici : c'est un complément, à consulter à côté.</dd>
+  <dt>Bulletin d'avalanche</dt><dd><a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Météo-France, météo montagne</a>. Échelle européenne du risque : <a href="https://www.avalanches.org" target="_blank" rel="noopener">EAWS</a>.</dd>
+  <dt>Se former</dt><dd><a href="https://www.anena.org" target="_blank" rel="noopener">ANENA</a>, Association nationale pour l'étude de la neige et des avalanches.</dd>
+ </dl>
+</div></section>
+<section><div class="wrap">
+ <h2>Limites connues</h2>
+ <ul>
+  <li>Seules les avalanches déclarées figurent : beaucoup ne sont jamais signalées.</li>
+  <li>Le point déclaré peut être la zone de départ, la cassure ou l'endroit d'observation.</li>
+  <li>Le risque du jour manque pour 143 avalanches sur 341 : pas d'archive exploitable avant 2017 ni après 2023, et pas de bulletin Météo-France archivé pour les Vosges.</li><li>Les avalanches marquées « privées » par leurs déclarants sur data-avalanche.org ne sont pas affichées.</li>
+  <li>La taille n'est affichée que quand l'observateur l'a écrite. Rien n'est estimé.</li>
+  <li>Les tracés des pistes sont sur la carte Station (OpenStreetMap), pas encore sur la carte 3D des avalanches.</li>
+ </ul>
+ <p class="small">Données vérifiées le 18 décembre 2026 : aucune nouvelle avalanche publique dans les trois secteurs depuis le 16 décembre.</p>
+</div></section>
+<footer><div class="wrap">360 data · projet indépendant, sans lien avec un exploitant de domaine skiable.</div></footer>
+<nav class="tabbar" aria-label="Navigation"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Accueil</a><a href="carte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 7-13 4 6 3-4 6 11z"/><path d="m7.5 10 1.5 1 1.5-1"/></svg>Avalanches</a><a class="map" href="station.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><em>Station</em></a><a href="comprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Comprendre</a><a href="chiffres.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>Chiffres</a></nav>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>360 data</title>
+<meta name="claude:search" content="Site 360 data sur les avalanches en montagne. On y explore en 3D les avalanches observées autour de stations de ski, avec leurs pentes, orientations, altitudes et dates. Pages pour comprendre le bulletin d'avalanche, le vent et les pentes, et chiffres par station. Ambiance nuit de montagne, fond sombre et accent orange.">
+<link rel="artifact-thumbnail" href="hero.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="index.html">360 <b>data</b></a><a class="l on" href="index.html">Accueil</a><a class="l" href="station.html">Station</a><a class="l" href="carte.html">Avalanches 3D</a><a class="l" href="comprendre.html">Comprendre</a><a class="l" href="chiffres.html">Chiffres</a><a class="l" href="sources.html">Sources</a></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;padding:40px 20px 48px}
+.hero img{width:100%;border-radius:16px;display:block;border:1px solid var(--line)}
+.hero p{font-size:18px;color:#cdd7de}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.kf div{border-left:3px solid var(--acc);padding:2px 0 2px 12px}
+.kf b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.kf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero{padding:16px 16px 34px;gap:18px}.hero>a{order:-1;position:relative}.hero>a::after{content:"Touche pour explorer en 3D";position:absolute;left:12px;bottom:12px;background:#0f1419d9;color:var(--ink);font-size:13px;font-weight:700;padding:6px 12px;border-radius:16px;border:1px solid var(--line)}.hero p{font-size:16px}.kf b{font-size:26px}}
+</style>
+<div class="wrap hero">
+ <div>
+  <h1>Où partent les avalanches, et pourquoi</h1>
+  <p>341 avalanches réellement observées, placées au mètre près sur le relief en 3D. Pente, orientation, altitude, date, risque du jour : chaque coulée raconte quelque chose sur la montagne.</p>
+  <div class="cta"><a class="btn" href="carte.html">Ouvrir la carte 3D</a><a class="btn g" href="comprendre.html">Comprendre les avalanches</a></div>
+ </div>
+ <a href="carte.html"><img src="hero.jpg" alt="Relief en 3D de Saint-François-Longchamp et Valmorel, pentes colorées de blanc à violet selon leur raideur, avec les points des avalanches observées"></a>
+</div>
+
+<div class="wrap" style="padding-bottom:30px">
+ <h2 style="font-size:22px;margin-bottom:12px">Dernières avalanches observées</h2>
+ <div class="live" id="live"></div>
+</div>
+
+<div class="wrap" style="padding-bottom:48px">
+ <div class="kf">
+  <div><b>341</b><span class="mut">avalanches géolocalisées</span></div>
+  <div><b>35°</b><span class="mut">pente médiane au point</span></div>
+  <div><b>1983–2026</b><span class="mut">période couverte</span></div>
+  <div><b>3</b><span class="mut">secteurs : Maurienne-Tarentaise, Val d'Arly-Beaufortain, Vosges</span></div>
+ </div>
+</div>
+
+<style>
+.st h3{margin-top:6px}.st a{text-decoration:none;color:var(--ink)}
+.st .box:hover{border-color:#3b4a59}
+.st .tag{display:inline-block;font-size:13px;color:var(--acc);font-weight:600}
+</style>
+<section><div class="wrap">
+ <a href="station.html" style="text-decoration:none;color:var(--ink);display:block"><div class="box" style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;border-color:#5a2a30;background:linear-gradient(120deg,#2a1418,#161d25 60%)">
+  <span style="display:flex;width:54px;height:54px;border-radius:50%;background:#e3263a;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff">+</span>
+  <div><h2 style="margin:0 0 4px;font-size:24px">Sur les pistes : la carte de la station</h2><p class="mut" style="margin:0">Saint-François et Valmorel : pistes, remontées, ta position GPS, et un bouton <b style="color:#fff">Secours</b> qui appelle directement la régulation des pistes en affichant où tu es.</p></div>
+ </div></a>
+</div></section>
+
+<section><div class="wrap st">
+ <h2>Trois secteurs à explorer</h2>
+ <p class="mut">Choisis un secteur dans le menu de la carte. Chaque point s'ouvre sur sa fiche : date, pente, orientation, déclenchement, lien vers l'observation d'origine.</p>
+ <div class="grid swipe" style="margin-top:18px">
+  <a href="carte.html#sfl"><div class="box"><span class="tag">152 avalanches</span><h3>Saint-François-Longchamp et Valmorel</h3><p class="mut" style="margin:0">Lauzière, col de la Madeleine, Cheval Noir, Mottet. Orientations Est dominantes, départs vers 2200 m.</p></div></a>
+  <a href="carte.html#ed"><div class="box"><span class="tag">163 avalanches</span><h3>Espace Diamant et alentours</h3><p class="mut" style="margin:0">Les Saisies, Val d'Arly, Aravis, Beaufortain, Mont Joly. Versants Nord-Ouest en tête, départs vers 2000 m.</p></div></a>
+  <a href="carte.html#lb"><div class="box"><span class="tag">26 avalanches</span><h3>La Bresse-Hohneck</h3><p class="mut" style="margin:0">Cirques du Hohneck, Falimont, Wormspel. Oui, ça part aussi dans les Vosges, surtout en Nord-Est.</p></div></a>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="grid">
+  <div><h2>Comprendre avant de lire la carte</h2><p class="mut">Le bulletin d'avalanche, le rôle du vent, l'orientation au soleil, l'angle de la pente : les bases expliquées simplement, illustrées par les données du site.</p><a class="btn g" href="comprendre.html">Lire</a></div>
+  <div><h2>Les chiffres par secteur</h2><p class="mut">Quelles pentes, quelles orientations, quels mois. Les tendances qui ressortent de chaque secteur, avec leurs limites.</p><a class="btn g" href="chiffres.html">Voir les chiffres</a></div>
+ </div>
+</div></section>
+
+<script>
+{
+const L=[["2026-12-16","Valmorel — col du Mottet","sfl","N",49,2200,0,1797459914390],["2026-12-15","Pointe de Combe Bronsin — par le col du Loup","sfl","S",31,2200,1,1797421157115],["2026-12-10","Valmorel — Pointe de Pelève","sfl","N",40,2300,0,1796932472715],["2026-12-05","Saint-Jean-de-Belleville — Niélard","sfl","SE",31,1975,0,1796506501994],["2026-12-05","Les Belleville — Pointe de Daillait","sfl","SE",36,2020,0,1796505510197],["2026-12-04","Pointe de Pelève","sfl","N",25,2250,0,1796904982633]];
+const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12).getTime();
+const M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+document.getElementById("live").innerHTML=L.map(([d,t,k,o,sl,al,acc,id])=>{const dt=new Date(d+"T12:00:00"),g=Math.round((t0-dt.getTime())/864e5);const ago=g<=0?"Aujourd'hui":g==1?"Hier":g<=30?"Il y a "+g+" jours":dt.getDate()+" "+M[dt.getMonth()]+" "+dt.getFullYear();
+return `<a href="carte.html#${k}-${id}"><span class="ago${g>10?" old":""}"><i></i>${ago}</span><b>${t}</b><span class="m">${o} · ${sl}° · ${al} m · ${acc?"déclenchée par une personne":"départ naturel"}</span></a>`}).join("");
+}
+</script>
+<footer><div class="wrap">360 data est un projet indépendant d'information. Il montre des observations passées et ne remplace ni le bulletin d'estimation du risque d'avalanche du jour, ni l'avis des professionnels sur place. <a href="sources.html">Sources et avertissement</a>.</div></footer>
+<nav class="tabbar" aria-label="Navigation"><a class="on" aria-current="page" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Accueil</a><a href="carte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 7-13 4 6 3-4 6 11z"/><path d="m7.5 10 1.5 1 1.5-1"/></svg>Avalanches</a><a class="map" href="station.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><em>Station</em></a><a href="comprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Comprendre</a><a href="chiffres.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>Chiffres</a></nav>
+</body>
+</html>
