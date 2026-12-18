@@ -68,11 +68,15 @@ button.on{background:var(--on);border-color:var(--onl)}
 a{color:var(--acc)}
 #disc{font-size:11px;color:var(--mut);padding:8px 14px;border-top:1px solid var(--line)}
 #handle{display:none}
+#tabs #pTog{flex:0 0 46px;font-size:17px;line-height:1;color:var(--mut);border-left:1px solid var(--line)}
+#pOpen{display:none;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:7;border-radius:12px 0 0 12px;border:1px solid var(--line);border-right:0;background:var(--glass);color:var(--tx);font-weight:600;font-size:13px;padding:14px 10px}
+@media (min-width:821px){body.pmin #panel{display:none}body.pmin #pOpen{display:block}}
 @media (max-width:820px){
  #app{display:block}
  #view{position:absolute;inset:0}
  #panel{position:absolute;left:0;right:0;bottom:0;width:auto;height:46%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;transition:height .25s}
- #panel.min{height:96px}
+ #panel.min{height:62px}
+ #panel.min #pc,#panel.min #disc{display:none}
  #handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:7px auto 2px}
  #legend{bottom:auto;top:86px;left:8px;font-size:11px;padding:6px 8px;display:none}
  body.leg #legend{display:block}
@@ -81,7 +85,7 @@ a{color:var(--acc)}
  #tLeg{display:block!important}
  #disc{font-size:10px;padding:5px 12px}
  #det{left:8px;right:8px;width:auto;top:auto;bottom:calc(46% + 8px);max-height:40%}
- #panel.min~#det,body.pmin #det{bottom:104px}
+ #panel.min~#det,body.pmin #det{bottom:126px;max-height:calc(100% - 300px)}
  h1{display:none}
 }
 
@@ -95,7 +99,7 @@ a{color:var(--acc)}
 #tlY{font-size:15px;font-weight:700;min-width:96px;text-align:right}
 #tlN{font-size:11px;color:var(--mut);white-space:nowrap}
 @media (max-width:1100px){#tl{width:calc(100% - 270px);left:auto;right:12px;transform:none}}
-@media (max-width:820px){#tl{width:calc(100% - 16px);left:8px;right:auto;bottom:calc(46% + 8px);padding:4px 10px 4px 4px}body.pmin #tl{bottom:104px}#tlN{display:none}}
+@media (max-width:820px){#tl{width:calc(100% - 16px);left:8px;right:auto;bottom:calc(46% + 8px);padding:4px 10px 4px 4px}body.pmin #tl{bottom:70px}#tlN{display:none}}
 /* récentes + mon spot */
 #recent{display:none;align-items:center;gap:7px;font-size:12px;padding:5px 11px 5px 9px;border-radius:16px;background:#2a1620e6;border:1px solid #7a2f46;color:#ffd3de}
 #recent i{width:8px;height:8px;border-radius:50%;background:#ff3b6b;flex:none;animation:pp 1.6s infinite}
@@ -112,6 +116,14 @@ a{color:var(--acc)}
 .spg span{font-size:11px;color:var(--mut)}
 #det h4{margin:12px 0 4px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
 #det p{margin:6px 0;font-size:13px}
+#det .dsub{color:var(--mut);font-size:12px}
+#det .dk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+#det .dk div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+#det .dk b{display:block;font-size:16px;line-height:1.2}
+#det .dk small{display:block;color:var(--mut);font-size:11px;line-height:1.25}
+#det .drisk{font-size:13px;margin:2px 0 6px}
+#det details summary{cursor:pointer;font-size:12.5px;color:var(--acc);margin:6px 0 2px}
+#det .dlink{margin-top:8px;font-size:13px}
 .nr{display:flex;gap:8px;align-items:flex-start;padding:6px 2px;border-bottom:1px solid var(--rule);cursor:pointer;font-size:12.5px}
 .nr:hover{background:#1f2832}
 .lk{display:flex;flex-direction:column;gap:6px;margin-top:10px}
@@ -126,7 +138,7 @@ a{color:var(--acc)}
  #tOpt{display:block}
  #tSpot{font-size:13px!important;padding:7px 11px!important}
  #hint{top:auto;bottom:calc(46% + 64px);font-size:12px}
- body.pmin #hint{bottom:160px}
+ body.pmin #hint{bottom:126px}
  #recent{font-size:11px;padding:4px 9px 4px 7px}
 }
 .tt{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--tx);display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:auto}
@@ -163,11 +175,12 @@ a{color:var(--acc)}
   </div>
   <div id="legend"></div>
   <div id="tl"><button id="tlP" title="Rejouer les années" aria-label="Lecture">▶</button><input id="tlR" type="range" aria-label="Année"><span id="tlN"></span><span id="tlY"></span></div>
+  <button id="pOpen" type="button" aria-label="Ouvrir le panneau Données, Filtres, Liste">◂ Données</button>
   <div id="det"><button class="x" id="detx" aria-label="Fermer">×</button><div id="detc"></div></div>
  </div>
  <div id="panel">
   <div id="handle"></div>
-  <div id="tabs"><button data-t="stats" class="on">Données</button><button data-t="filt">Filtres</button><button data-t="list">Liste</button></div>
+  <div id="tabs"><button data-t="stats" class="on">Données</button><button data-t="filt">Filtres</button><button data-t="list">Liste</button><button id="pTog" type="button" aria-label="Réduire le panneau" title="Réduire le panneau">▾</button></div>
   <div id="pc"></div>
   <div id="disc">Outil d'information sur des observations passées, pas d'aide à la décision. Toujours consulter le BERA du jour et les professionnels sur place. <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
  </div>
@@ -451,7 +464,7 @@ function legend(){
 }
 // ---------- panel
 let tab="stats";
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));renderPanel();if($("#panel").classList.contains("min"))togglePanel()});
+document.querySelectorAll("#tabs button[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll("#tabs button[data-t]").forEach(x=>x.classList.toggle("on",x===b));renderPanel();if($("#panel").classList.contains("min"))togglePanel()});
 function bars(items,max,fmt){max=max||Math.max(1,...items.map(i=>i[1]));return items.map(([n,v,col])=>`<div class="bar"><span class="n">${n}</span><span class="b" style="width:${Math.round(v/max*190)}px;${col?"background:"+col:""}"></span><span class="c">${v}${fmt?fmt(v):""}</span></div>`).join("")}
 function cnt(arr,f){const m=new Map();arr.forEach(a=>{const k=f(a);if(k==null||k==="")return;m.set(k,(m.get(k)||0)+1)});return [...m.entries()].sort((a,b)=>b[1]-a[1])}
 function median(v){if(!v.length)return null;v=[...v].sort((a,b)=>a-b);const m=v.length>>1;return v.length%2?v[m]:(v[m-1]+v[m])/2}
@@ -539,7 +552,10 @@ function select(a,fly){
  selA=a;applyFilter();
  const st=[1,2,3,4,5].includes(rk(a.r))?a.r:"non renseigné";const NM=["","Faible","Limité","Marqué","Fort","Très fort"];let off="non disponible (archives 2017-2023 seulement)";if(a.rb){const b=a.rb;off=b[0]+"/5 "+NM[b[0]]+" au niveau du départ"+(b[2]&&b[3]?" ("+b[1]+" sous "+b[2]+" m, "+b[3]+" au-dessus)":"")+" · massif "+a.mf+(b[5].length?" · pentes signalées : "+b[5].map(o=>ORIFR[o]).join(" "):"")}
  const rows=[["Date",fdate(a)],["Secteur",a.m||"—"],["Orientation déclarée",ORIFR[a.o]||"—"],["Pente IGN au point",a.sl.toFixed(0)+"°"],["Exposition IGN au point",a.sl>=10?ORIFR[asp8(a.asp)]+" ("+a.asp+"°)":"terrain peu pentu"],["Altitude départ",a.ad?a.ad+" m":"non déclarée (IGN au point : "+a.zi+" m)"],["Altitude arrivée",a.aa?a.aa+" m":"—"],["Dénivelé",a.ad&&a.aa&&a.ad>a.aa?(a.ad-a.aa)+" m":"—"],["Risque BERA officiel (veille)",off],["Risque déclaré par l'observateur",st],["Déclenchement",(a.acc?"Accidentel":"Naturel / artificiel")+(a.og?" · "+a.og:"")+(a.dist?" · à distance":"")],["Type de départ",a.c||"—"],["Neige",a.t||"—"],["Taille",a.sz?"Taille "+a.sz+" (description)":"non indiquée"]];
- $("#detc").innerHTML=`<h2>${esc(titleOf(a))}${isRecent(a)?`<span class="tag">${agoTxt(a)}</span>`:""}</h2><div style="color:var(--mut);font-size:12px">${fdate(a)}</div><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("")}</table><div style="margin-top:8px"><a href="https://www.data-avalanche.org/avalanche/${a.id}" target="_blank" rel="noopener">Voir la fiche complète (photos, récit) ↗</a></div>`;
+ const alt=a.ad?a.ad+" m":"≈ "+a.zi+" m",ori=ORIFR[a.o]||(a.sl>=10?ORIFR[asp8(a.asp)]:"—"),oriL=ORIFR[a.o]?"orientation":"exposition IGN";
+ const rkS=a.rb?a.rb[0]+"/5 "+NM[a.rb[0]]+" <small style=\"color:var(--mut)\">bulletin officiel de la veille</small>":([1,2,3,4,5].includes(rk(a.r))?rk(a.r)+"/5 "+NM[rk(a.r)]+" <small style=\"color:var(--mut)\">déclaré par l'observateur</small>":"<span style=\"color:var(--mut)\">non connu</span>");
+ const tiles=[[a.sl.toFixed(0)+"°","pente au point"],[ori,oriL],[alt,"altitude départ"],[a.acc?"Accidentelle":"Naturelle",a.og||(a.acc?"personne":"déclenchement")]];
+ $("#detc").innerHTML=`<h2>${esc(titleOf(a))}${isRecent(a)?`<span class="tag">${agoTxt(a)}</span>`:""}</h2><div class="dsub">${esc(fdate(a))}${a.m?" · "+esc(a.m):""}</div><div class="dk">${tiles.map(t=>`<div><b>${esc(t[0])}</b><small>${esc(t[1])}</small></div>`).join("")}</div><div class="drisk">Risque du jour : <b>${rkS}</b></div><details><summary>Tous les détails</summary><table>${rows.filter(r=>r[1]&&r[1]!="—").map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></details><div class="dlink"><a href="https://www.data-avalanche.org/avalanche/${a.id}" target="_blank" rel="noopener">Photos et récit sur data-avalanche.org ↗</a></div>`;
  $("#det").style.display="block";
  if(innerWidth<=820&&!$("#panel").classList.contains("min"))togglePanel();
  if(fly){const p=P3(a.lat,a.lon,0);flyTo(p)}
@@ -568,8 +584,8 @@ $("#tLift").onclick=e=>{showLifts=!showLifts;e.target.classList.toggle("on",show
 $("#tLbl").onclick=e=>{showLbl=!showLbl;e.target.classList.toggle("on",showLbl);$("#lbl").classList.toggle("off",!showLbl)};
 $("#tTop").onclick=e=>{topView=!topView;e.target.classList.toggle("on",topView);fitView()};
 // mobile sheet
-function togglePanel(){$("#panel").classList.toggle("min");document.body.classList.toggle("pmin",$("#panel").classList.contains("min"));setTimeout(resize,280)}
-$("#handle").onclick=togglePanel;
+function togglePanel(){const m=$("#panel").classList.toggle("min");document.body.classList.toggle("pmin",m);const t=$("#pTog"),w=innerWidth>820;t.textContent=m?(w?"«":"▴"):(w?"»":"▾");t.setAttribute("aria-label",m?"Ouvrir le panneau":"Réduire le panneau");t.title=t.getAttribute("aria-label");setTimeout(resize,280);setTimeout(resize,40)}
+$("#handle").onclick=togglePanel;$("#pTog").onclick=e=>{e.stopPropagation();togglePanel()};$("#pOpen").onclick=togglePanel;if(innerWidth>820)$("#pTog").textContent="»";
 // ---------- loop
 function resize(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix()}
 addEventListener("resize",resize);
