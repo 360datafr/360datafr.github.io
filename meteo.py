@@ -63,24 +63,24 @@ else:
         out["bera"] = b
     except Exception as e:
         out["erreurs"].append(f"BERA : {e}")
-    # --- Vigilance (Savoie = 73)
+    # --- Vigilance (Savoie = 73), aujourd'hui et demain, par phénomène
+    PHEN = {"1": "vent violent", "2": "pluie-inondation", "3": "orages", "4": "crues", "5": "neige-verglas",
+            "6": "canicule", "7": "grand froid", "8": "avalanches", "9": "vagues-submersion"}
+    COUL = {1: "verte", 2: "jaune", 3: "orange", 4: "rouge"}
     try:
-        raw = get(f"{BASE}/DPVigilance/v1/cartevigilance/encours")
-        open("data/vigilance_brut.json", "wb").write(raw)
-        d = json.loads(raw)
-        best = None
-        def walk(o):
-            global best
-            if isinstance(o, dict):
-                if str(o.get("domain_id")) == "73":
-                    c = o.get("max_color_id") or o.get("max_color") or o.get("color_id")
-                    if c is not None:
-                        best = max(int(c), best or 0)
-                for v in o.values(): walk(v)
-            elif isinstance(o, list):
-                for v in o: walk(v)
-        walk(d)
-        out["vigilance"] = {"departement": "73", "couleur": {1: "verte", 2: "jaune", 3: "orange", 4: "rouge"}.get(best, None)}
+        d = json.loads(get(f"{BASE}/DPVigilance/v1/cartevigilance/encours"))
+        jours = []
+        for per in d.get("product", {}).get("periods", []):
+            for dom in per.get("timelaps", {}).get("domain_ids", []):
+                if str(dom.get("domain_id")) != "73":
+                    continue
+                ph = [{"phenomene": PHEN.get(str(x.get("phenomenon_id")), str(x.get("phenomenon_id"))),
+                       "couleur": COUL.get(int(x.get("phenomenon_max_color_id", 1)))}
+                      for x in dom.get("phenomenon_items", []) if int(x.get("phenomenon_max_color_id", 1)) >= 2]
+                jours.append({"echeance": per.get("echeance") or ("J" if not jours else "J1"),
+                              "debut": per.get("begin_validity_time"), "couleur": COUL.get(int(dom.get("max_color_id", 1))),
+                              "phenomenes": ph})
+        out["vigilance"] = {"departement": "73", "jours": jours}
     except Exception as e:
         out["erreurs"].append(f"vigilance : {e}")
 
@@ -101,6 +101,52 @@ if KEY:
             except Exception as e:
                 res.append(str(e)[:40])
         out["abonnements"][nom] = 200 if 200 in res else res
+
+# --- Observations : stations Météo-France les plus proches de Saint-François-Longchamp
+import math
+def dist(la, lo):
+    return math.hypot((la - 45.43) * 111.32, (lo - 6.38) * 78.2)
+if KEYS:
+    try:
+        raw = get(f"{BASE}/DPObs/v1/liste-stations")
+        txt = raw.decode("utf-8", "replace")
+        st = []
+        if txt.lstrip().startswith(("[", "{")):
+            js = json.loads(txt); rows = js if isinstance(js, list) else js.get("stations", js.get("features", []))
+            for r in rows:
+                pr = r.get("properties", r)
+                try:
+                    la, lo = float(pr.get("lat") or pr.get("latitude")), float(pr.get("lon") or pr.get("longitude"))
+                except Exception:
+                    continue
+                st.append({"id": str(pr.get("id") or pr.get("id_station") or pr.get("geo_id_insee")), "nom": pr.get("nom") or pr.get("name"),
+                           "alt": pr.get("alt") or pr.get("altitude"), "lat": la, "lon": lo})
+        else:
+            lines = [l for l in txt.splitlines() if l.strip()]
+            sep = ";" if ";" in lines[0] else ","
+            head = [h.strip().lower() for h in lines[0].split(sep)]
+            for l in lines[1:]:
+                c = dict(zip(head, [x.strip() for x in l.split(sep)]))
+                try:
+                    la, lo = float(c.get("latitude") or c.get("lat")), float(c.get("longitude") or c.get("lon"))
+                except Exception:
+                    continue
+                st.append({"id": c.get("id_station") or c.get("id") or c.get("geo_id_insee"), "nom": c.get("nom_usuel") or c.get("nom"),
+                           "alt": c.get("altitude") or c.get("alt"), "lat": la, "lon": lo})
+        proches = sorted([dict(x, km=round(dist(x["lat"], x["lon"]), 1)) for x in st if dist(x["lat"], x["lon"]) < 30], key=lambda x: x["km"])[:12]
+        out["stations_proches"] = proches
+        out["info"]["format_liste_stations"] = txt[:160]
+        mesures = []
+        for x in proches[:6]:
+            try:
+                o = json.loads(get(f"{BASE}/DPObs/v1/station/horaire?id_station={x['id']}&format=json"))
+                o = o[-1] if isinstance(o, list) and o else o
+                mesures.append({"station": x["nom"], "alt": x["alt"], "km": x["km"], "mesure": o})
+            except Exception as e:
+                mesures.append({"station": x["nom"], "erreur": str(e)[:80]})
+        out["observations"] = mesures
+    except Exception as e:
+        out["erreurs"].append(f"observations : {e}")
 
 # --- Prévisions Météo-France (AROME/ARPEGE) via Open-Meteo, 2000 m vers le col de la Madeleine (sans clé)
 try:
