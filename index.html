@@ -35,6 +35,8 @@
 .psel{position:relative;flex:1 1 300px;min-width:0}
 .psel select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:21px;font-weight:800;color:var(--ink);background:transparent;border:0;border-radius:12px;padding:12px 42px 12px 46px;cursor:pointer;text-overflow:ellipsis}
 .psel select:hover{background:var(--bg)}
+.warnl{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#f0a8201f;border:1px solid #f0b43c99;font-size:13.5px;line-height:1.45}
+.warnl a{color:inherit;font-weight:700}
 .psel select:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .psel svg{position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .psel .pin{left:14px}.psel .chev{right:12px;stroke:var(--mut)}
@@ -126,6 +128,7 @@
 
 <div class="wrap" style="padding:34px 16px 34px">
  <h2 style="font-size:22px;margin:0 0 12px">Dernières avalanches observées</h2>
+ <p class="warnl">⚠ Avalanches <b>passées</b>, positions <b>approximatives</b>, et beaucoup ne sont jamais déclarées. Elles ne prédisent rien et ne servent pas à décider d'une sortie : <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">bulletin d'avalanche du jour (Météo-France) ↗</a></p>
  <div class="live" id="live"></div>
 </div>
 
