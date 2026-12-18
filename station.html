@@ -956,13 +956,15 @@ $("#legBtn").onclick=e=>{const o=$("#legend").classList.toggle("on");e.target.se
 addEventListener("keydown",e=>{if(e.key=="Escape"){$("#sheet").classList.remove("on");$("#wxs").classList.remove("on")}});
 if(location.hash=="#secours")$("#sos").click();
 // ---------- météo (Météo-France via Open-Meteo) + BERA Vanoise (robot GitHub)
+const VC={jaune:"#f2d43a",orange:"#f08a24",rouge:"#e3263a"};
 const RC=["#cfe3a6","#f2d43a","#f08a24","#d7263d","#7b1f3a"],RN=["Faible","Limité","Marqué","Fort","Très fort"];
 const O8=["N","NE","E","SE","S","SO","O","NO"],o8=d=>O8[Math.round(((d%360)+360)%360/45)%8];
 const OPP={N:"S",NE:"SO",E:"O",SE:"NO",S:"N",SO:"NE",O:"E",NO:"SE"};
 const WI=c=>c==0?"☀️":c<=2?"🌤️":c==3?"☁️":c<=48?"🌫️":c<=57?"🌦️":c<=67?"🌧️":c<=77?"🌨️":c<=82?"🌦️":c<=86?"🌨️":"⛈️";
-let WX=null,BR=null,WXT=null;
+let WX=null,BR=null,WXT=null,VG=null,OB=null;
 function wxChip(){const b=$("#wx");if(!WX&&!BR)return;let h="";
  if(WX&&WX.current){const c=WX.current;h+=`<span class="ic">${WI(c.weather_code)}</span><span><b>${Math.round(c.temperature_2m)}°</b> à 2000 m · vent ${o8(c.wind_direction_10m)} ${Math.round(c.wind_speed_10m)} km/h${c.time?` <small style="color:var(--mut)">(${c.time.slice(11,16)})</small>`:""}</span>`}
+ const vj=VG&&VG.jours&&VG.jours.find(x=>x.couleur&&x.couleur!="verte");if(vj)h+=`<span class="rk" style="background:${VC[vj.couleur]};margin-left:auto">${vj.echeance=="J"?"Vigilance":"Demain"} ${vj.couleur}</span>`;
  const lv=BR&&+(BR.risquemaxi||BR.risque1||0);if(lv)h+=`<span class="rk" style="background:${RC[lv-1]};${lv>=4?"color:#fff":""}">Avalanche ${lv}/5</span>`;
  if(h){b.innerHTML=h;b.classList.add("on");document.body.classList.add("wxon")}}
 function wxSheet(){let h="";
@@ -973,11 +975,13 @@ function wxSheet(){let h="";
   if(BR.pentes&&BR.pentes.length)h+=`<div style="margin-top:4px">Pentes les plus touchées : <b>${BR.pentes.map(x=>({SW:"SO",W:"O",NW:"NO"}[x]||x)).join(" ")}</b></div>`;
   if(BR.resume)h+=`<p style="margin:8px 0 0">${esc(BR.resume)}</p>`;
   h+=`<div class="note2">Bulletin du ${esc((BR.date||"").replace("T"," ").slice(0,16))}. Le chiffre ne suffit pas : lis le bulletin complet.</div></div>`}
+ if(VG&&VG.jours){h+=`<div class="bera"><b>Vigilance Météo-France · Savoie</b>`+VG.jours.map(x=>`<div style="margin-top:6px;display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;flex:none;background:${VC[x.couleur]||"#34a853"}"></span><span>${x.echeance=="J"?"Aujourd'hui":"Demain"} : <b>${esc(x.couleur||"?")}</b>${x.phenomenes&&x.phenomenes.length?" · "+x.phenomenes.map(p=>esc(p.phenomene)+" ("+esc(p.couleur)+")").join(", "):""}</span></div>`).join("")+`</div>`}
+ if(OB&&OB.length){const hh=OB[0].heure?new Date(OB[0].heure).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):"";h+=`<div class="bera"><b>Mesures réelles${hh?" à "+hh:""}</b><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:13px">`+OB.map(o=>`<tr style="border-top:1px solid var(--line)"><td style="padding:5px 4px">${esc(o.station)}<br><small style="color:var(--mut)">${o.alt} m · ${o.km} km</small></td><td style="padding:5px 4px;font-weight:700">${o.temp!=null?o.temp+"°":"–"}</td><td style="padding:5px 4px">${o.vent_kmh!=null?"💨 "+esc(o.vent_dir||"")+" "+o.vent_kmh+" km/h":""}</td><td style="padding:5px 4px">${o.neige_cm!=null?"❄ "+o.neige_cm+" cm":""}</td></tr>`).join("")+`</table></div><div class="note2">Stations Météo-France automatiques autour du domaine. Aucune n'est sur les pistes de Saint-François : ce sont des repères.</div></div>`}
  h+=`<div class="lk" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><a class="call alt" style="margin:0" href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Bulletin d'avalanche complet ↗<small style="display:block;font-weight:500">Météo-France · Vanoise</small></a><a class="call alt" style="margin:0" href="carte.html#sfl">Avalanches passées en 3D ↗<small style="display:block;font-weight:500">360 data</small></a></div>`;
  h+=`<div class="note2">Prévisions : Météo-France (modèles AROME/ARPEGE) via Open-Meteo, pour 2000 m vers le col de la Madeleine, mises à jour chaque heure de 6 h à 20 h. Information, pas une aide à la décision.</div>`;
  $("#wxc").innerHTML=h;$("#wxs").classList.add("on")}
 $("#wx").onclick=wxSheet;$("#wxX").onclick=()=>$("#wxs").classList.remove("on");$("#wxs").onclick=e=>{if(e.target.id=="wxs")$("#wxs").classList.remove("on")};
-fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;if(j.prevision&&j.prevision.daily)WX=j.prevision;if(j.bera)BR=j.bera;WXT=j.maj;wxChip()}).catch(()=>{});
+fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;if(j.prevision&&j.prevision.daily)WX=j.prevision;if(j.bera)BR=j.bera;if(j.vigilance)VG=j.vigilance;if(j.observations)OB=j.observations.filter(o=>!o.erreur);WXT=j.maj;wxChip()}).catch(()=>{});
 window.__st={map,nearest,onPos};
 document.querySelector(".tt").onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),n=cur=="light"?"dark":"light";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
 })();
