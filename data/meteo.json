@@ -1,12 +1,27 @@
 {
- "maj": "2026-12-18T12:58+00:00",
- "bera": null,
+ "maj": "2026-12-18T13:02+00:00",
+ "bera": {
+  "massif": "Vanoise",
+  "date": "2026-12-18T08:00:00",
+  "validite": "2026-12-18T18:00:00",
+  "risque1": "2",
+  "risquemaxi": "2",
+  "pentes": [
+   "N",
+   "NE",
+   "NW"
+  ],
+  "resume": "Départs spontanés : petits départs linéaires sous le foehn / rares avalanches de glissement. Déclenchements skieurs : quelques plaques dans la neige ventée, plutôt en versant froid.",
+  "accidentel": "quelques plaques dans la neige ventée, plutôt en versant froid.",
+  "naturel": "petits départs linéaires sous le foehn / rares avalanches de glissement."
+ },
  "vigilance": null,
  "erreurs": [
-  "BERA : HTTP Error 401: Unauthorized",
-  "vigilance : HTTP Error 401: Unauthorized"
+  "vigilance : Expecting value: line 1 column 1 (char 0)"
  ],
  "info": {
-  "longueur_cle": 168
+  "longueur_cle": 3062,
+  "points_dans_cle": 2,
+  "espaces_dans_cle": 0
  }
 }
