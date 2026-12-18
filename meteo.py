@@ -137,5 +137,68 @@ try:
 except Exception as e:
     out["erreurs"].append(f"prévisions : {e}")
 
+# --- Par station : prévisions, BERA du massif, vigilance du département
+def in_poly(pt, ring):
+    x, y = pt; ins = False
+    for i in range(len(ring)):
+        x1, y1 = ring[i]; x2, y2 = ring[i - 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / ((y2 - y1) or 1e-12) + x1: ins = not ins
+    return ins
+def parse_bra(raw):
+    root = ET.fromstring(raw)
+    b = {"massif": root.get("MASSIF"), "date": root.get("DATEBULLETIN")}
+    r = root.find(".//RISQUE")
+    if r is not None:
+        b.update({k.lower(): r.get(k) for k in ("RISQUE1", "ALTITUDE", "RISQUE2", "RISQUEMAXI") if r.get(k) not in (None, "")})
+    pe = root.find(".//PENTE")
+    if pe is not None: b["pentes"] = [k for k in ("N", "NE", "E", "SE", "S", "SW", "W", "NW") if (pe.get(k) or "").lower() == "true"]
+    e = root.find(".//RESUME")
+    if e is not None and (e.text or "").strip(): b["resume"] = " ".join(e.text.split())
+    return b
+out["stations"] = {}
+massifs = []
+if KEYS:
+    try:
+        gj = json.loads(get(f"{BASE}/DPBRA/v1/liste-massifs"))
+        for f in gj.get("features", []):
+            g = f.get("geometry", {}); pr = f.get("properties", {})
+            polys = g.get("coordinates", []) if g.get("type") == "MultiPolygon" else [g.get("coordinates", [])]
+            massifs.append((pr.get("code") or pr.get("id") or pr.get("code_massif"), pr.get("title") or pr.get("nom") or pr.get("libelle"), polys))
+    except Exception as e:
+        out["erreurs"].append(f"liste des massifs : {e}")
+bra_cache = {}
+vig = {}
+try:
+    if KEYS:
+        dv = json.loads(get(f"{BASE}/DPVigilance/v1/cartevigilance/encours"))
+        for per in dv.get("product", {}).get("periods", []):
+            for dom in per.get("timelaps", {}).get("domain_ids", []):
+                ph = [{"phenomene": PHEN.get(str(x.get("phenomenon_id")), str(x.get("phenomenon_id"))), "couleur": COUL.get(int(x.get("phenomenon_max_color_id", 1)))}
+                      for x in dom.get("phenomenon_items", []) if int(x.get("phenomenon_max_color_id", 1)) >= 2]
+                vig.setdefault(str(dom.get("domain_id")), []).append({"echeance": per.get("echeance") or ("J" if str(dom.get("domain_id")) not in vig else "J1"),
+                    "couleur": COUL.get(int(dom.get("max_color_id", 1))), "phenomenes": ph})
+except Exception as e:
+    out["erreurs"].append(f"vigilance stations : {e}")
+for f in sorted(os.listdir("data/stations")) if os.path.isdir("data/stations") else []:
+    if not f.endswith(".json") or f == "rapport.json": continue
+    st = json.load(open(f"data/stations/{f}")); sid = st["id"]; la, lo = st["centre"]; o = {"nom": st["nom"]}
+    try:
+        u = (f"https://api.open-meteo.com/v1/forecast?latitude={la:.4f}&longitude={lo:.4f}&models=meteofrance_seamless&timezone=Europe%2FParis&forecast_days=3"
+             "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
+             "&daily=weather_code,temperature_2m_min,temperature_2m_max,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant")
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "360data.fr"}), timeout=40) as r:
+            w = json.loads(r.read()); o["prevision"] = {"current": w.get("current"), "daily": w.get("daily"), "altitude": w.get("elevation")}
+    except Exception as e:
+        o["erreur_prevision"] = str(e)[:80]
+    m = next(((c, n) for c, n, polys in massifs for poly in polys if poly and in_poly((lo, la), poly[0])), None)
+    if m:
+        o["massif"] = m[1]
+        if m[0] not in bra_cache:
+            try: bra_cache[m[0]] = parse_bra(get(f"{BASE}/DPBRA/v1/massif/BRA?id-massif={m[0]}&format=xml"))
+            except Exception as e: bra_cache[m[0]] = {"erreur": str(e)[:80]}
+        o["bera"] = bra_cache[m[0]]
+    o["vigilance"] = {"departement": st["dep"], "jours": vig.get(st["dep"], [])}
+    out["stations"][sid] = o
+
 json.dump(out, open("data/meteo.json", "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1)[:3000])
