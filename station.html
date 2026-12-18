@@ -1052,7 +1052,7 @@ function fillSheet(){
  let sc=D.secours.slice();if(cur=="sfl"&&sec=="val")sc.reverse();
  $("#shS").textContent=SBY[cur].nom;
  if(sc.length){
-  $("#calls").innerHTML=sc.map((k,i)=>`<a class="call${i?" alt":""}" href="tel:${esc(k[1])}">${PH}<span>Régulation des secours<small>${esc(k[0])} · ${esc(k[2])}</small></span>${i?"":`<span class="tag">${last&&sc.length>1?"selon ta position":"secours des pistes"}</span>`}</a>`).join("");
+  $("#calls").innerHTML=sc.map((k,i)=>`<a class="call${i?" alt":""}" href="tel:${esc(k[1])}">${PH}<span>${cur=="sfl"?"Régulation des secours":"Secours des pistes"}<small>${esc(k[0])} · ${esc(k[2])}</small></span>${i?"":`<span class="tag">${last&&cur=="sfl"?"selon ta position":"le plus direct"}</span>`}</a>`).join("");
   $(".e112").style.display="";
  }else{
   $("#calls").innerHTML=`<a class="call" href="tel:112">${PH}<span>Appeler le 112<small>Numéro d'urgence européen · gratuit</small></span><span class="tag">urgence</span></a><div class="nonum">Le numéro direct des secours sur pistes de ${esc(SBY[cur].nom)} n'est pas encore dans 360 data. Sur le domaine, tu peux aussi prévenir un pisteur ou le personnel d'une remontée.</div>`;

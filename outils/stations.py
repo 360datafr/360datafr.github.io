@@ -6,13 +6,13 @@ STATIONS = {
     "sfl":     {"nom": "Saint-François-Longchamp · Valmorel", "bbox": [45.39, 6.33, 45.50, 6.47], "dep": "73",
                 "ouverture": [["Saint-François", "https://stfrancois.labellemontagne.com/fr/ouverture-des-pistes/"], ["Valmorel", "https://www.valmorel.com/"]],
                 "secours": [["Saint-François-Longchamp", "+33479591038", "04 79 59 10 38"], ["Valmorel", "+33479098026", "04 79 09 80 26"]]},
-    "flumet":  {"nom": "Flumet", "bbox": [45.775, 6.48, 45.83, 6.56], "dep": "73", "ouverture": [["Flumet", "https://flumet.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": []},
-    "praz":    {"nom": "Praz-sur-Arly", "bbox": [45.80, 6.53, 45.845, 6.60], "dep": "74", "ouverture": [["Praz-sur-Arly", "https://prazsurarly.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": []},
-    "ndb":     {"nom": "Notre-Dame-de-Bellecombe", "bbox": [45.765, 6.50, 45.81, 6.61], "dep": "73", "ouverture": [["Notre-Dame-de-Bellecombe", "https://notredamedebellecombe.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": []},
-    "manigod": {"nom": "Manigod", "bbox": [45.84, 6.39, 45.885, 6.46], "dep": "74", "ouverture": [["Manigod", "https://manigod.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": []},
-    "risoul":  {"nom": "Risoul 1850", "bbox": [44.595, 6.59, 44.665, 6.69], "dep": "05", "ouverture": [["Risoul", "https://risoul.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": []},
-    "bresse":  {"nom": "La Bresse-Hohneck", "bbox": [48.015, 6.94, 48.06, 7.02], "dep": "88", "ouverture": [["La Bresse", "https://labresse.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": []},
-    "schlucht": {"nom": "La Schlucht", "bbox": [48.048, 7.0, 48.075, 7.04], "dep": "88", "ouverture": [["La Schlucht", "https://laschlucht.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": []},
+    "flumet":  {"nom": "Flumet", "bbox": [45.775, 6.48, 45.83, 6.56], "dep": "73", "ouverture": [["Flumet", "https://flumet.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["Val d'Arly · Espace Diamant", "+33479316195", "04 79 31 61 95"]]},
+    "praz":    {"nom": "Praz-sur-Arly", "bbox": [45.80, 6.53, 45.845, 6.60], "dep": "74", "ouverture": [["Praz-sur-Arly", "https://prazsurarly.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["Val d'Arly · Espace Diamant", "+33479316195", "04 79 31 61 95"]]},
+    "ndb":     {"nom": "Notre-Dame-de-Bellecombe", "bbox": [45.765, 6.50, 45.81, 6.61], "dep": "73", "ouverture": [["Notre-Dame-de-Bellecombe", "https://notredamebellecombe.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["Val d'Arly · Espace Diamant", "+33479316195", "04 79 31 61 95"]]},
+    "manigod": {"nom": "Manigod", "bbox": [45.84, 6.39, 45.885, 6.46], "dep": "74", "ouverture": [["Manigod", "https://manigod.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["Manigod", "+33450326784", "04 50 32 67 84"], ["La Clusaz (domaine relié)", "+33450326515", "04 50 32 65 15"]]},
+    "risoul":  {"nom": "Risoul 1850", "bbox": [44.595, 6.59, 44.665, 6.69], "dep": "05", "ouverture": [["Risoul", "https://risoul.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["Risoul", "+33492462957", "04 92 46 29 57"]]},
+    "bresse":  {"nom": "La Bresse-Hohneck", "bbox": [48.015, 6.94, 48.06, 7.02], "dep": "88", "ouverture": [["La Bresse", "https://labresse.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["La Bresse-Hohneck", "+33329256558", "03 29 25 65 58"]]},
+    "schlucht": {"nom": "La Schlucht", "bbox": [48.048, 7.0, 48.075, 7.04], "dep": "88", "ouverture": [["La Schlucht", "https://laschlucht.labellemontagne.com/fr/ouverture-des-pistes/"]], "secours": [["La Schlucht", "+33329256474", "03 29 25 64 74"]]},
 }
 UA = {"User-Agent": "360data.fr carte des stations (contact via github.com/360datafr)"}
 
