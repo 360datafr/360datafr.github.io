@@ -3,11 +3,12 @@ La clé vient du secret GitHub MF_API_KEY : elle n'est jamais écrite dans le d�
 import json, os, sys, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-KEY = os.environ.get("MF_API_KEY", "").strip().removeprefix("Bearer ").strip()
+KEYS = [k for k in (os.environ.get(n, "").strip().removeprefix("Bearer ").strip() for n in ("MF_API_KEY", "VI_API_KEY", "OBS_API_KEY")) if k]
+KEY = KEYS[0] if KEYS else ""
 BASE = "https://public-api.meteofrance.fr/public"
 MASSIF_VANOISE = 10
 os.makedirs("data", exist_ok=True)
-out = {"maj": datetime.now(timezone.utc).isoformat(timespec="minutes"), "bera": None, "vigilance": None, "erreurs": [], "info": {"longueur_cle": len(KEY), "points_dans_cle": KEY.count("."), "espaces_dans_cle": sum(c.isspace() for c in KEY)}}
+out = {"maj": datetime.now(timezone.utc).isoformat(timespec="minutes"), "bera": None, "vigilance": None, "erreurs": [], "info": {"cles": len(KEYS), "longueurs": [len(k) for k in KEYS]}}
 
 TOKEN = None
 def token():
@@ -21,9 +22,9 @@ def token():
     return TOKEN
 
 def get(url):
-    # clé de type "API Key" (en-tête apikey) ; si refusée, essai en jeton OAuth2 (Bearer)
+    # chaque clé disponible, en "API Key" (en-tête apikey) puis en jeton (Bearer)
     last = None
-    for h in ({"apikey": KEY}, {"Authorization": f"Bearer {KEY}"}):
+    for h in [x for k in KEYS for x in ({"apikey": k}, {"Authorization": f"Bearer {k}"})]:
         req = urllib.request.Request(url, headers={**h, "accept": "*/*"})
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
@@ -90,13 +91,16 @@ if KEY:
                    "Vigilance": f"{BASE}/DPVigilance/v1/cartevigilance/encours",
                    "Observations": f"{BASE}/DPObs/v1/liste-stations",
                    "Paquet observations": f"{BASE}/DPPaquetObs/v1/liste-stations"}.items():
-        try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={"apikey": KEY}), timeout=30) as r:
-                out["abonnements"][nom] = r.status
-        except urllib.error.HTTPError as e:
-            out["abonnements"][nom] = e.code
-        except Exception as e:
-            out["abonnements"][nom] = str(e)[:60]
+        res = []
+        for k in KEYS:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, headers={"apikey": k}), timeout=30) as r:
+                    res.append(r.status)
+            except urllib.error.HTTPError as e:
+                res.append(e.code)
+            except Exception as e:
+                res.append(str(e)[:40])
+        out["abonnements"][nom] = 200 if 200 in res else res
 
 # --- Prévisions Météo-France (AROME/ARPEGE) via Open-Meteo, 2000 m vers le col de la Madeleine (sans clé)
 try:
