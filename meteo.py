@@ -3,16 +3,26 @@ La clé vient du secret GitHub MF_API_KEY : elle n'est jamais écrite dans le d�
 import json, os, sys, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-KEY = os.environ.get("MF_API_KEY", "").strip()
+KEY = os.environ.get("MF_API_KEY", "").strip().removeprefix("Bearer ").strip()
+out_info = {"longueur_cle": len(os.environ.get("MF_API_KEY", "").strip())}
 BASE = "https://public-api.meteofrance.fr/public"
 MASSIF_VANOISE = 10
 os.makedirs("data", exist_ok=True)
-out = {"maj": datetime.now(timezone.utc).isoformat(timespec="minutes"), "bera": None, "vigilance": None, "erreurs": []}
+out = {"maj": datetime.now(timezone.utc).isoformat(timespec="minutes"), "bera": None, "vigilance": None, "erreurs": [], "info": {"longueur_cle": len(KEY)}}
 
 def get(url):
-    req = urllib.request.Request(url, headers={"apikey": KEY, "accept": "*/*"})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return r.read()
+    # clé de type "API Key" (en-tête apikey) ; si refusée, essai en jeton OAuth2 (Bearer)
+    last = None
+    for h in ({"apikey": KEY}, {"Authorization": f"Bearer {KEY}"}):
+        req = urllib.request.Request(url, headers={**h, "accept": "*/*"})
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in (401, 403):
+                raise
+    raise last
 
 if not KEY:
     out["erreurs"].append("secret MF_API_KEY absent")
