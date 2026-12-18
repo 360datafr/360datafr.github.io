@@ -947,7 +947,7 @@ const poiTxt={D:"Défibrillateur",M:"Médecin",P:"Pharmacie",I:"Office de touris
 function plen(p){let d=0;for(let i=1;i<p.length;i++)d+=Math.hypot((p[i][0]-p[i-1][0])*MZ,(p[i][1]-p[i-1][1])*MX);return d}
 function nearestV(ll){if(!ll)return "";let b=null,bd=4000;D.villages.forEach(v=>{const d=Math.hypot((v.ll[0]-ll[0])*MZ,(v.ll[1]-ll[1])*MX);if(d<bd){bd=d;b=v.n}});return b||""}
 const STN={ouvert:["Ouverte","#16a34a"],ferme:["Fermée","#8a94a0"],hors_periode:["Hors période","#8a94a0"],prevu:["Ouverture prévue","#f2a93a"],retarde:["Ouverture retardée","#f2a93a"]};
-function stLine(x){if(!x.st||!D.ouv)return "";const t=STN[x.st]||[x.st,"#8a94a0"];return `<br><span class="stl"><i style="background:${t[1]}"></i>${D.ouv.fresh?"":"Hier : "}${t[0]}${x.hr?" · "+esc(x.hr):""}</span>`}
+function stLine(x){if(!x.st||!D.ouv)return "";const t=x.st=="ferme"&&x.jo?["Fermée pour ce soir · ouverte aujourd'hui","#16a34a"]:(STN[x.st]||[x.st,"#8a94a0"]);return `<br><span class="stl"><i style="background:${t[1]}"></i>${D.ouv.fresh?"":"Hier : "}${t[0]}${x.hr?" · "+esc(x.hr):""}</span>`}
 function pisteInfo(p){const n=nearestV(p.pts[0]);return `<b>${esc(p.name||"Piste sans nom")}</b><br><small>${DNAME[p.diff]||"Difficulté non renseignée"}${n?" · secteur "+esc(n):""}</small>${stLine(p)}`}
 function altAt(ll){return D.alt&&RB.contains(ll)?Math.round(hAt(ll[0],ll[1])):null}
 function render(m){
@@ -1141,7 +1141,7 @@ function jac(a,b){if(!a.length||!b.length)return 0;const A=new Set(a),B=new Set(
 const LCL=ty=>/ROPE|CARPET|rope_tow|magic/i.test(ty)?"S":/CHAIR|^TS$|chair_lift/i.test(ty)?"TS":/SURFACE|T_BAR|PLATTER|^TK$|drag|platter|t-bar|j-bar/i.test(ty)?"TK":/GONDOLA|CABLE|FUNI|TRAM|MIX|^TC$|gondola|cable_car|mixed/i.test(ty)?"TC":"?";
 const DCL={v:"novice",b:"easy",r:"intermediate",n:"advanced"};
 function isToday(m){const x=/(\d{2})\/(\d{2})\/(\d{4})/.exec(m||"");if(!x)return false;const n=new Date();return +x[1]==n.getDate()&&+x[2]==n.getMonth()+1&&+x[3]==n.getFullYear()}
-function applyOuv(){if(!D.box)return;D.pistes.forEach(p=>{p.st=null;p.hr=""});D.lifts.forEach(l=>{l.st=null;l.hr=""});D.ouv=null;
+function applyOuv(){if(!D.box)return;D.pistes.forEach(p=>{p.st=null;p.hr="";p.jo=false});D.lifts.forEach(l=>{l.st=null;l.hr="";l.jo=false});D.ouv=null;
  const o=OUV&&OUV.stations&&OUV.stations[cur];
  if(o){const sfl=p=>!(p[1]>=6.40||p[0]>45.445),pn={},ln={};
   D.pistes.forEach(p=>{if(!p.name||p.area||(cur=="sfl"&&!sfl(p.pts[0])))return;(pn[p.name]=pn[p.name]||[]).push(p)});
@@ -1150,11 +1150,11 @@ function applyOuv(){if(!D.box)return;D.pistes.forEach(p=>{p.st=null;p.hr=""});D.
   const hit=[];o.items.forEach(it=>{const a=nrm(it.n),pool=it.k=="L"?ln:pn;let best=null,bs=0;
    for(const k in pool){const g=pool[k][0];if(it.k=="L"&&LCL(it.ty)!=LCL(g.ty))continue;let sc=jac(a,kn[k]);if(sc<0.6)continue;
     if(it.k=="P"&&it.c&&g.diff&&DCL[it.c]!=g.diff&&!(it.c=="n"&&/expert|extreme/.test(g.diff)))sc-=0.45;if(sc>bs){bs=sc;best=k}}
-   if(best&&bs>=0.6){hit.push(it);pool[best].forEach(x=>{x.st=it.s;x.hr=it.h})}});
+   if(best&&bs>=0.6){hit.push(it);pool[best].forEach(x=>{x.st=it.s;x.hr=it.h;x.jo=!!it.jo&&it.jo==OUV.jour})}});
   const c=(k,st)=>hit.filter(x=>x.k==k&&(!st||x.s==st)).length;
   D.ouv={o,fresh:isToday(o.maj),t:hit.length>=5?{L_ouvert:c("L","ouvert"),L:c("L"),P_ouvert:c("P","ouvert"),P:c("P")}:o.total}}
  styleOuv();ouvPill()}
-function styleOuv(){const on=grey&&D.ouv&&D.ouv.fresh,off=x=>on&&(x.st=="ferme"||x.st=="hors_periode");
+function styleOuv(){const on=grey&&D.ouv&&D.ouv.fresh,off=x=>on&&(x.st=="ferme"||x.st=="hors_periode")&&!x.jo;
  D.pistes.forEach(p=>{if(!p.ly||p.area)return;const f=off(p);p.ly.setStyle({color:f?"#8f99a3":p.c,opacity:f?.7:.95,dashArray:f?"1 7":(p.fr?"6 6":null),weight:f?3:(p.fr?2.5:4),lineCap:"round"});if(p.cas)p.cas.setStyle({opacity:f?.35:.85})});
  D.lifts.forEach(l=>{if(!l.ln)return;const f=off(l);l.ln.setStyle({color:f?"#8f99a3":l.c,dashArray:f?"2 6":null});if(l.cas)l.cas.setStyle({opacity:f?.35:.8})})}
 function ouvPill(){const b=$("#ouv");if(!D.ouv){b.classList.remove("on");return}const o=D.ouv.o,t=o.total,h=(/à (\d{1,2}:\d{2})/.exec(o.maj)||[])[1]||"";

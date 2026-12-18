@@ -103,8 +103,25 @@ def parse(t):
             it = None
     return out, maj
 
+def aujourdhui():
+    try:
+        from zoneinfo import ZoneInfo
+        import datetime as dt
+        return dt.datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d")
+    except Exception:
+        return time.strftime("%Y-%m-%d", time.gmtime(time.time() + 3600))
+
 def main():
-    res = {"maj": time.strftime("%Y-%m-%dT%H:%M+00:00", time.gmtime()), "source": "Bulletins Lumiplan publics des stations", "stations": {}, "erreurs": []}
+    jour = aujourdhui()
+    # mémoire de la journée : ce qui a été vu ouvert depuis ce matin (le bulletin repasse tout en « fermé » le soir)
+    vu = {}
+    try:
+        for sid0, st0 in json.load(open("data/ouverture.json")).get("stations", {}).items():
+            for x in st0.get("items", []):
+                if x.get("jo") == jour: vu[(sid0, x["k"], x["n"])] = jour
+    except Exception:
+        pass
+    res = {"jour": jour, "maj": time.strftime("%Y-%m-%dT%H:%M+00:00", time.gmtime()), "source": "Bulletins Lumiplan publics des stations", "stations": {}, "erreurs": []}
     cache = {}
     for sid, slugs in SLUG.items():
         for slug in ([slugs] if isinstance(slugs, str) else slugs):
@@ -119,12 +136,15 @@ def main():
             items, maj, tot = cache[slug]
             if sid in SECT:
                 items = [x for x in items if SECT[sid] in nr(x["sec"])]
+            items = [dict(x) for x in items]
+            for x in items:
+                if x["s"] == "ouvert" or vu.get((sid, x["k"], x["n"])) == jour: x["jo"] = jour
             if items:
                 # même calcul que le site officiel : remontées = toutes ; pistes = ski alpin seulement
                 L_ = [x for x in items if x["k"] == "L"]
                 A_ = [x for x in items if x["ty"].startswith("DOWNHILL_SKIING")]
-                calc = {"L_ouvert": sum(x["s"] == "ouvert" for x in L_), "L": len(L_),
-                        "P_ouvert": sum(x["s"] == "ouvert" for x in A_), "P": len(A_)}
+                calc = {"L_ouvert": sum(x.get("jo") == jour for x in L_), "L": len(L_),
+                        "P_ouvert": sum(x.get("jo") == jour for x in A_), "P": len(A_)}
                 # bulletin propre à la station : on reprend ses compteurs officiels tels quels
                 if sid not in SECT and "LIFTS" in tot and "DOWNHILL_SKIING" in tot:
                     total = {"L_ouvert": tot["LIFTS"][0], "L": tot["LIFTS"][1], "P_ouvert": tot["DOWNHILL_SKIING"][0], "P": tot["DOWNHILL_SKIING"][1], "officiel": True}
