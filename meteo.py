@@ -7,7 +7,7 @@ KEY = os.environ.get("MF_API_KEY", "").strip().removeprefix("Bearer ").strip()
 BASE = "https://public-api.meteofrance.fr/public"
 MASSIF_VANOISE = 10
 os.makedirs("data", exist_ok=True)
-out = {"maj": datetime.now(timezone.utc).isoformat(timespec="minutes"), "bera": None, "vigilance": None, "erreurs": [], "info": {"longueur_cle": len(KEY)}}
+out = {"maj": datetime.now(timezone.utc).isoformat(timespec="minutes"), "bera": None, "vigilance": None, "erreurs": [], "info": {"longueur_cle": len(KEY), "points_dans_cle": KEY.count("."), "espaces_dans_cle": sum(c.isspace() for c in KEY)}}
 
 TOKEN = None
 def token():
