@@ -4,7 +4,7 @@ du catalogue (outils/catalogue.json) et écrit data/stations/<id>.json (carte St
 
 Une station du catalogue a soit une emprise fixe (bbox), soit un centre approximatif et un rayon :
 dans ce cas l'emprise est calculée à partir des pistes et remontées trouvées dans le rayon."""
-import json, math, os, sys, time, urllib.parse, urllib.request
+import json, math, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 CAT = json.load(open(os.path.join(os.path.dirname(__file__), "catalogue.json"), encoding="utf-8"))
@@ -15,6 +15,10 @@ MIN_PISTES = 4          # en dessous, on garde l'ancien fichier et on le signale
 MARGE_KM = 0.6          # marge autour des pistes trouvées
 BUDGET_S = float(os.environ.get("BUDGET_MIN", "55")) * 60   # au-delà, on s'arrête et on garde ce qui est fait
 T0 = time.time()
+
+def nom(s):
+    """Nettoie un nom OSM : retire une balise collée par erreur (« Baby (ESseasonal:summer=no »)."""
+    return re.sub(r"\s*\(?\S*\w+:\w+=\S*$", "", (s or "").strip())
 
 def overpass(q, prefere=0):
     last = None
@@ -83,10 +87,10 @@ def traiter(cfg, prefere):
             pts = [(rd(g["lat"]), rd(g["lon"])) for g in el.get("geometry", []) if g]
             if len(pts) >= 2:
                 if tg.get("piste:type") == "downhill":
-                    P.append([tg.get("name") or tg.get("piste:name") or "", tg.get("piste:difficulty", ""), 1 if tg.get("area") == "yes" else 0, pts])
+                    P.append([nom(tg.get("name") or tg.get("piste:name")), tg.get("piste:difficulty", ""), 1 if tg.get("area") == "yes" else 0, pts])
                     continue
                 if tg.get("aerialway") and tg["aerialway"] not in ("station", "pylon", "goods", "zip_line"):
-                    L.append([tg.get("name", ""), tg["aerialway"], pts])
+                    L.append([nom(tg.get("name")), tg["aerialway"], pts])
                     continue
         k = poi_kind(tg)
         if not k or (not tg.get("name") and k in "VCKRIE"): continue
@@ -95,7 +99,7 @@ def traiter(cfg, prefere):
             g = [x for x in el.get("geometry", []) if x]
             if not g: continue
             pla, plo = sum(x["lat"] for x in g) / len(g), sum(x["lon"] for x in g) / len(g)
-        POI.append([k, tg.get("name", ""), rd(pla), rd(plo), tg.get("ele", "")])
+        POI.append([k, nom(tg.get("name")), rd(pla), rd(plo), tg.get("ele", "")])
     if "bbox" in cfg:
         bbox = cfg["bbox"]; centre = [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2]
     else:
