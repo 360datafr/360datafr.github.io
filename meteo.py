@@ -4,7 +4,6 @@ import json, os, sys, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 KEY = os.environ.get("MF_API_KEY", "").strip().removeprefix("Bearer ").strip()
-out_info = {"longueur_cle": len(os.environ.get("MF_API_KEY", "").strip())}
 BASE = "https://public-api.meteofrance.fr/public"
 MASSIF_VANOISE = 10
 os.makedirs("data", exist_ok=True)
