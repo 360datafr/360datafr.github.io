@@ -1,1 +1,9 @@
-{"maj":null,"bera":null,"vigilance":null,"erreurs":["pas encore de données"]}
+{
+ "maj": "2026-12-18T12:42+00:00",
+ "bera": null,
+ "vigilance": null,
+ "erreurs": [
+  "BERA : HTTP Error 401: Unauthorized",
+  "vigilance : HTTP Error 401: Unauthorized"
+ ]
+}
