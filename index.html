@@ -31,7 +31,10 @@
 .band h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.5px;margin:0 0 4px}
 .band .sub{margin:0 0 14px;color:var(--soft)}
 .stb{background:linear-gradient(160deg,var(--st1),var(--bg2) 55%)}
-.pickl{display:block;font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px}
+.pickl{display:flex;align-items:flex-start;gap:6px;font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px}
+.pickl .ar{flex:none;width:22px;height:24px;margin:5px 0 -16px;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:arr 1.6s ease-in-out infinite}
+@keyframes arr{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.pickl .ar{animation:none}}
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--bg2);border:1.5px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow)}
 .psel{position:relative;flex:1 1 300px;min-width:0}
 .psel select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:21px;font-weight:800;color:var(--ink);background:transparent;border:0;border-radius:12px;padding:12px 42px 12px 46px;cursor:pointer;text-overflow:ellipsis}
@@ -105,7 +108,7 @@
 <div class="wrap">
  <section class="band stb" aria-labelledby="stT">
   <h2 id="stT">Carte des stations</h2>
-  <label class="pickl" for="stSel">Sélectionne ta station</label>
+  <label class="pickl" for="stSel">Sélectionne ta station<svg class="ar" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 4h13v17"/><path d="m10 16 5 5 5-5"/></svg></label>
   <div class="pick">
    <div class="psel"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="stSel"></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
    <a class="gomap" id="goMap" href="station.html#sfl">Voir la carte<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
