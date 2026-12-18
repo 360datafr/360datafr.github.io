@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-18T14:11+00:00",
+ "maj": "2026-12-18T14:13+00:00",
  "bera": {
   "massif": "Vanoise",
   "date": "2026-12-18T08:00:00",
@@ -23,6 +23,12 @@
   "longueur_cle": 3062,
   "points_dans_cle": 2,
   "espaces_dans_cle": 0
+ },
+ "abonnements": {
+  "BRA (avalanche)": 200,
+  "Vigilance": 403,
+  "Observations": 403,
+  "Paquet observations": 403
  },
  "prevision": {
   "current": {
