@@ -790,6 +790,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 @media (max-width:420px){.seg button{padding:5px 8px}}
 
 /* ouverture du jour */
+#ouvRow{display:none!important}
 #ouvRow{position:fixed;left:10px;right:10px;top:calc(60px + env(safe-area-inset-top));z-index:999;pointer-events:none;display:flex}
 #ouv{display:none;pointer-events:auto;align-items:center;gap:8px;max-width:100%;border:1px solid var(--line);background:var(--pnl);color:var(--tx);border-radius:20px;padding:6px 12px 6px 10px;font-size:13px;box-shadow:0 4px 14px #0003;text-align:left}
 #ouv.on{display:inline-flex}
@@ -849,7 +850,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
  <div class="pl"><span class="poi R">🍴</span>Restaurant / bar</div>
  <div class="pl"><span class="poi W">WC</span>Toilettes</div>
  <div class="pl"><span class="poi I">i</span>Office de tourisme</div>
- <div style="color:var(--mut);font-size:12px;display:block;margin-top:6px">Touche une piste, une remontée ou n'importe quel endroit de la carte pour savoir où c'est.<br>Pistes, remontées et repères : OpenStreetMap (remontées de Saint-François : IGN BD TOPO).<br>Pistes et remontées en gris : fermées aujourd'hui d'après le bulletin d'ouverture de la station (Lumiplan), mis à jour chaque heure. En cas de doute, le site officiel fait foi.</div>
+ <div style="color:var(--mut);font-size:12px;display:block;margin-top:6px">Touche une piste, une remontée ou n'importe quel endroit de la carte pour savoir où c'est.<br>Pistes, remontées et repères : OpenStreetMap (remontées de Saint-François : IGN BD TOPO).<br>La carte ne dit pas si une piste est ouverte : ouverture et horaires sur le site officiel de la station (bouton « Pistes ouvertes &amp; horaires »).<br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
  <button id="offl" type="button">⬇ Garder cette station hors réseau</button>
 </div>
 <button id="locate" aria-label="Me localiser"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button>
@@ -870,7 +871,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
   <div id="calls"></div>
   <div class="shl">Les secours des pistes répondent sur une ligne fixe : <b>appelle</b> et lis-leur ta position. Pour prévenir un ami ou un proche :</div>
   <div class="share"><button id="shr" type="button" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Envoyer ma position à un proche</button><button id="cpy" type="button" aria-disabled="true"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copier</button></div>
-  <div class="e112">Hors du domaine skiable, ou si personne ne répond : <a href="tel:112">112</a></div>
+  <div class="e112">360 data n'est pas un service de secours : en cas de doute ou si personne ne répond, appelle le <a href="tel:112">112</a>.</div>
   <ul class="tips"><li>Lis ta position au secouriste et dis ce qui s'est passé.</li><li>Reste où tu es, protège la victime (skis plantés en croix au-dessus).</li><li>Garde ton téléphone allumé et joignable.</li></ul>
  </div>
 </div>
@@ -1079,7 +1080,7 @@ function fillSheet(){
  let sc=D.secours.slice();if(cur=="sfl"&&sec=="val")sc.reverse();
  $("#shS").textContent=SBY[cur].nom;
  if(sc.length){
-  $("#calls").innerHTML=sc.map((k,i)=>`<a class="call${i?" alt":""}" href="tel:${esc(k[1])}">${PH}<span>${cur=="sfl"?"Régulation des secours":"Secours des pistes"}<small>${esc(k[0])} · ${esc(k[2])}</small></span>${i?"":`<span class="tag">${last&&cur=="sfl"?"selon ta position":"le plus direct"}</span>`}</a>`).join("");
+  $("#calls").innerHTML=`<a class="call" href="tel:112">${PH}<span>Urgence vitale : 112<small>Numéro d'urgence européen · gratuit · même sans réseau de ton opérateur</small></span><span class="tag">urgence</span></a>`+sc.map((k,i)=>`<a class="call alt" href="tel:${esc(k[1])}">${PH}<span>${cur=="sfl"?"Régulation des secours":"Secours des pistes"}<small>${esc(k[0])} · ${esc(k[2])}</small></span>${i?"":`<span class="tag">${last&&cur=="sfl"?"selon ta position":"sur les pistes"}</span>`}</a>`).join("");
   $(".e112").style.display="";
  }else{
   $("#calls").innerHTML=`<a class="call" href="tel:112">${PH}<span>Appeler le 112<small>Numéro d'urgence européen · gratuit</small></span><span class="tag">urgence</span></a><div class="nonum">Le numéro direct des secours sur pistes de ${esc(SBY[cur].nom)} n'est pas encore dans 360 data. Sur le domaine, tu peux aussi prévenir un pisteur ou le personnel d'une remontée.</div>`;
@@ -1172,7 +1173,6 @@ function ouvPill(){const b=$("#ouv");if(!D.ouv){b.classList.remove("on");return}
  b.innerHTML=D.ouv.fresh?`<i class="dot"></i><span><b>${t.L_ouvert}/${t.L}</b> remontées · <b>${t.P_ouvert}/${t.P}</b> pistes ouvertes${t.zone?` <small>(${esc(t.zone)})</small>`:""}${h?` <small>· vérifié à ${h}</small>`:""}</span>${D.ouv.sur?`<small class="sw">${grey?"Fermées en gris":"Tout en couleur"}</small>`:""}`:`<i class="dot old"></i><span>Bulletin d'ouverture pas encore publié aujourd'hui</span>`;
  b.classList.add("on")}
 $("#ouv").onclick=()=>{if(!D.ouv||!D.ouv.fresh||!D.ouv.sur){const a=$("#open");if(a.href&&a.href!="#")window.open(a.href,"_blank","noopener");return}grey=!grey;try{localStorage.setItem("st-grey",grey?"1":"0")}catch(e){}styleOuv();ouvPill();toast(grey?"Pistes et remontées fermées en gris.":"Toutes les pistes en couleur.",2200)};
-fetch("data/ouverture.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){OUV=j;applyOuv()}}).catch(()=>{});
 fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;MJ=j;if(cur)wxFor(cur);if($("#pick").classList.contains("on"))pickList()}).catch(()=>{});
 // ---------- démarrage : #station dans l'adresse, sinon la dernière vue, sinon Saint-François
 function fromHash(){const raw=location.hash.slice(1).toLowerCase(),[h,at]=raw.split("@");const [id,act]=h.split("-");let pt=null;if(at){const m=at.split(",").map(Number);if(m.length==2&&m.every(isFinite)&&Math.abs(m[0])<=90&&Math.abs(m[1])<=180)pt=m}return {id:SBY[id]?id:(SBY[h]?h:null),sos:h=="secours"||act=="secours",pt}}

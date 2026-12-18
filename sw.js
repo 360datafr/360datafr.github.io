@@ -2,13 +2,13 @@
    Pages et données : réseau d'abord, copie gardée sinon.
    Bibliothèques, polices, images : copie gardée d'abord.
    Fonds de carte IGN : copie gardée d'abord, jusqu'à MAXT tuiles. */
-const V = "360data-v2";
+const V = "360data-v3";
 const CORE = "core-" + V, TILES = "tuiles-v1", MAXT = 4000;
-const SHELL = ["./", "index.html", "station.html", "carte.html", "comprendre.html", "chiffres.html", "sources.html",
+const SHELL = ["./", "index.html", "station.html", "carte.html", "comprendre.html", "chiffres.html", "sources.html", "mentions-legales.html", "confidentialite.html",
   "style.css", "hero.jpg", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "vendor/leaflet.js", "vendor/three.min.js", "vendor/OrbitControls.js",
   "fonts/overpass-latin-400-normal.woff2", "fonts/overpass-latin-600-normal.woff2", "fonts/overpass-latin-800-normal.woff2",
-  "data/meteo.json", "data/ouverture.json",
+  "data/meteo.json",
   "data/stations/sfl.json", "data/stations/flumet.json", "data/stations/ndb.json", "data/stations/praz.json",
   "data/stations/manigod.json", "data/stations/risoul.json", "data/stations/bresse.json", "data/stations/schlucht.json"];
 

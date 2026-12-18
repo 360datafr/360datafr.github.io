@@ -215,5 +215,7 @@ for f in sorted(os.listdir("data/stations")) if os.path.isdir("data/stations") e
     o["vigilance"] = {"departement": st["dep"], "jours": vig.get(st["dep"], [])}
     out["stations"][sid] = o
 
+print(json.dumps(out.get("info"), ensure_ascii=False), json.dumps(out.get("abonnements"), ensure_ascii=False))   # journal du robot seulement
+out.pop("info", None); out.pop("abonnements", None)   # rien sur les clés dans le fichier public
 json.dump(out, open("data/meteo.json", "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1)[:3000])
