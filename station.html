@@ -1145,16 +1145,17 @@ function applyOuv(){if(!D.box)return;D.pistes.forEach(p=>{p.st=null;p.hr=""});D.
   D.pistes.forEach(p=>{if(!p.name||p.area||(cur=="sfl"&&!sfl(p.pts[0])))return;(pn[p.name]=pn[p.name]||[]).push(p)});
   D.lifts.forEach(l=>{if(!l.n||(cur=="sfl"&&l.sec&&l.sec!="sfl"))return;(ln[l.n]=ln[l.n]||[]).push(l)});
   const kn={};[pn,ln].forEach(g=>{for(const k in g)kn[k]=nrm(k)});
-  o.items.forEach(it=>{const a=nrm(it.n),pool=it.k=="L"?ln:pn;let best=null,bs=0;
+  const hit=[];o.items.forEach(it=>{const a=nrm(it.n),pool=it.k=="L"?ln:pn;let best=null,bs=0;
    for(const k in pool){const g=pool[k][0];if(it.k=="L"&&LCL(it.ty)!=LCL(g.ty))continue;let sc=jac(a,kn[k]);if(sc<0.6)continue;
     if(it.k=="P"&&it.c&&g.diff&&DCL[it.c]!=g.diff&&!(it.c=="n"&&/expert|extreme/.test(g.diff)))sc-=0.45;if(sc>bs){bs=sc;best=k}}
-   if(best&&bs>=0.6)pool[best].forEach(x=>{x.st=it.s;x.hr=it.h})});
-  D.ouv={o,fresh:isToday(o.maj)}}
+   if(best&&bs>=0.6){hit.push(it);pool[best].forEach(x=>{x.st=it.s;x.hr=it.h})}});
+  const c=(k,st)=>hit.filter(x=>x.k==k&&(!st||x.s==st)).length;
+  D.ouv={o,fresh:isToday(o.maj),t:hit.length>=5?{L_ouvert:c("L","ouvert"),L:c("L"),P_ouvert:c("P","ouvert"),P:c("P")}:o.total}}
  styleOuv();ouvPill()}
 function styleOuv(){const on=grey&&D.ouv&&D.ouv.fresh,off=x=>on&&(x.st=="ferme"||x.st=="hors_periode");
  D.pistes.forEach(p=>{if(!p.ly||p.area)return;const f=off(p);p.ly.setStyle({color:f?"#8f99a3":p.c,opacity:f?.7:.95,dashArray:f?"1 7":(p.fr?"6 6":null),weight:f?3:(p.fr?2.5:4),lineCap:"round"});if(p.cas)p.cas.setStyle({opacity:f?.35:.85})});
  D.lifts.forEach(l=>{if(!l.ln)return;const f=off(l);l.ln.setStyle({color:f?"#8f99a3":l.c,dashArray:f?"2 6":null});if(l.cas)l.cas.setStyle({opacity:f?.35:.8})})}
-function ouvPill(){const b=$("#ouv");if(!D.ouv){b.classList.remove("on");return}const o=D.ouv.o,t=o.total,h=(/à (\d{1,2}:\d{2})/.exec(o.maj)||[])[1]||"";
+function ouvPill(){const b=$("#ouv");if(!D.ouv){b.classList.remove("on");return}const o=D.ouv.o,t=D.ouv.t,h=(/à (\d{1,2}:\d{2})/.exec(o.maj)||[])[1]||"";
  b.innerHTML=D.ouv.fresh?`<i class="dot"></i><span><b>${t.L_ouvert}/${t.L}</b> remontées · <b>${t.P_ouvert}/${t.P}</b> pistes ouvertes${h?` <small>· ${h}</small>`:""}</span><small class="sw">${grey?"Fermées en gris":"Tout en couleur"}</small>`:`<i class="dot old"></i><span>Bulletin d'ouverture pas encore publié aujourd'hui</span>`;
  b.classList.add("on")}
 $("#ouv").onclick=()=>{if(!D.ouv||!D.ouv.fresh){const a=$("#open");if(a.href&&a.href!="#")window.open(a.href,"_blank","noopener");return}grey=!grey;try{localStorage.setItem("st-grey",grey?"1":"0")}catch(e){}styleOuv();ouvPill();toast(grey?"Pistes et remontées fermées en gris.":"Toutes les pistes en couleur.",2200)};
