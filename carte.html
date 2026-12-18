@@ -2,39 +2,42 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Carte 3D – 360 data</title>
 <meta name="claude:search" content="Carte 3D interactive de 360 data : relief coloré par pente et avalanches observées, avec menu des secteurs, filtres, statistiques de pente, orientation, altitude et risque, et fiche par avalanche.">
 <style>
-:root{--bg:#0f1419;--panel:#161c23;--line:#26303b;--tx:#e6edf3;--mut:#8b98a5;--acc:#4fa3ff;--nat:#1fb6ff;--acci:#ff6a2b;--sel:#ffe14d}
+:root{--bg:#0f1419;--panel:#161c23;--line:#26303b;--tx:#e6edf3;--mut:#8b98a5;--acc:#4fa3ff;--nat:#1fb6ff;--acci:#ff6a2b;--sel:#ffe14d;--card:#1b222b;--ctl:#1d252e;--hov:#1f2832;--rule:#222c36;--glass:#161c23dd;--on:#24405e;--onl:#3b6b9c;--hdr:linear-gradient(#0f1419ee,#0f141900);--view:radial-gradient(120% 80% at 50% 0%,#132634 0%,#08111a 50%,#04070c 85%);--tsh:0 1px 3px #000,0 0 2px #000;--lbl:#fff;--lblc:#d8e6ee;--detb:#3b4a59}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f2f6f9;--panel:#ffffff;--line:#d5dee6;--tx:#0f1e2b;--mut:#566778;--acc:#2f7fd6;--nat:#0b8fd6;--acci:#e8561c;--sel:#e0a800;--card:#f5f8fb;--ctl:#ffffff;--hov:#eef3f7;--rule:#e2e8ee;--glass:#ffffffe6;--on:#dbeafe;--onl:#7fb2ea;--hdr:linear-gradient(#f2f6f9f0,#f2f6f900);--view:radial-gradient(120% 80% at 50% 0%,#ffffff 0%,#e3edf5 55%,#cfdde9 90%);--tsh:0 0 3px #fff,0 0 2px #fff;--lbl:#0f1e2b;--lblc:#3b4b5a;--detb:#c5d2de}}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f6f9;--panel:#ffffff;--line:#d5dee6;--tx:#0f1e2b;--mut:#566778;--acc:#2f7fd6;--nat:#0b8fd6;--acci:#e8561c;--sel:#e0a800;--card:#f5f8fb;--ctl:#ffffff;--hov:#eef3f7;--rule:#e2e8ee;--glass:#ffffffe6;--on:#dbeafe;--onl:#7fb2ea;--hdr:linear-gradient(#f2f6f9f0,#f2f6f900);--view:radial-gradient(120% 80% at 50% 0%,#ffffff 0%,#e3edf5 55%,#cfdde9 90%);--tsh:0 0 3px #fff,0 0 2px #fff;--lbl:#0f1e2b;--lblc:#3b4b5a;--detb:#c5d2de}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 #app{position:fixed;inset:0;display:flex}
 #view{position:relative;flex:1;min-width:0}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-header{position:absolute;top:0;left:0;right:0;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:linear-gradient(#0f1419ee,#0f141900);z-index:5;pointer-events:none}
+header{position:absolute;top:0;left:0;right:0;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--hdr);z-index:5;pointer-events:none}
 header>*{pointer-events:auto}
 h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.2px}
-select,button,input{font:inherit;color:var(--tx);background:#1d252e;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+select,button,input{font:inherit;color:var(--tx);background:var(--ctl);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
 button{cursor:pointer}
-button.on{background:#24405e;border-color:#3b6b9c}
+button.on{background:var(--on);border-color:var(--onl)}
 #dom{font-weight:600;max-width:72vw}
-#legend{position:absolute;left:12px;bottom:12px;background:#161c23dd;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;z-index:4}
+#legend{position:absolute;left:12px;bottom:12px;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;z-index:4}
 #legend .row{display:flex;align-items:center;gap:6px;margin:2px 0}
 .sw{width:14px;height:10px;border-radius:2px;display:inline-block}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 #tools{position:absolute;right:12px;top:56px;display:flex;flex-direction:column;gap:6px;z-index:4}
 #tools button{font-size:12px;padding:5px 8px}
 #lbl{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
-.pl{position:absolute;transform:translate(-50%,-120%);font-size:11px;color:#fff;text-shadow:0 1px 2px #000,0 0 4px #000;white-space:nowrap}
-.pl.c{font-style:italic;color:#d8e6ee}
+.pl{position:absolute;transform:translate(-50%,-120%);font-size:11px;color:var(--lbl);text-shadow:var(--tsh);white-space:nowrap}
+.pl.c{font-style:italic;color:var(--lblc)}
 #lbl.off .pl{display:none!important}
 #panel{width:390px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:6}
 #tabs{display:flex;border-bottom:1px solid var(--line)}
 #tabs button{flex:1;border:0;border-radius:0;background:none;padding:10px 4px;color:var(--mut);border-bottom:2px solid transparent}
 #tabs button.on{color:var(--tx);border-bottom-color:var(--acc);background:none}
 #pc{overflow:auto;padding:12px 14px 30px;flex:1}
-.card{background:#1b222b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
 .card h3{margin:0 0 6px;font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
 .big{font-size:24px;font-weight:700}
 .kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -51,13 +54,13 @@ button.on{background:#24405e;border-color:#3b6b9c}
 .chips button{font-size:12px;padding:4px 8px;border-radius:14px}
 .f{margin-bottom:12px}.f>label{display:block;font-size:12px;color:var(--mut);margin-bottom:5px}
 .li{padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:8px;align-items:flex-start}
-.li:hover{background:#1f2832}
+.li:hover{background:var(--hov)}
 .li .d{color:var(--mut);font-size:12px;white-space:nowrap}
-#det{position:absolute;left:12px;top:60px;width:330px;max-width:calc(100% - 24px);background:#161c23f2;border:1px solid #3b4a59;border-radius:12px;padding:12px 14px;z-index:7;display:none;max-height:calc(100% - 140px);overflow:auto}
+#det{position:absolute;left:12px;top:60px;width:330px;max-width:calc(100% - 24px);background:var(--glass);border:1px solid var(--detb);border-radius:12px;padding:12px 14px;z-index:7;display:none;max-height:calc(100% - 140px);overflow:auto}
 #det h2{font-size:15px;margin:0 22px 2px 0}
 #det .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:18px;color:var(--mut)}
 #det table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
-#det td{padding:3px 0;border-bottom:1px solid #222c36;vertical-align:top}
+#det td{padding:3px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 #det td:first-child{color:var(--mut);width:46%}
 a{color:var(--acc)}
 #disc{font-size:11px;color:var(--mut);padding:8px 14px;border-top:1px solid var(--line)}
@@ -67,7 +70,7 @@ a{color:var(--acc)}
  #view{position:absolute;inset:0}
  #panel{position:absolute;left:0;right:0;bottom:0;width:auto;height:46%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;transition:height .25s}
  #panel.min{height:96px}
- #handle{display:block;width:44px;height:5px;border-radius:3px;background:#3a4653;margin:7px auto 2px}
+ #handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:7px auto 2px}
  #legend{bottom:auto;top:86px;left:8px;font-size:11px;padding:6px 8px;display:none}
  body.leg #legend{display:block}
  #tools{top:54px;right:8px}
@@ -79,11 +82,11 @@ a{color:var(--acc)}
  h1{display:none}
 }
 
-#view{background:radial-gradient(120% 80% at 50% 0%,#132634 0%,#08111a 50%,#04070c 85%)}
-.pl{text-shadow:0 1px 3px #000,0 0 2px #000;font-size:10.5px}
+#view{background:var(--view)}
+.pl{text-shadow:var(--tsh);font-size:10.5px}
 .pl::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:7px;background:linear-gradient(rgba(230,238,244,.55),transparent)}
 #legend{max-width:230px}
-#tl{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:5;display:flex;align-items:center;gap:10px;background:#161c23dd;border:1px solid var(--line);border-radius:30px;padding:6px 14px 6px 6px;width:min(520px,calc(100% - 520px))}
+#tl{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:5;display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--line);border-radius:30px;padding:6px 14px 6px 6px;width:min(520px,calc(100% - 520px))}
 #tl button{border-radius:50%;width:38px;height:38px;padding:0;font-size:15px;flex:none}
 #tl input{flex:1;accent-color:#7dd3fc;padding:0;background:none;border:0;height:30px}
 #tlY{font-size:15px;font-weight:700;min-width:96px;text-align:right}
@@ -94,22 +97,22 @@ a{color:var(--acc)}
 #recent{display:none;align-items:center;gap:7px;font-size:12px;padding:5px 11px 5px 9px;border-radius:16px;background:#2a1620e6;border:1px solid #7a2f46;color:#ffd3de}
 #recent i{width:8px;height:8px;border-radius:50%;background:#ff3b6b;flex:none;animation:pp 1.6s infinite}
 @keyframes pp{0%{box-shadow:0 0 0 0 #ff3b6bcc}100%{box-shadow:0 0 0 9px #ff3b6b00}}
-#tSpot{border-color:#ff6a2b;color:#ffd9c7;font-weight:700}
+#tSpot{border-color:#ff6a2b;color:var(--acci);font-weight:700}
 #tSpot.on{background:#ff6a2b;color:#1a0a00}
 #tOpt{display:none}
 .view-spot canvas{cursor:crosshair}
 #hint{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:8;background:#ff6a2b;color:#1a0a00;font-weight:700;font-size:13px;padding:7px 14px;border-radius:18px;box-shadow:0 4px 18px #0008;display:none;white-space:nowrap}
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:#3a1522;color:#ffb3c6;vertical-align:2px;margin-left:6px}
 .spg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 8px}
-.spg div{background:#1d252e;border:1px solid var(--line);border-radius:9px;padding:7px 8px}
+.spg div{background:var(--ctl);border:1px solid var(--line);border-radius:9px;padding:7px 8px}
 .spg b{display:block;font-size:20px;line-height:1.1}
 .spg span{font-size:11px;color:var(--mut)}
 #det h4{margin:12px 0 4px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
 #det p{margin:6px 0;font-size:13px}
-.nr{display:flex;gap:8px;align-items:flex-start;padding:6px 2px;border-bottom:1px solid #222c36;cursor:pointer;font-size:12.5px}
+.nr{display:flex;gap:8px;align-items:flex-start;padding:6px 2px;border-bottom:1px solid var(--rule);cursor:pointer;font-size:12.5px}
 .nr:hover{background:#1f2832}
 .lk{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.lk a{display:block;text-decoration:none;background:#1d252e;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;color:var(--tx)}
+.lk a{display:block;text-decoration:none;background:var(--ctl);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;color:var(--tx)}
 .lk a small{display:block;color:var(--mut);font-size:11px}
 @media (max-width:820px){
  #tools{top:94px;align-items:flex-end}
@@ -123,6 +126,11 @@ a{color:var(--acc)}
  body.pmin #hint{bottom:160px}
  #recent{font-size:11px;padding:4px 9px 4px 7px}
 }
+.tt{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--tx);display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:auto}
+.tt svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tt .moon{display:none}
+:root[data-theme=light] .tt .sun{display:none}:root[data-theme=light] .tt .moon{display:block}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .tt .sun{display:none}:root:not([data-theme=dark]) .tt .moon{display:block}}
 </style>
 </head>
 <body>
@@ -131,10 +139,11 @@ a{color:var(--acc)}
   <canvas id="c"></canvas>
   <div id="lbl"></div>
   <header>
-   <a href="index.html" style="font-weight:800;font-size:17px;color:#eef3f5;text-decoration:none;background:#161c23cc;border:1px solid #26303b;border-radius:8px;padding:5px 10px">360 <b style="color:#ff6a2b">data</b></a><h1>Carte 3D</h1>
+   <a href="index.html" style="font-weight:800;font-size:17px;color:var(--tx);text-decoration:none;background:var(--glass);border:1px solid var(--line);border-radius:8px;padding:5px 10px">360 <b style="color:#ff6a2b">data</b></a><h1>Carte 3D</h1>
    <select id="dom" aria-label="Domaine"></select>
    <span id="cnt" style="color:var(--mut);font-size:12px"></span>
    <button id="recent" title="Voir les avalanches les plus récentes"><i></i><span></span></button>
+   <button class="tt" type="button" aria-label="Thème clair ou sombre"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
   </header>
   <div id="hint"></div>
   <div id="tools">
@@ -196,18 +205,18 @@ function hAt(lat,lon){const fr=(lat-G.lat0)/G.dlat,fc=(lon-G.lon0)/G.dlon;let r=
 function P3(lat,lon,up){return new THREE.Vector3((lon-lon0c)*mx*S,((hAt(lat,lon)+(up||0))*EX)*S,-(lat-lat0c)*mz*S)}
 function slopeCol(s){for(const [m,c] of SC)if(s<m)return c;return SC[SC.length-1][1]}
 const TMAT=new THREE.ShaderMaterial({side:THREE.DoubleSide,extensions:{derivatives:true},
- uniforms:{uT:{value:0},uShade:{value:1}},
+ uniforms:{uT:{value:0},uShade:{value:1},uFog:{value:new THREE.Vector3(0.03,0.07,0.11)},uLo:{value:new THREE.Vector3(0.13,0.21,0.30)}},
  vertexShader:`attribute float aH;attribute float aL;attribute float aK;attribute vec3 color;varying vec3 vC;varying float vH;varying float vL;varying float vK;varying vec3 vW;varying float vD;
  void main(){vC=color;vH=aH;vL=aL;vK=aK;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;vec4 mv=viewMatrix*w;vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
- fragmentShader:`uniform float uT;uniform float uShade;varying vec3 vC;varying float vH;varying float vL;varying float vK;varying vec3 vW;varying float vD;
+ fragmentShader:`uniform float uT;uniform float uShade;uniform vec3 uFog;uniform vec3 uLo;varying vec3 vC;varying float vH;varying float vL;varying float vK;varying vec3 vW;varying float vD;
  float iso(float v){float f=abs(fract(v-0.5)-0.5)/max(fwidth(v),1e-4);return 1.0-min(f,1.0);}
  void main(){
   float l=pow(vL,0.9);
-  vec3 base=mix(vec3(0.13,0.21,0.30),vec3(0.80,0.90,0.97),l);
+  vec3 base=mix(uLo,vec3(0.80,0.90,0.97),l);
   vec3 col=mix(base,vC*(0.40+0.65*l),uShade*vK*0.78);
   float l1=iso(vH/50.0),l2=iso(vH/250.0);
   col=mix(col,vec3(0.45,0.85,1.0),l1*0.10+l2*0.30);
-  float fg=1.0-exp(-vD*vD*0.0000035);col=mix(col,vec3(0.03,0.07,0.11),fg*0.85);
+  float fg=1.0-exp(-vD*vD*0.0000035);col=mix(col,uFog,fg*0.85);
   gl_FragColor=vec4(col,1.0);}`});
 function buildTerrain(){
  if(mesh){SCN.remove(mesh);mesh.geometry.dispose();}
@@ -553,6 +562,11 @@ function tlSet(v,flash){const r=$("#tlR");F.tl=(v>=+r.max)?null:v;r.value=v;appl
 function tlStop(){if(tlTimer){clearInterval(tlTimer);tlTimer=null}$("#tlP").textContent="▶"}
 $("#tlR").oninput=e=>{tlStop();tlSet(+e.target.value,true)};
 $("#tlP").onclick=()=>{if(tlTimer){tlStop();return}const r=$("#tlR");let v=(F.tl==null)?+r.min:+r.value+1;if(v>+r.max)v=+r.min;$("#tlP").textContent="❚❚";tlSet(v,true);tlTimer=setInterval(()=>{v++;if(v>+r.max){tlStop();tlSet(+r.max,false);return}tlSet(v,true)},850)};
+function isLight(){const t=document.documentElement.dataset.theme;return t?t=="light":matchMedia("(prefers-color-scheme: light)").matches}
+function applyTheme(){const L=isLight();TMAT.uniforms.uFog.value.set(...(L?[0.86,0.91,0.95]:[0.03,0.07,0.11]));TMAT.uniforms.uLo.value.set(...(L?[0.40,0.50,0.60]:[0.13,0.21,0.30]))}
+document.querySelector(".tt").onclick=()=>{const n=isLight()?"dark":"light";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}applyTheme()};
+try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",applyTheme)}catch(e){}
+applyTheme();
 resize();buildDomain();requestAnimationFrame(loop);
 if(deepId){const a=A.find(x=>String(x.id)==deepId&&x.k==dom);if(a)setTimeout(()=>select(a,true),RM?0:1500)}
 window.__app={select,A,pins,terr,showSpot,setDom:d=>{dom=d;$("#dom").value=d;resetF();buildDomain()}};

@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Comprendre – 360 data</title>
 <meta name="claude:search" content="Page explicative de 360 data sur les avalanches : lire le bulletin d'avalanche et son échelle de risque de 1 à 5, rôle du vent, orientation au soleil et angle de la pente. Chaque partie est illustrée par des barres tirées des avalanches observées sur le site.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="index.html">360 <b>data</b></a><a class="l" href="index.html">Accueil</a><a class="l" href="station.html">Station</a><a class="l" href="carte.html">Avalanches 3D</a><a class="l on" href="comprendre.html">Comprendre</a><a class="l" href="chiffres.html">Chiffres</a><a class="l" href="sources.html">Sources</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="index.html">360 <b>data</b></a><a class="l" href="index.html">Accueil</a><a class="l" href="station.html">Station</a><a class="l" href="carte.html">Avalanches 3D</a><a class="l on" href="comprendre.html">Comprendre</a><a class="l" href="chiffres.html">Chiffres</a><a class="l" href="sources.html">Sources</a><button class="tt" type="button" aria-label="Changer de thème clair/sombre" title="Thème clair / sombre"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div></nav>
 
 <style>
 .top{padding:44px 20px 30px}
-.top p{font-size:18px;color:#cdd7de}
+.top p{font-size:18px;color:var(--soft)}
 .toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px}
 .toc a{flex:none;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:14px}
 .two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:36px;align-items:start}
@@ -44,7 +45,7 @@ ul.k{padding-left:18px;margin:8px 0}ul.k li{margin:5px 0}
  </div>
  <div>
   <div class="scale">
-   <div><b style="background:#cfe3a6">1</b><span><b>Faible</b> · départs rares, surtout sur pentes très raides et avec forte surcharge</span></div>
+   <div><b style="background:#cfe3a6;color:#111">1</b><span><b>Faible</b> · départs rares, surtout sur pentes très raides et avec forte surcharge</span></div>
    <div><b style="background:#f2d43a">2</b><span><b>Limité</b> · départs possibles par forte surcharge, sur quelques pentes raides</span></div>
    <div><b style="background:#f08a24">3</b><span><b>Marqué</b> · départs possibles même par un seul skieur, sur de nombreuses pentes raides</span></div>
    <div><b style="background:#d7263d;color:#fff">4</b><span><b>Fort</b> · départs probables par un seul skieur, coulées spontanées nombreuses</span></div>
@@ -110,12 +111,13 @@ const bars=(el,items,col)=>{const m=Math.max(...items.map(i=>i[1]),1);document.g
 bars("riskbars",[["1 Faible",S.all.risk[0],"#cfe3a6"],["2 Limité",S.all.risk[1],"#f2d43a"],["3 Marqué",S.all.risk[2],"#f08a24"],["4 Fort",S.all.risk[3],"#d7263d"],["5 Très fort",S.all.risk[4],"#7b1f3a"]]);
 const O=["N","NE","E","SE","S","SO","O","NO"];
 bars("ori",O.map((o,i)=>[o,S.all.oc[i]]));
-bars("slope",[["< 25°",S.all.sb[0],"#e9edf1"],["25–30°",S.all.sb[1],"#cfe3a6"],["30–35°",S.all.sb[2],"#f2d43a"],["35–40°",S.all.sb[3],"#f08a24"],["40–45°",S.all.sb[4],"#d7263d"],["≥ 45°",S.all.sb[5],"#7b3fa8"]]);
+bars("slope",[["< 25°",S.all.sb[0],"var(--sl0)"],["25–30°",S.all.sb[1],"#cfe3a6"],["30–35°",S.all.sb[2],"#f2d43a"],["35–40°",S.all.sb[3],"#f08a24"],["40–45°",S.all.sb[4],"#d7263d"],["≥ 45°",S.all.sb[5],"#7b3fa8"]]);
 bars("orig",S.all.og.map(([n,v])=>[n.replace("Skieur rando.","Rando"),v]),"var(--acc)");
 const W=[["Nord-ouest","Sud-est"],["Nord","Sud"],["Sud-ouest","Nord-est"],["Ouest","Est"],["Sud","Nord"],["Est (retour d'est)","Ouest"]];
 document.getElementById("wind").innerHTML=W.map(([a,b])=>`<div class="row" style="font-size:15px"><span style="width:44%">Vent de ${a}</span><span style="color:var(--acc)">→</span><span>pentes ${b}</span></div>`).join("");
 }
 </script>
 <nav class="tabbar" aria-label="Navigation"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Accueil</a><a href="carte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 7-13 4 6 3-4 6 11z"/><path d="m7.5 10 1.5 1 1.5-1"/></svg>Avalanches</a><a class="map" href="station.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><em>Station</em></a><a class="on" aria-current="page" href="comprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Comprendre</a><a href="chiffres.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>Chiffres</a></nav>
+<script>document.querySelectorAll(".tt").forEach(b=>b.onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),n=cur=="light"?"dark":"light";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}})</script>
 </body>
 </html>
