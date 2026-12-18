@@ -8,7 +8,7 @@ KEY = KEYS[0] if KEYS else ""
 BASE = "https://public-api.meteofrance.fr/public"
 MASSIF_VANOISE = 10
 os.makedirs("data", exist_ok=True)
-out = {"maj": datetime.now(timezone.utc).isoformat(timespec="minutes"), "bera": None, "vigilance": None, "erreurs": [], "info": {"cles": len(KEYS), "longueurs": [len(k) for k in KEYS]}}
+out = {"maj": datetime.now(timezone.utc).isoformat(timespec="minutes"), "bera": None, "vigilance": None, "erreurs": [], "info": {"cles": len(KEYS)}}
 
 TOKEN = None
 def token():
