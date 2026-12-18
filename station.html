@@ -5,10 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://data.geopf.fr; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Station – 360 data</title>
+<title>Carte station · 360 data</title>
 <meta name="theme-color" content="#0f1419">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<meta name="claude:search" content="Carte de la station Saint-François-Longchamp et Valmorel sur 360 data : pistes en couleur, remontées mécaniques, position GPS du skieur et bouton de demande de secours qui appelle la régulation des secours des pistes.">
+<meta name="claude:search" content="Cartes des stations sur 360 data : Saint-François-Longchamp et Valmorel, Flumet, Notre-Dame-de-Bellecombe, Praz-sur-Arly, Manigod, Risoul 1850, La Bresse-Hohneck et La Schlucht. Pistes en couleur, remontées, position GPS, météo, risque d'avalanche et bouton secours.">
 <style>
 /* required styles */
 
@@ -777,17 +777,44 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 .tt .moon{display:none}
 :root[data-theme=light] .tt .sun{display:none}:root[data-theme=light] .tt .moon{display:block}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]) .tt .sun{display:none}:root:not([data-theme=dark]) .tt .moon{display:block}}
-@media (max-width:420px){#top h1 small{display:none}.seg button{padding:6px 7px}}
+@media (max-width:420px){.seg button{padding:5px 8px}}
+
+/* choix de la station */
+#stBtn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;border:1px solid var(--line);background:var(--pnl);color:var(--tx);border-radius:12px;padding:4px 30px 4px 11px;text-align:left;min-height:40px;box-shadow:0 4px 14px #0003}
+#stBtn span{font-weight:800;font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#stBtn small{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#stBtn svg{position:absolute;right:9px;top:50%;width:16px;height:16px;margin-top:-8px;fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#stBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#pick{position:fixed;inset:0;z-index:1900;display:none;background:#0007}
+#pick.on{display:block}
+#pickIn{position:absolute;left:10px;right:10px;top:calc(62px + env(safe-area-inset-top));max-width:440px;max-height:calc(100% - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 18px 50px #0009}
+#pickIn .ph{font-weight:800;font-size:17px;margin:2px 4px 4px}
+.pg{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);font-weight:700;margin:12px 4px 4px}
+.pi{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:12px;padding:9px 12px;margin:6px 0;text-align:left}
+.pi:hover{border-color:var(--mut)}
+.pi.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.pi b{display:block;font-size:15px}.pi small{display:block;color:var(--mut);font-size:12px}
+.pi .r{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap}
+.pi .tp{font-weight:700;color:var(--soft)}
+.pi .rk{font-weight:800;border-radius:8px;padding:2px 7px;color:#111;font-size:12px}
+#wx .tx{line-height:1.2;min-width:0;flex:1}#wx .rk{flex:none}#wx .tx b{font-size:17px}#wx .tx small{color:var(--mut);font-size:12px}#wx .tx .l2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wx .rk+.rk{margin-left:0}
+.lbl-h{color:#26313b;font-weight:700;font-size:11px;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff;transform:translate(-50%,-50%);display:inline-block}
+.shs{font-size:13px;color:var(--mut);margin-top:-2px}
+.nonum{font-size:13px;color:var(--soft);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:4px 0 0}
+@media (max-width:560px){#top{flex-wrap:wrap}#stBtn{flex:1 1 160px}#toast{top:calc(104px + env(safe-area-inset-top))}#top .seg{margin-left:auto}#top .logo{padding:6px 8px;font-size:15px}#pickIn{top:calc(100px + env(safe-area-inset-top));max-height:calc(100% - 120px)}}
+@media (min-width:821px){#pickIn{left:110px}}
 </style>
 </head>
 <body>
 <div id="map" role="application" aria-label="Carte du domaine skiable"></div>
 <div id="top">
- <a class="logo" href="index.html">360 <b>data</b></a>
- <h1>Station<small>Saint-François · Valmorel</small></h1>
+ <a class="logo" href="index.html" aria-label="360 data, accueil">360 <b>data</b></a>
+ <button id="stBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Changer de station"><span id="stN">Station</span><small id="stR">Choisis ta station</small><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
  <button class="tt" type="button" aria-label="Thème clair ou sombre"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
  <div class="seg" role="group" aria-label="Fond de carte"><button data-bg="plan" class="on">Plan</button><button data-bg="relief">Relief</button><button data-bg="photo">Photo</button></div>
 </div>
+<div id="pick" role="dialog" aria-modal="true" aria-label="Choisir la station"><div id="pickIn"><div class="ph">Choisis ta station</div><div id="pickL"></div></div></div>
 <div id="toast" role="status"></div>
 <button id="legBtn" aria-expanded="false">Légende</button>
 <div id="legend">
@@ -796,13 +823,13 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
  <div><i style="background:#e0262f"></i>Rouge</div>
  <div><i style="background:#111"></i>Noire</div>
  <div><i style="background:repeating-linear-gradient(90deg,#f08a24 0 6px,transparent 6px 10px)"></i>Itinéraire / freeride</div>
- <div><i style="background:#2b2b2b;height:3px"></i>Télésiège / téléski</div>
- <div><i style="background:#ff6a2b;height:3px"></i>Télécabine</div>
+ <div><i style="background:#2b2b2b;height:3px"></i>Télésiège, téléski, tapis</div>
+ <div><i style="background:#ff6a2b;height:3px"></i>Télécabine, téléphérique</div>
  <div class="pl"><span class="poi M">⚕</span>Médecin / pharmacie</div>
  <div class="pl"><span class="poi R">🍴</span>Restaurant / bar</div>
  <div class="pl"><span class="poi W">WC</span>Toilettes</div>
  <div class="pl"><span class="poi I">i</span>Office de tourisme</div>
- <div style="color:var(--mut);font-size:12px;display:block;margin-top:6px">Touche une piste, une remontée ou n'importe quel endroit de la carte pour savoir où c'est.<br>Pistes et restaurants : OpenStreetMap. Remontées : IGN BD TOPO.<br>État d'ouverture : voir le site officiel.</div>
+ <div style="color:var(--mut);font-size:12px;display:block;margin-top:6px">Touche une piste, une remontée ou n'importe quel endroit de la carte pour savoir où c'est.<br>Pistes, remontées et repères : OpenStreetMap (remontées de Saint-François : IGN BD TOPO).<br>État d'ouverture : voir le site officiel.</div>
 </div>
 <button id="locate" aria-label="Me localiser"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button>
 <div id="bottom">
@@ -817,6 +844,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
  <div id="sh">
   <h2><span id="shT">Demande de secours</span><button id="shX" aria-label="Fermer">×</button></h2>
+  <div class="shs" id="shS"></div>
   <div id="pos"><div class="lbl">Ta position</div><div class="co" id="co">Recherche GPS…</div><div class="near" id="near"></div><div class="warn" id="pw"></div></div>
   <div id="calls"></div>
   <div class="e112">Hors du domaine skiable, ou si personne ne répond : <a href="tel:112">112</a></div>
@@ -828,17 +856,26 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 <script>
 (function(){
 const $=s=>document.querySelector(s);
-const NUM={sfl:["Saint-François-Longchamp","+33479591038","04 79 59 10 38"],val:["Valmorel","+33479098026","04 79 09 80 26"]};
+// ---------- les stations
+const STS=[
+ {id:"sfl",nom:"Saint-François-Longchamp",court:"Saint-François",reg:"Savoie · Vanoise · avec Valmorel",grp:"Alpes du Nord",dep:"73"},
+ {id:"flumet",nom:"Flumet",court:"Flumet",reg:"Savoie · Val d'Arly",grp:"Alpes du Nord",dep:"73"},
+ {id:"ndb",nom:"Notre-Dame-de-Bellecombe",court:"N.-D.-de-Bellecombe",reg:"Savoie · Val d'Arly",grp:"Alpes du Nord",dep:"73"},
+ {id:"praz",nom:"Praz-sur-Arly",court:"Praz-sur-Arly",reg:"Haute-Savoie · Val d'Arly",grp:"Alpes du Nord",dep:"74"},
+ {id:"manigod",nom:"Manigod",court:"Manigod",reg:"Haute-Savoie · Aravis",grp:"Alpes du Nord",dep:"74"},
+ {id:"risoul",nom:"Risoul 1850",court:"Risoul 1850",reg:"Hautes-Alpes · Forêt Blanche",grp:"Alpes du Sud",dep:"05"},
+ {id:"bresse",nom:"La Bresse-Hohneck",court:"La Bresse-Hohneck",reg:"Vosges · Hautes-Vosges",grp:"Vosges",dep:"88"},
+ {id:"schlucht",nom:"La Schlucht",court:"La Schlucht",reg:"Vosges · col de la Schlucht",grp:"Vosges",dep:"88"}];
+const SBY={};STS.forEach(s=>SBY[s.id]=s);
+const DEPN={"73":"Savoie","74":"Haute-Savoie","05":"Hautes-Alpes","88":"Vosges"};
 const COL={novice:"#16a34a",easy:"#1d6fe0",intermediate:"#e0262f",advanced:"#111111",expert:"#111111",freeride:"#f08a24",extreme:"#111111"};
 const DNAME={novice:"Verte",easy:"Bleue",intermediate:"Rouge",advanced:"Noire",expert:"Noire",freeride:"Itinéraire / freeride",extreme:"Noire"};
-const TYN={TS:"Télésiège",TK:"Téléski",TC:"Télécabine"};
+const LT={TS:["Télésiège",0],TK:["Téléski",0],TC:["Télécabine",1],chair_lift:["Télésiège",0],gondola:["Télécabine",1],cable_car:["Téléphérique",1],mixed_lift:["Télémix",1],drag_lift:["Téléski",0],"t-bar":["Téléski",0],"j-bar":["Téléski",0],platter:["Téléski",0],rope_tow:["Fil-neige",0],magic_carpet:["Tapis roulant",0]};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+// ---------- relief maison (Saint-François seulement)
 const G=ST.G;
 const S0=[G.lat0,G.lon0],S1=[G.lat0+G.dlat*(G.nr-1),G.lon0+G.dlon*(G.nc-1)];
-const BOUNDS=L.latLngBounds(S0,S1);
-const map=L.map("map",{zoomControl:false,maxBounds:BOUNDS.pad(0.15),maxBoundsViscosity:0.8,minZoom:12,maxZoom:18,attributionControl:true});
-map.attributionControl.setPrefix("");
-map.fitBounds(L.latLngBounds([45.395,6.33],[45.475,6.47]));
-// ---------- fond relief maison (modèle de terrain, sans tuiles)
+const RB=L.latLngBounds(S0,S1);
 const H=(()=>{const b=atob(G.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Int16Array(u.buffer)})();
 function hAt(lat,lon){const fr=(lat-G.lat0)/G.dlat,fc=(lon-G.lon0)/G.dlon;let r=Math.floor(fr),c=Math.floor(fc);r=Math.max(0,Math.min(G.nr-2,r));c=Math.max(0,Math.min(G.nc-2,c));const tr=Math.min(1,Math.max(0,fr-r)),tc=Math.min(1,Math.max(0,fc-c));const i=r*G.nc+c;return (H[i]*(1-tc)+H[i+1]*tc)*(1-tr)+(H[i+G.nc]*(1-tc)+H[i+G.nc+1]*tc)*tr}
 function relief(){
@@ -859,131 +896,217 @@ function relief(){
  g.putImageData(im,0,0);
  return cv.toDataURL("image/jpeg",0.9);
 }
-// le relief vit sous les tuiles IGN : visible seulement si elles ne chargent pas, ou en mode Relief
+// ---------- carte et fonds
+const map=L.map("map",{zoomControl:false,minZoom:11,maxZoom:18,maxBoundsViscosity:0.8,attributionControl:true});
+map.attributionControl.setPrefix("");
 map.createPane("reliefPane").style.zIndex=150;
-const layers={
- relief:L.imageOverlay(relief(),BOUNDS,{attribution:"Relief : SRTM (NASA)",pane:"reliefPane",interactive:false}),
+const layers={relief:null,
  plan:L.tileLayer("https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/png",{maxZoom:18,attribution:"Fond : IGN Plan"}),
  photo:L.tileLayer("https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg",{maxZoom:19,attribution:"Photo : IGN"})};
-// le relief reste toujours dessous : si les tuiles IGN ne chargent pas, il reste visible
-layers.relief.addTo(map);let bg="relief";
-function setBg(k){if(bg!="relief")map.removeLayer(layers[bg]);bg=k;if(k!="relief"){layers[k].addTo(map);layers.relief.bringToBack()}document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x.dataset.bg==k));try{localStorage.setItem("st-bg",k)}catch(e){}}
-document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>setBg(b.dataset.bg));
-let pref="plan";try{const s=localStorage.getItem("st-bg");if(s&&layers[s])pref=s}catch(e){}setBg(pref);
-// ---------- pistes
-const pistes=[];
-const pane=map.createPane("pistes");pane.style.zIndex=420;
+function reliefLayer(){if(!layers.relief)layers.relief=L.imageOverlay(relief(),RB,{attribution:"Relief : SRTM (NASA)",pane:"reliefPane",interactive:false});return layers.relief}
+let bg="plan",cur=null;
+function setBg(k){if(!layers.hasOwnProperty(k))k="plan";if(k=="relief"&&cur!="sfl")k="plan";
+ ["plan","photo"].forEach(x=>{if(x!=k&&map.hasLayer(layers[x]))map.removeLayer(layers[x])});
+ if(k!="relief"&&!map.hasLayer(layers[k]))layers[k].addTo(map);
+ bg=k;document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x.dataset.bg==k));try{localStorage.setItem("st-bg",k)}catch(e){}}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{pref=b.dataset.bg;setBg(pref)});
+let pref="plan";try{const s=localStorage.getItem("st-bg");if(s)pref=s}catch(e){}
+// ---------- couches de la station affichée
+const SL=L.layerGroup().addTo(map);
+map.createPane("pistes").style.zIndex=420;
 const RND=L.canvas({pane:"pistes",tolerance:14,padding:.5});
-const DC={v:"novice",b:"easy",r:"intermediate",n:"advanced",f:"freeride",x:""};
-ST.P.split("\n").forEach(line=>{const [name,code,co]=line.split("|");const diff=DC[code[0]],area=code.includes("A");const pts=[];let la=0,lo=0;co.split(";").forEach((q,i)=>{const [a,b]=q.split(",").map(Number);if(i==0){la=454000+a;lo=63000+b}else{la+=a;lo+=b}pts.push([la/1e4,lo/1e4])});
- if(pts.length<2)return;const c=COL[diff]||"#8a94a0";
- const fr=diff=="freeride";let ly;
- if(area)ly=L.polygon(pts,{renderer:RND,color:c,weight:1,opacity:.55,fillColor:c,fillOpacity:.12,bubblingMouseEvents:false});
- else{L.polyline(pts,{renderer:RND,color:"#fff",weight:fr?4:6.5,opacity:.85,interactive:false}).addTo(map);ly=L.polyline(pts,{renderer:RND,color:c,weight:fr?2.5:4,opacity:.95,dashArray:fr?"6 6":null,bubblingMouseEvents:false})}
- ly.bindPopup(()=>pisteInfo(name,diff));ly.addTo(map);pistes.push({name,diff,pts,area,c});});
-function plen(p){let d=0;for(let i=1;i<p.length;i++)d+=Math.hypot((p[i][0]-p[i-1][0])*111320,(p[i][1]-p[i-1][1])*78200);return d}
-function pisteInfo(name,diff){const n=nearestV(pistes.find(x=>x.name==name&&!x.area)?.pts[0]||null);return `<b>${esc(name||"Piste sans nom")}</b><br><small>${DNAME[diff]||"Difficulté non renseignée"}${n?" · secteur "+esc(n):""}</small>`}
-// une étiquette par nom de piste, posée au milieu du plus long tronçon
-const pLbl=L.layerGroup();{const best={};pistes.forEach(s=>{if(!s.name||s.area)return;const l=plen(s.pts);if(!best[s.name]||l>best[s.name].l)best[s.name]={s,l}});
- Object.values(best).forEach(({s,l})=>{if(l<150)return;let acc=0,half=l/2,pt=s.pts[0];for(let i=1;i<s.pts.length;i++){const d=Math.hypot((s.pts[i][0]-s.pts[i-1][0])*111320,(s.pts[i][1]-s.pts[i-1][1])*78200);if(acc+d>=half){pt=s.pts[i];break}acc+=d}
-  L.marker(pt,{icon:L.divIcon({className:"",html:`<span class="lbl-piste" style="--pc:${s.c}">${esc(s.name)}</span>`,iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(pLbl)})}
-// ---------- remontées
-const lifts=[];const lp=map.createPane("lifts");lp.style.zIndex=430;
-ST.LF.forEach(([n,ty,a1,o1,z1,a2,o2,z2,sec])=>{const c=ty=="TC"?"#ff6a2b":"#2b2b2b";
- L.polyline([[a1,o1],[a2,o2]],{pane:"lifts",color:"#fff",weight:5,opacity:.8,interactive:false}).addTo(map);
- const ln=L.polyline([[a1,o1],[a2,o2]],{pane:"lifts",color:c,weight:2.6,bubblingMouseEvents:false}).addTo(map);
- const top=z2>z1?[a2,o2]:[a1,o1],bot=z2>z1?[a1,o1]:[a2,o2];
- L.circleMarker(top,{pane:"lifts",radius:3.5,color:"#fff",weight:1.5,fillColor:c,fillOpacity:1}).addTo(map);
- ln.bindPopup(`<b>${esc(n)}</b><br><small>${TYN[ty]||ty} · ${Math.min(z1,z2)} → ${Math.max(z1,z2)} m · ${sec=="sfl"?"Saint-François":"Valmorel"}</small>`);
- ln.bindTooltip(n.replace(/^(Télésiège|Téléski|Télécabine) (de la |du |des |de l'|de )?/,""),{permanent:true,direction:"center",className:"lbl-lift",opacity:1});
- lifts.push({n,ty,a:[a1,o1],b:[a2,o2],sec,bot,top})});
-function liftLabels(){const z=map.getZoom();map.eachLayer(l=>{if(l.getTooltip&&l.getTooltip()&&l.options.pane=="lifts"){z>=15?l.openTooltip():l.closeTooltip()}})}
-// ---------- repères : villages, cols, sommets, secours, restaurants
-const POI={V:[],C:[],K:[],S:[],M:[],R:[],W:[]};const poiTxt={S:"Poste de secours",D:"Défibrillateur",M:"Médecin",P:"Pharmacie",I:"Office de tourisme",R:"Restaurant / bar",E:"École de ski",W:"Toilettes"};
-const GL={big:L.layerGroup(),med:L.layerGroup(),small:L.layerGroup()};const villages=[];
-const ppane=map.createPane("poi");ppane.style.zIndex=640;
-ST.POI.split("\n").forEach(line=>{const [k,n,a,b,ele]=line.split("|");const ll=[(454000+ +a)/1e4,(63000+ +b)/1e4];
- if(k=="V"){villages.push({n,ll});L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="lbl-v">${esc(n)}</span>`,iconSize:[0,0]}),interactive:false}).addTo(GL.big);return}
- if(k=="C"){L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="lbl-c">▲ ${esc(n)}${ele?"<br>"+ele+" m":""}</span>`,iconSize:[0,0]}),interactive:false}).addTo(GL.big);return}
- const g={S:"⚕",D:"♥",M:"⚕",P:"✚",I:"i",R:"🍴",E:"ESF",W:"WC"}[k]||"•";const sym=k=="S"?"✚":g;
- const m=L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="poi ${k}">${sym}</span>`,iconSize:[k=="S"?28:24,k=="S"?28:24],iconAnchor:[k=="S"?14:12,k=="S"?14:12]}),bubblingMouseEvents:false});
- m.bindPopup(()=>{const v=nearestV(ll);return `<b>${esc(n)}</b><br><small>${poiTxt[k]||""}${v?" · "+esc(v):""}${ele?" · "+ele+" m":""}</small>`});
- m.addTo(k=="S"?GL.big:("DMPI".includes(k)?GL.med:GL.small))});
-(ST.PK||[]).forEach(([n,ty,a,b])=>{if(ty=="C")return;L.marker([a,b],{pane:"poi",icon:L.divIcon({className:"",html:`<span class="lbl-k">▴ ${esc(n)}</span>`,iconSize:[0,0]}),interactive:false}).addTo(GL.med)});
-function nearestV(ll){if(!ll)return "";let b=null,bd=4000;villages.forEach(v=>{const d=Math.hypot((v.ll[0]-ll[0])*111320,(v.ll[1]-ll[1])*78200);if(d<bd){bd=d;b=v.n}});return b||""}
+map.createPane("lifts").style.zIndex=430;
+map.createPane("poi").style.zIndex=640;
+const GL={big:L.layerGroup(),med:L.layerGroup(),small:L.layerGroup()},pLbl=L.layerGroup();
+let D={pistes:[],lifts:[],villages:[],secours:[],ouverture:[],box:null,alt:false};
+let MX=78200;const MZ=111320;
+const poiTxt={D:"Défibrillateur",M:"Médecin",P:"Pharmacie",I:"Office de tourisme",R:"Restaurant / bar",E:"École de ski",W:"Toilettes"};
+function plen(p){let d=0;for(let i=1;i<p.length;i++)d+=Math.hypot((p[i][0]-p[i-1][0])*MZ,(p[i][1]-p[i-1][1])*MX);return d}
+function nearestV(ll){if(!ll)return "";let b=null,bd=4000;D.villages.forEach(v=>{const d=Math.hypot((v.ll[0]-ll[0])*MZ,(v.ll[1]-ll[1])*MX);if(d<bd){bd=d;b=v.n}});return b||""}
+function pisteInfo(p){const n=nearestV(p.pts[0]);return `<b>${esc(p.name||"Piste sans nom")}</b><br><small>${DNAME[p.diff]||"Difficulté non renseignée"}${n?" · secteur "+esc(n):""}</small>`}
+function altAt(ll){return D.alt&&RB.contains(ll)?Math.round(hAt(ll[0],ll[1])):null}
+function render(m){
+ SL.clearLayers();Object.values(GL).forEach(g=>g.clearLayers());pLbl.clearLayers();
+ m.villages=[];D=m;MX=111320*Math.cos(m.box.getCenter().lat*Math.PI/180);
+ // villages d'abord : ils servent aux popups
+ m.poi.forEach(([k,n,a,b])=>{if(k=="V"&&n)m.villages.push({n,ll:[a,b]})});
+ m.pistes.forEach(p=>{if(p.pts.length<2)return;const c=COL[p.diff]||"#8a94a0",fr=p.diff=="freeride";p.c=c;let ly;
+  if(p.area)ly=L.polygon(p.pts,{renderer:RND,color:c,weight:1,opacity:.55,fillColor:c,fillOpacity:.12,bubblingMouseEvents:false});
+  else{L.polyline(p.pts,{renderer:RND,color:"#fff",weight:fr?4:6.5,opacity:.85,interactive:false}).addTo(SL);ly=L.polyline(p.pts,{renderer:RND,color:c,weight:fr?2.5:4,opacity:.95,dashArray:fr?"6 6":null,bubblingMouseEvents:false})}
+  ly.bindPopup(()=>pisteInfo(p));ly.addTo(SL)});
+ // une étiquette par nom de piste, au milieu du plus long tronçon
+ const best={};m.pistes.forEach(s=>{if(!s.name||s.area||s.pts.length<2)return;const l=plen(s.pts);if(!best[s.name]||l>best[s.name].l)best[s.name]={s,l}});
+ Object.values(best).forEach(({s,l})=>{if(l<150)return;let acc=0,half=l/2,pt=s.pts[0];for(let i=1;i<s.pts.length;i++){const d=Math.hypot((s.pts[i][0]-s.pts[i-1][0])*MZ,(s.pts[i][1]-s.pts[i-1][1])*MX);if(acc+d>=half){pt=s.pts[i];break}acc+=d}
+  L.marker(pt,{icon:L.divIcon({className:"",html:`<span class="lbl-piste" style="--pc:${s.c}">${esc(s.name)}</span>`,iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(pLbl)});
+ m.lifts.forEach(l=>{const t=LT[l.ty]||["Remontée",0],c=t[1]?"#ff6a2b":"#2b2b2b";
+  L.polyline(l.pts,{pane:"lifts",color:"#fff",weight:5,opacity:.8,interactive:false}).addTo(SL);
+  const ln=L.polyline(l.pts,{pane:"lifts",color:c,weight:2.6,bubblingMouseEvents:false}).addTo(SL);
+  const up=l.z1!=null?l.z2>l.z1:true,top=up?l.pts[l.pts.length-1]:l.pts[0];
+  L.circleMarker(top,{pane:"lifts",radius:3.5,color:"#fff",weight:1.5,fillColor:c,fillOpacity:1,interactive:false}).addTo(SL);
+  const alt=l.z1!=null?` · ${Math.min(l.z1,l.z2)} → ${Math.max(l.z1,l.z2)} m`:"";
+  ln.bindPopup(`<b>${esc(l.n||t[0])}</b><br><small>${t[0]}${alt}${l.sec?" · "+(l.sec=="sfl"?"Saint-François":"Valmorel"):""}</small>`);
+  const short=(l.n||"").replace(/^(Télésiège|Téléski|Télécabine|Téléphérique|Télémix|Tapis|Fil[- ]neige) (débrayable )?(de la |du |des |de l'|de |d')?/i,"");
+  if(short)ln.bindTooltip(short,{permanent:true,direction:"center",className:"lbl-lift",opacity:1});
+  l.a=l.pts[0];l.b=l.pts[l.pts.length-1]});
+ m.poi.forEach(([k,n,a,b,ele])=>{const ll=[a,b];
+  if(k=="V"){if(!n)return;const nl=n.toLowerCase(),main=m.alt||m.main.some(x=>nl.startsWith(x)||x.startsWith(nl));L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="${main?"lbl-v":"lbl-h"}">${esc(n)}</span>`,iconSize:[0,0]}),interactive:false}).addTo(main?GL.big:GL.med);return}
+  if(k=="C"){if(n)L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="lbl-c">▲ ${esc(n)}${ele?"<br>"+esc(ele)+" m":""}</span>`,iconSize:[0,0]}),interactive:false}).addTo(GL.big);return}
+  if(k=="K"){if(n)L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="lbl-k">▴ ${esc(n)}${ele?" "+esc(ele):""}</span>`,iconSize:[0,0]}),interactive:false}).addTo(GL.med);return}
+  const sym={D:"♥",M:"⚕",P:"✚",I:"i",R:"🍴",E:"ESF",W:"WC"}[k];if(!sym)return;
+  const mk=L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="poi ${k}">${sym}</span>`,iconSize:[24,24],iconAnchor:[12,12]}),bubblingMouseEvents:false});
+  mk.bindPopup(()=>{const v=nearestV(ll);return `<b>${esc(n||poiTxt[k])}</b><br><small>${poiTxt[k]}${v?" · "+esc(v):""}${ele?" · "+esc(ele)+" m":""}</small>`});
+  mk.addTo("DMPI".includes(k)?GL.med:GL.small)});
+ zoomLayers();
+}
+function liftLabels(){const z=map.getZoom();SL.eachLayer(l=>{if(l.getTooltip&&l.getTooltip()){z>=15?l.openTooltip():l.closeTooltip()}})}
 function zoomLayers(){const z=map.getZoom();const sh=(g,on)=>on?(map.hasLayer(g)||g.addTo(map)):(map.hasLayer(g)&&map.removeLayer(g));sh(GL.big,true);sh(GL.med,z>=14);sh(GL.small,z>=15);sh(pLbl,z>=15);liftLabels()}
-map.on("zoomend",zoomLayers);zoomLayers();
+map.on("zoomend",zoomLayers);
+// ---------- Saint-François : données vérifiées intégrées à la page
+function modelSfl(){
+ const DC={v:"novice",b:"easy",r:"intermediate",n:"advanced",f:"freeride",x:""};
+ const pistes=ST.P.split("\n").filter(Boolean).map(line=>{const [name,code,co]=line.split("|");const pts=[];let la=0,lo=0;co.split(";").forEach((q,i)=>{const [a,b]=q.split(",").map(Number);if(i==0){la=454000+a;lo=63000+b}else{la+=a;lo+=b}pts.push([la/1e4,lo/1e4])});return {name,diff:DC[code[0]],area:code.includes("A"),pts}});
+ const lifts=ST.LF.map(([n,ty,a1,o1,z1,a2,o2,z2,sec])=>({n,ty,pts:[[a1,o1],[a2,o2]],z1,z2,sec}));
+ const poi=ST.POI.split("\n").filter(Boolean).map(line=>{const [k,n,a,b,ele]=line.split("|");return [k,n,(454000+ +a)/1e4,(63000+ +b)/1e4,ele||""]});
+ (ST.PK||[]).forEach(([n,ty,a,b])=>{if(ty!="C")poi.push(["K",n,a,b,""])});
+ return {pistes,lifts,poi,villages:[],alt:true,
+  secours:[["Saint-François-Longchamp","+33479591038","04 79 59 10 38"],["Valmorel","+33479098026","04 79 09 80 26"]],
+  ouverture:[["Saint-François","https://stfrancois.labellemontagne.com/fr/ouverture-des-pistes/"],["Valmorel","https://www.valmorel.com/"]],
+  box:L.latLngBounds([45.395,6.33],[45.475,6.47]),max:RB.pad(0.15)};
+}
+function modelJson(j){const bb=j.bbox,box=L.latLngBounds([bb[0],bb[1]],[bb[2],bb[3]]);
+ return {pistes:j.pistes.map(([name,diff,area,pts])=>({name,diff,area:!!area,pts})),
+  lifts:j.remontees.filter(r=>r[1]!="zip_line"&&r[2].length>1).map(([n,ty,pts])=>({n,ty,pts})),
+  poi:j.poi,villages:[],alt:false,secours:j.secours||[],ouverture:j.ouverture||[],box,max:box.pad(0.35),main:mainNames(j)}}
+// cadre serré sur les remontées (le cadre OSM déborde souvent sur les stations voisines)
+function liftBox(m){const b=L.latLngBounds([]);m.lifts.forEach(l=>l.pts.forEach(p=>b.extend(p)));return b.isValid()?b.pad(0.12):m.box}
+function mainNames(j){const s=SBY[j.id]||{};return [(s.nom||"").toLowerCase(),(s.court||"").toLowerCase()].concat((j.ouverture||[]).map(o=>o[0].toLowerCase())).filter(Boolean)}
+const cache={};
+function loadStation(id,opt){if(!SBY[id])id="sfl";opt=opt||{};const s=SBY[id];
+ const go=m=>{cur=id;render(m);
+  map.setMaxBounds(null);if(!opt.keepView)map.fitBounds(m.alt?m.box:liftBox(m),{animate:false});const te=$("#toast");if(/Chargement/.test(te.textContent))te.style.display="none";map.setMaxBounds(m.max);zoomLayers();
+  if(id=="sfl")reliefLayer().addTo(map);else if(layers.relief&&map.hasLayer(layers.relief))map.removeLayer(layers.relief);
+  document.querySelector(".seg [data-bg=relief]").hidden=id!="sfl";setBg(id=="sfl"?pref:(pref=="relief"?"plan":pref));
+  $("#stN").textContent=s.court;$("#stR").textContent=s.reg;document.title=s.nom+" · carte station · 360 data";
+  const o=m.ouverture[0];$("#open").href=o?o[1]:"#";$("#open").style.display=o?"":"none";
+  try{localStorage.setItem("st-id",id)}catch(e){}
+  if(location.hash.slice(1)!=id)history.replaceState(null,"","#"+id);
+  wxFor(id);pickList();
+  if(last)onPos(last,true);if($("#sheet").classList.contains("on"))fillSheet();
+  if(opt.then)opt.then()};
+ if(id=="sfl"){go(cache.sfl||(cache.sfl=modelSfl()));return}
+ if(cache[id]){go(modelJson(cache[id]));return}
+ toast("Chargement de "+esc(s.nom)+"…",1500);
+ fetch("data/stations/"+id+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{cache[id]=j;go(modelJson(j))}).catch(()=>toast("Impossible de charger "+esc(s.nom)+". Vérifie ta connexion.",5000));
+}
+// ---------- choix de la station
+function pickList(){const by={};STS.forEach(s=>(by[s.grp]=by[s.grp]||[]).push(s));
+ $("#pickL").innerHTML=Object.keys(by).map(g=>`<div class="pg">${g}</div>`+by[g].map(s=>{const w=wxOf(s.id);let r="";
+  if(w.t!=null)r+=`<span class="tp">${w.t}°</span>`;
+  if(w.lv)r+=`<span class="rk" style="background:${RC[w.lv-1]};${w.lv>=4?"color:#fff":""}" title="Risque d'avalanche">${w.lv}/5</span>`;
+  return `<button class="pi${s.id==cur?" on":""}" data-id="${s.id}"><span><b>${esc(s.nom)}</b><small>${esc(s.reg)}</small></span><span class="r">${r}</span></button>`}).join("")).join("")+
+  `<div class="note2" style="margin:10px 4px 2px">Le chiffre sur 5 est le risque d'avalanche maximal du bulletin Météo-France du massif. Les Vosges n'ont pas de bulletin.</div>`;
+ document.querySelectorAll(".pi").forEach(b=>b.onclick=()=>{closePick();if(b.dataset.id!=cur){follow=false;loadStation(b.dataset.id)}})}
+function openPick(){pickList();$("#pick").classList.add("on");$("#stBtn").setAttribute("aria-expanded","true");const o=$(".pi.on");if(o)o.focus()}
+function closePick(){$("#pick").classList.remove("on");$("#stBtn").setAttribute("aria-expanded","false")}
+$("#stBtn").onclick=()=>$("#pick").classList.contains("on")?closePick():openPick();
+$("#pick").onclick=e=>{if(e.target.id=="pick")closePick()};
 // toucher n'importe où : où est-ce ?
-map.on("click",e=>{const n=nearest([e.latlng.lat,e.latlng.lng]);const v=nearestV([e.latlng.lat,e.latlng.lng]);L.popup().setLatLng(e.latlng).setContent(`<b>Ici</b>${v?" · secteur "+esc(v):""}<br><small>${nearTxt(n).replace("Près de : ","")}<br>Altitude ≈ ${BOUNDS.contains(e.latlng)?Math.round(hAt(e.latlng.lat,e.latlng.lng)):"?"} m</small>`).openOn(map)});
+map.on("click",e=>{const p=[e.latlng.lat,e.latlng.lng],n=nearest(p),v=nearestV(p),a=altAt(p);L.popup().setLatLng(e.latlng).setContent(`<b>Ici</b>${v?" · secteur "+esc(v):""}<br><small>${nearTxt(n).replace("Près de : ","")}${a!=null?"<br>Altitude ≈ "+a+" m":""}</small>`).openOn(map)});
 // ---------- géométrie
-const MX=111320*Math.cos(45.42*Math.PI/180),MZ=111320;
 function dseg(p,a,b){const ax=(a[1]-p[1])*MX,ay=(a[0]-p[0])*MZ,bx=(b[1]-p[1])*MX,by=(b[0]-p[0])*MZ,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;let t=L2?-(ax*dx+ay*dy)/L2:0;t=Math.max(0,Math.min(1,t));return Math.hypot(ax+t*dx,ay+t*dy)}
+function dline(p,pts){let m=1e9;for(let i=0;i<pts.length-1;i++){const d=dseg(p,pts[i],pts[i+1]);if(d<m)m=d}return m}
 function nearest(p){let bl=null,bld=1e9,bp=null,bpd=1e9;
- lifts.forEach(l=>{const d=dseg(p,l.a,l.b);if(d<bld){bld=d;bl=l}});
- pistes.forEach(s=>{if(!s.name)return;for(let i=0;i<s.pts.length-1;i++){const d=dseg(p,s.pts[i],s.pts[i+1]);if(d<bpd){bpd=d;bp=s}}});
- return {lift:bl,ld:bld,piste:bp,pd:bpd,sec:bl?bl.sec:"sfl",inside:BOUNDS.contains(p)&&Math.min(bld,bpd)<1500}}
-function nearTxt(n){const out=[];if(n.piste&&n.pd<250)out.push(`piste <b>${esc(n.piste.name)}</b> (${DNAME[n.piste.diff]||"?"}${n.pd>40?", à "+Math.round(n.pd)+" m":""})`);if(n.lift&&n.ld<600)out.push(`<b>${esc(n.lift.n)}</b>${n.ld>40?" à "+Math.round(n.ld)+" m":""}`);return out.length?"Près de : "+out.join(" · "):"Loin des pistes et remontées connues"}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+ D.lifts.forEach(l=>{const d=dline(p,l.pts);if(d<bld){bld=d;bl=l}});
+ D.pistes.forEach(s=>{if(!s.name||s.area)return;const d=dline(p,s.pts);if(d<bpd){bpd=d;bp=s}});
+ return {lift:bl,ld:bld,piste:bp,pd:bpd,sec:bl&&bl.sec?bl.sec:"sfl",inside:!!D.box&&D.box.pad(0.1).contains(p)&&Math.min(bld,bpd)<1500}}
+function nearTxt(n){const out=[];if(n.piste&&n.pd<250)out.push(`piste <b>${esc(n.piste.name)}</b> (${DNAME[n.piste.diff]||"?"}${n.pd>40?", à "+Math.round(n.pd)+" m":""})`);if(n.lift&&n.ld<600)out.push(`<b>${esc(n.lift.n||(LT[n.lift.ty]||["Remontée"])[0])}</b>${n.ld>40?" à "+Math.round(n.ld)+" m":""}`);return out.length?"Près de : "+out.join(" · "):"Loin des pistes et remontées connues"}
 // ---------- GPS
-let me=null,acc=null,last=null,watch=null,follow=true;
+let me=null,acc=null,last=null,watch=null,follow=true,firstFix=true;
 function toast(t,ms){const e=$("#toast");e.innerHTML=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",ms||4000)}
 function geoErr(e){const m=!window.isSecureContext?"La position GPS ne marche qu'en <b>https</b> : ouvre https://360data.fr":e&&e.code==1?"Position refusée : autorise la localisation pour ce site dans les réglages du téléphone.":"Position introuvable pour l'instant (réseau ou GPS). Réessaie à découvert.";toast(m,6000);$("#pw").innerHTML=m.replace(/<[^>]+>/g,"");$("#locate").classList.remove("on")}
-function onPos(p){last=p;const ll=[p.coords.latitude,p.coords.longitude],a=p.coords.accuracy;
+function onPos(p,quiet){last=p;const ll=[p.coords.latitude,p.coords.longitude],a=p.coords.accuracy;
  if(!me){me=L.marker(ll,{icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000,interactive:false}).addTo(map);acc=L.circle(ll,{radius:a,color:"#2f8cff",weight:1,fillOpacity:.12,interactive:false}).addTo(map)}
  else{me.setLatLng(ll);acc.setLatLng(ll).setRadius(a)}
- if(follow)map.setView(ll,Math.max(map.getZoom(),15),{animate:true});
+ const inBox=!!D.box&&D.box.pad(0.1).contains(ll);
+ if(!quiet&&firstFix){firstFix=false;if(!inBox){const sid=STS.find(s=>s.id!=cur&&boxOf(s.id)&&boxOf(s.id).contains(ll));if(sid){toast("Tu es à <b>"+esc(sid.nom)+"</b> : je t'y emmène.",3500);loadStation(sid.id,{then:()=>map.setView(ll,15)});return}}}
+ if(follow&&!quiet&&inBox)map.setView(ll,Math.max(map.getZoom(),15),{animate:true});
  const n=nearest(ll);$("#where").innerHTML=(n.inside?nearTxt(n):"Tu es hors du domaine skiable affiché.")+` <span style="color:var(--mut)">· ±${Math.round(a)} m</span>`;
  if($("#sheet").classList.contains("on"))fillSheet()}
+// cadres connus sans rien télécharger (pour reconnaître la station où l'on est)
+const BOX={sfl:[45.39,6.33,45.50,6.47],flumet:[45.775,6.48,45.83,6.56],praz:[45.80,6.53,45.845,6.60],ndb:[45.765,6.50,45.81,6.61],manigod:[45.84,6.39,45.885,6.46],risoul:[44.595,6.59,44.665,6.69],bresse:[48.015,6.94,48.06,7.02],schlucht:[48.048,7.0,48.075,7.04]};
+function boxOf(id){const b=BOX[id];return b?L.latLngBounds([b[0],b[1]],[b[2],b[3]]):null}
 function startGeo(){if(!navigator.geolocation){geoErr();return}if(!window.isSecureContext){geoErr();return}
- if(watch==null){watch=navigator.geolocation.watchPosition(onPos,geoErr,{enableHighAccuracy:true,maximumAge:5000,timeout:20000});$("#locate").classList.add("on")}}
-$("#locate").onclick=()=>{follow=true;if(last){map.setView([last.coords.latitude,last.coords.longitude],Math.max(map.getZoom(),15))}startGeo()};
+ if(watch==null){watch=navigator.geolocation.watchPosition(p=>onPos(p),geoErr,{enableHighAccuracy:true,maximumAge:5000,timeout:20000});$("#locate").classList.add("on")}}
+$("#locate").onclick=()=>{follow=true;if(last){const ll=[last.coords.latitude,last.coords.longitude];if(D.box.pad(0.1).contains(ll))map.setView(ll,Math.max(map.getZoom(),15));else{firstFix=true;onPos(last)}}startGeo()};
 map.on("dragstart",()=>{follow=false});
 // ---------- secours
+const PH='<svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>';
 function fillSheet(){
  let sec="sfl";
  if(last){const ll=[last.coords.latitude,last.coords.longitude],a=last.coords.accuracy,n=nearest(ll);sec=n.sec;
   $("#co").textContent=ll[0].toFixed(5)+", "+ll[1].toFixed(5);
-  const vv=nearestV(ll);$("#near").innerHTML=(vv?`Secteur : <b>${esc(vv)}</b><br>`:"")+nearTxt(n)+`<br><span style="color:var(--mut)">Altitude ≈ ${BOUNDS.contains(ll)?Math.round(hAt(ll[0],ll[1])):"?"} m · précision ±${Math.round(a)} m · ${new Date(last.timestamp).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span>`;
-  $("#pw").textContent=!n.inside?"Tu sembles hors du domaine skiable : en montagne hors domaine, appelle le 112.":a>80?"Position encore imprécise : reste à découvert quelques secondes.":"";
+  const vv=nearestV(ll),al=altAt(ll),ga=last.coords.altitude;
+  $("#near").innerHTML=(vv?`Secteur : <b>${esc(vv)}</b><br>`:"")+nearTxt(n)+`<br><span style="color:var(--mut)">${al!=null?"Altitude ≈ "+al+" m · ":ga!=null?"Altitude GPS ≈ "+Math.round(ga)+" m · ":""}précision ±${Math.round(a)} m · ${new Date(last.timestamp).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span>`;
+  $("#pw").textContent=!n.inside?"Tu sembles hors du domaine skiable affiché : hors domaine, appelle le 112.":a>80?"Position encore imprécise : reste à découvert quelques secondes.":"";
  }
- const order=sec=="val"?["val","sfl"]:["sfl","val"];
- $("#calls").innerHTML=order.map((k,i)=>`<a class="call${i?" alt":""}" href="tel:${NUM[k][1]}"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Régulation des secours<small>${NUM[k][0]} · ${NUM[k][2]}</small></span>${i?"":`<span class="tag">${last?"selon ta position":"le plus proche"}</span>`}</a>`).join("");
+ let sc=D.secours.slice();if(cur=="sfl"&&sec=="val")sc.reverse();
+ $("#shS").textContent=SBY[cur].nom;
+ if(sc.length){
+  $("#calls").innerHTML=sc.map((k,i)=>`<a class="call${i?" alt":""}" href="tel:${esc(k[1])}">${PH}<span>Régulation des secours<small>${esc(k[0])} · ${esc(k[2])}</small></span>${i?"":`<span class="tag">${last&&sc.length>1?"selon ta position":"secours des pistes"}</span>`}</a>`).join("");
+  $(".e112").style.display="";
+ }else{
+  $("#calls").innerHTML=`<a class="call" href="tel:112">${PH}<span>Appeler le 112<small>Numéro d'urgence européen · gratuit</small></span><span class="tag">urgence</span></a><div class="nonum">Le numéro direct des secours sur pistes de ${esc(SBY[cur].nom)} n'est pas encore dans 360 data. Sur le domaine, tu peux aussi prévenir un pisteur ou le personnel d'une remontée.</div>`;
+  $(".e112").style.display="none";
+ }
 }
-$("#sos").onclick=()=>{$("#co").textContent="Recherche GPS…";$("#near").textContent="";$("#pw").textContent="";$("#sheet").classList.add("on");fillSheet();startGeo()};
+$("#sos").onclick=()=>{$("#co").textContent="Recherche GPS…";$("#near").textContent="";$("#pw").textContent="";$("#sheet").classList.add("on");if(last){const ll=[last.coords.latitude,last.coords.longitude],s=STS.find(s=>boxOf(s.id).contains(ll));if(s&&s.id!=cur){loadStation(s.id,{keepView:true});}}fillSheet();startGeo()};
 $("#shX").onclick=()=>$("#sheet").classList.remove("on");
 $("#sheet").onclick=e=>{if(e.target.id=="sheet")$("#sheet").classList.remove("on")};
 $("#legBtn").onclick=e=>{const o=$("#legend").classList.toggle("on");e.target.setAttribute("aria-expanded",o)};
-addEventListener("keydown",e=>{if(e.key=="Escape"){$("#sheet").classList.remove("on");$("#wxs").classList.remove("on")}});
-if(location.hash=="#secours")$("#sos").click();
-// ---------- météo (Météo-France via Open-Meteo) + BERA Vanoise (robot GitHub)
+addEventListener("keydown",e=>{if(e.key=="Escape"){$("#sheet").classList.remove("on");$("#wxs").classList.remove("on");closePick()}});
+// ---------- météo (Météo-France via Open-Meteo) + bulletin d'avalanche + vigilance (robot GitHub)
 const VC={jaune:"#f2d43a",orange:"#f08a24",rouge:"#e3263a"};
 const RC=["#cfe3a6","#f2d43a","#f08a24","#d7263d","#7b1f3a"],RN=["Faible","Limité","Marqué","Fort","Très fort"];
 const O8=["N","NE","E","SE","S","SO","O","NO"],o8=d=>O8[Math.round(((d%360)+360)%360/45)%8];
 const OPP={N:"S",NE:"SO",E:"O",SE:"NO",S:"N",SO:"NE",O:"E",NO:"SE"};
 const WI=c=>c==0?"☀️":c<=2?"🌤️":c==3?"☁️":c<=48?"🌫️":c<=57?"🌦️":c<=67?"🌧️":c<=77?"🌨️":c<=82?"🌦️":c<=86?"🌨️":"⛈️";
-let WX=null,BR=null,WXT=null,VG=null,OB=null;
+let MJ=null,WX=null,BR=null,VG=null,OB=null,ALT=null;
+function wxOf(id){if(!MJ)return {t:null,lv:0};const s=MJ.stations&&MJ.stations[id]||{};const pv=id=="sfl"&&MJ.prevision?MJ.prevision:s.prevision,br=id=="sfl"&&MJ.bera?MJ.bera:s.bera;
+ return {pv,br,vg:id=="sfl"&&MJ&&MJ.vigilance?MJ.vigilance:s.vigilance,t:pv&&pv.current?Math.round(pv.current.temperature_2m):null,lv:br?+(br.risquemaxi||br.risque1||0):0}}
+function wxFor(id){const b=$("#wx");b.classList.remove("on");b.innerHTML="";document.body.classList.remove("wxon");if(!MJ)return;
+ const w=wxOf(id);WX=w.pv&&w.pv.daily?w.pv:null;BR=w.br||null;VG=w.vg||null;
+ OB=id=="sfl"&&MJ.observations?MJ.observations.filter(o=>!o.erreur):null;
+ ALT=id=="sfl"&&MJ.prevision?2000:(WX&&WX.altitude?Math.round(WX.altitude):null);wxChip()}
 function wxChip(){const b=$("#wx");if(!WX&&!BR)return;let h="";
- if(WX&&WX.current){const c=WX.current;h+=`<span class="ic">${WI(c.weather_code)}</span><span><b>${Math.round(c.temperature_2m)}°</b> à 2000 m · vent ${o8(c.wind_direction_10m)} ${Math.round(c.wind_speed_10m)} km/h${c.time?` <small style="color:var(--mut)">(${c.time.slice(11,16)})</small>`:""}</span>`}
+ if(WX&&WX.current){const c=WX.current;h+=`<span class="ic">${WI(c.weather_code)}</span><span class="tx"><b>${Math.round(c.temperature_2m)}°</b>${ALT?` <small>à ${ALT} m</small>`:""}<small class="l2">vent ${o8(c.wind_direction_10m)} ${Math.round(c.wind_speed_10m)} km/h${c.time?" · "+c.time.slice(11,16):""}</small></span>`}
  const vj=VG&&VG.jours&&VG.jours.find(x=>x.couleur&&x.couleur!="verte");if(vj)h+=`<span class="rk" style="background:${VC[vj.couleur]};margin-left:auto">${vj.echeance=="J"?"Vigilance":"Demain"} ${vj.couleur}</span>`;
  const lv=BR&&+(BR.risquemaxi||BR.risque1||0);if(lv)h+=`<span class="rk" style="background:${RC[lv-1]};${lv>=4?"color:#fff":""}">Avalanche ${lv}/5</span>`;
  if(h){b.innerHTML=h;b.classList.add("on");document.body.classList.add("wxon")}}
-function wxSheet(){let h="";
+function wxSheet(){let h="";const s=SBY[cur];
  if(WX&&WX.daily){const d=WX.daily;h+=`<div class="days">`+d.time.map((t,i)=>{const dt=new Date(t+"T12:00");const j=i==0?"Aujourd'hui":i==1?"Demain":dt.toLocaleDateString("fr-FR",{weekday:"long"});const sn=d.snowfall_sum[i];return `<div>${j}<b>${WI(d.weather_code[i])}</b>${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°<br><small>${sn>=0.5?"❄ "+Math.round(sn)+" cm · ":""}vent ${o8(d.wind_direction_10m_dominant[i])} ${Math.round(d.wind_gusts_10m_max[i])} km/h</small></div>`}).join("")+`</div>`;
-  const wd=o8(d.wind_direction_10m_dominant[0]),gu=d.wind_gusts_10m_max[0];if(gu>=40)h+=`<p class="note2" style="color:#ffcf9e">Vent de ${wd} soutenu aujourd'hui : il charge les pentes orientées <b>${OPP[wd]}</b>, à l'abri des crêtes. C'est là que se forment les plaques à vent.</p>`}
- if(BR){const lv=+(BR.risquemaxi||BR.risque1||0);h+=`<div class="bera"><div><span class="lv" style="background:${RC[lv-1]||"#ccc"};${lv>=4?"color:#fff":""}">${lv||"?"}/5</span><b>${RN[lv-1]||""}</b> · bulletin Météo-France, massif Vanoise</div>`;
+  const wd=o8(d.wind_direction_10m_dominant[0]),gu=d.wind_gusts_10m_max[0];if(gu>=40)h+=`<p class="note2" style="color:var(--warn)">Vent de ${wd} soutenu aujourd'hui : il charge les pentes orientées <b>${OPP[wd]}</b>, à l'abri des crêtes. C'est là que se forment les plaques à vent.</p>`}
+ if(BR){const lv=+(BR.risquemaxi||BR.risque1||0);h+=`<div class="bera"><div><span class="lv" style="background:${RC[lv-1]||"#ccc"};${lv>=4?"color:#fff":""}">${lv||"?"}/5</span><b>${RN[lv-1]||""}</b> · bulletin Météo-France, massif ${esc(BR.massif||"Vanoise")}</div>`;
   if(BR.risque2&&BR.altitude)h+=`<div style="margin-top:6px">${BR.risque1}/5 sous ${BR.altitude} m, ${BR.risque2}/5 au-dessus</div>`;
   if(BR.pentes&&BR.pentes.length)h+=`<div style="margin-top:4px">Pentes les plus touchées : <b>${BR.pentes.map(x=>({SW:"SO",W:"O",NW:"NO"}[x]||x)).join(" ")}</b></div>`;
   if(BR.resume)h+=`<p style="margin:8px 0 0">${esc(BR.resume)}</p>`;
   h+=`<div class="note2">Bulletin du ${esc((BR.date||"").replace("T"," ").slice(0,16))}. Le chiffre ne suffit pas : lis le bulletin complet.</div></div>`}
- if(VG&&VG.jours){h+=`<div class="bera"><b>Vigilance Météo-France · Savoie</b>`+VG.jours.map(x=>`<div style="margin-top:6px;display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;flex:none;background:${VC[x.couleur]||"#34a853"}"></span><span>${x.echeance=="J"?"Aujourd'hui":"Demain"} : <b>${esc(x.couleur||"?")}</b>${x.phenomenes&&x.phenomenes.length?" · "+x.phenomenes.map(p=>esc(p.phenomene)+" ("+esc(p.couleur)+")").join(", "):""}</span></div>`).join("")+`</div>`}
+ else h+=`<div class="bera"><b>Pas de bulletin d'avalanche Météo-France ici.</b><div class="note2" style="margin-top:4px">Le bulletin (BERA) couvre les Alpes, les Pyrénées et la Corse. Renseigne-toi auprès du service des pistes avant de sortir du domaine.</div></div>`;
+ if(VG&&VG.jours){h+=`<div class="bera"><b>Vigilance Météo-France · ${esc(DEPN[s.dep]||s.dep)}</b>`+VG.jours.map(x=>`<div style="margin-top:6px;display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;flex:none;background:${VC[x.couleur]||"#34a853"}"></span><span>${x.echeance=="J"?"Aujourd'hui":"Demain"} : <b>${esc(x.couleur||"?")}</b>${x.phenomenes&&x.phenomenes.length?" · "+x.phenomenes.map(p=>esc(p.phenomene)+" ("+esc(p.couleur)+")").join(", "):""}</span></div>`).join("")+`</div>`}
  if(OB&&OB.length){const hh=OB[0].heure?new Date(OB[0].heure).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):"";h+=`<div class="bera"><b>Mesures réelles${hh?" à "+hh:""}</b><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:13px">`+OB.map(o=>`<tr style="border-top:1px solid var(--line)"><td style="padding:5px 4px">${esc(o.station)}<br><small style="color:var(--mut)">${o.alt} m · ${o.km} km</small></td><td style="padding:5px 4px;font-weight:700">${o.temp!=null?o.temp+"°":"–"}</td><td style="padding:5px 4px">${o.vent_kmh!=null?"💨 "+esc(o.vent_dir||"")+" "+o.vent_kmh+" km/h":""}</td><td style="padding:5px 4px">${o.neige_cm!=null?"❄ "+o.neige_cm+" cm":""}</td></tr>`).join("")+`</table></div><div class="note2">Stations Météo-France automatiques autour du domaine. Aucune n'est sur les pistes de Saint-François : ce sont des repères.</div></div>`}
- h+=`<div class="lk" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><a class="call alt" style="margin:0" href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Bulletin d'avalanche complet ↗<small style="display:block;font-weight:500">Météo-France · Vanoise</small></a><a class="call alt" style="margin:0" href="carte.html#sfl">Avalanches passées en 3D ↗<small style="display:block;font-weight:500">360 data</small></a></div>`;
- h+=`<div class="note2">Prévisions : Météo-France (modèles AROME/ARPEGE) via Open-Meteo, pour 2000 m vers le col de la Madeleine, mises à jour chaque heure de 6 h à 20 h. Information, pas une aide à la décision.</div>`;
- $("#wxc").innerHTML=h;$("#wxs").classList.add("on")}
+ h+=`<div class="lk" style="display:flex;flex-direction:column;gap:8px;margin-top:12px">`;
+ if(BR)h+=`<a class="call alt" style="margin:0" href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Bulletin d'avalanche complet ↗<small style="display:block;font-weight:500">Météo-France · ${esc(BR.massif||"")}</small></a>`;
+ if(cur=="sfl")h+=`<a class="call alt" style="margin:0" href="carte.html#sfl">Avalanches passées en 3D ↗<small style="display:block;font-weight:500">360 data</small></a>`;
+ h+=`</div><div class="note2">Prévisions : Météo-France (modèles AROME/ARPEGE) via Open-Meteo${ALT?", pour "+ALT+" m":""}${cur=="sfl"?" vers le col de la Madeleine":" au centre du domaine"}, mises à jour chaque heure de 6 h à 20 h. Information, pas une aide à la décision.</div>`;
+ $("#wxT").textContent="Météo · "+s.court;$("#wxc").innerHTML=h;$("#wxs").classList.add("on")}
 $("#wx").onclick=wxSheet;$("#wxX").onclick=()=>$("#wxs").classList.remove("on");$("#wxs").onclick=e=>{if(e.target.id=="wxs")$("#wxs").classList.remove("on")};
-fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;if(j.prevision&&j.prevision.daily)WX=j.prevision;if(j.bera)BR=j.bera;if(j.vigilance)VG=j.vigilance;if(j.observations)OB=j.observations.filter(o=>!o.erreur);WXT=j.maj;wxChip()}).catch(()=>{});
-window.__st={map,nearest,onPos};
-document.querySelector(".tt").onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),n=cur=="light"?"dark":"light";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
+fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;MJ=j;if(cur)wxFor(cur);if($("#pick").classList.contains("on"))pickList()}).catch(()=>{});
+// ---------- démarrage : #station dans l'adresse, sinon la dernière vue, sinon Saint-François
+function fromHash(){const h=location.hash.slice(1).toLowerCase();const [id,act]=h.split("-");return {id:SBY[id]?id:(SBY[h]?h:null),sos:h=="secours"||act=="secours"}}
+let start=fromHash();let sid=start.id;if(!sid){try{sid=localStorage.getItem("st-id")}catch(e){}}
+loadStation(sid||"sfl",{then:()=>{if(start.sos){start.sos=false;$("#sos").click()}}});
+addEventListener("hashchange",()=>{const h=fromHash();if(h.id&&h.id!=cur)loadStation(h.id);if(h.sos)$("#sos").click()});
+window.__st={map,nearest,onPos,loadStation,get cur(){return cur}};
+document.querySelector(".tt").onclick=()=>{const r=document.documentElement,c=r.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),n=c=="light"?"dark":"light";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
 })();
 </script>
 </body>
