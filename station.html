@@ -1161,15 +1161,17 @@ function applyOuv(){if(!D.box)return;D.pistes.forEach(p=>{p.st=null;p.hr="";p.jo
   D.pistes.forEach(p=>{if(!p.name||p.area||(cur=="sfl"&&!sfl(p.pts[0])))return;(pn[p.name]=pn[p.name]||[]).push(p)});
   D.lifts.forEach(l=>{if(!l.n||(cur=="sfl"&&l.sec&&l.sec!="sfl"))return;(ln[l.n]=ln[l.n]||[]).push(l)});
   matchAll(o.items,pn,ln,(p,k)=>p[k].map(x=>x.diff),(p,k)=>p[k][0].ty).forEach(([it,ks,pool])=>ks.forEach(k=>pool[k].forEach(x=>{x.st=it.s;x.hr=it.h;x.jo=!!it.jo&&it.jo==OUV.jour})));
-  D.ouv={o,fresh:isToday(o.maj)}}
+  const t=o.total||{},k=o.calcul;
+  // mémoire de la journée incomplète (ex. robot démarré après la fermeture) : on ne grise pas, pour ne pas contredire les compteurs officiels
+  D.ouv={o,fresh:isToday(o.maj),sur:!(t.zone||(t.officiel&&k&&(k.L_ouvert+k.P_ouvert)<(t.L_ouvert+t.P_ouvert)))}}
  styleOuv();ouvPill()}
-function styleOuv(){const on=grey&&D.ouv&&D.ouv.fresh,off=x=>on&&(x.st=="ferme"||x.st=="hors_periode")&&!x.jo;
+function styleOuv(){const on=grey&&D.ouv&&D.ouv.fresh&&D.ouv.sur,off=x=>on&&(x.st=="ferme"||x.st=="hors_periode")&&!x.jo;
  D.pistes.forEach(p=>{if(!p.ly||p.area)return;const f=off(p);p.ly.setStyle({color:f?"#8f99a3":p.c,opacity:f?.7:.95,dashArray:f?"1 7":(p.fr?"6 6":null),weight:f?3:(p.fr?2.5:4),lineCap:"round"});if(p.cas)p.cas.setStyle({opacity:f?.35:.85})});
  D.lifts.forEach(l=>{if(!l.ln)return;const f=off(l);l.ln.setStyle({color:f?"#8f99a3":l.c,dashArray:f?"2 6":null});if(l.cas)l.cas.setStyle({opacity:f?.35:.8})})}
 function ouvPill(){const b=$("#ouv");if(!D.ouv){b.classList.remove("on");return}const o=D.ouv.o,t=o.total,h=(/à (\d{1,2}:\d{2})/.exec(o.maj)||[])[1]||"";
- b.innerHTML=D.ouv.fresh?`<i class="dot"></i><span><b>${t.L_ouvert}/${t.L}</b> remontées · <b>${t.P_ouvert}/${t.P}</b> pistes ouvertes${t.zone?` <small>(${esc(t.zone)})</small>`:""}${h?` <small>· vérifié à ${h}</small>`:""}</span><small class="sw">${grey?"Fermées en gris":"Tout en couleur"}</small>`:`<i class="dot old"></i><span>Bulletin d'ouverture pas encore publié aujourd'hui</span>`;
+ b.innerHTML=D.ouv.fresh?`<i class="dot"></i><span><b>${t.L_ouvert}/${t.L}</b> remontées · <b>${t.P_ouvert}/${t.P}</b> pistes ouvertes${t.zone?` <small>(${esc(t.zone)})</small>`:""}${h?` <small>· vérifié à ${h}</small>`:""}</span>${D.ouv.sur?`<small class="sw">${grey?"Fermées en gris":"Tout en couleur"}</small>`:""}`:`<i class="dot old"></i><span>Bulletin d'ouverture pas encore publié aujourd'hui</span>`;
  b.classList.add("on")}
-$("#ouv").onclick=()=>{if(!D.ouv||!D.ouv.fresh){const a=$("#open");if(a.href&&a.href!="#")window.open(a.href,"_blank","noopener");return}grey=!grey;try{localStorage.setItem("st-grey",grey?"1":"0")}catch(e){}styleOuv();ouvPill();toast(grey?"Pistes et remontées fermées en gris.":"Toutes les pistes en couleur.",2200)};
+$("#ouv").onclick=()=>{if(!D.ouv||!D.ouv.fresh||!D.ouv.sur){const a=$("#open");if(a.href&&a.href!="#")window.open(a.href,"_blank","noopener");return}grey=!grey;try{localStorage.setItem("st-grey",grey?"1":"0")}catch(e){}styleOuv();ouvPill();toast(grey?"Pistes et remontées fermées en gris.":"Toutes les pistes en couleur.",2200)};
 fetch("data/ouverture.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){OUV=j;applyOuv()}}).catch(()=>{});
 fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;MJ=j;if(cur)wxFor(cur);if($("#pick").classList.contains("on"))pickList()}).catch(()=>{});
 // ---------- démarrage : #station dans l'adresse, sinon la dernière vue, sinon Saint-François
