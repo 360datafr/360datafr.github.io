@@ -1,19 +1,29 @@
 {
- "maj": "2026-12-18T14:39+00:00",
+ "maj": "2026-12-18T14:55+00:00",
  "bera": {
   "massif": "Vanoise",
-  "date": "2026-12-18T08:00:00",
-  "validite": "2026-12-18T18:00:00",
+  "date": "2026-12-18T16:00:00",
+  "validite": "2026-12-19T18:00:00",
   "risque1": "2",
-  "risquemaxi": "2",
+  "loc1": "<2200",
+  "altitude": "2200",
+  "risque2": "2",
+  "loc2": ">2200",
+  "risquemaxi": "3",
+  "evolurisque2": "3",
   "pentes": [
    "N",
    "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
    "NW"
   ],
-  "resume": "Départs spontanés : petits départs linéaires sous le foehn / rares avalanches de glissement. Déclenchements skieurs : quelques plaques dans la neige ventée, plutôt en versant froid.",
-  "accidentel": "quelques plaques dans la neige ventée, plutôt en versant froid.",
-  "naturel": "petits départs linéaires sous le foehn / rares avalanches de glissement."
+  "resume": "Départs spontanés : petits départs linéaires sous le vent / rares avalanches de glissement. Déclenchements skieurs : quelques plaques à vent réactives en formation, surtout en fin de journée.",
+  "accidentel": "quelques plaques à vent réactives en formation, surtout en fin de journée.",
+  "naturel": "petits départs linéaires sous le vent / rares avalanches de glissement."
  },
  "vigilance": {
   "departement": "73",
@@ -108,13 +118,13 @@
  ],
  "prevision": {
   "current": {
-   "time": "2026-12-18T15:30",
+   "time": "2026-12-18T15:45",
    "interval": 900,
-   "temperature_2m": -1.5,
+   "temperature_2m": -1.9,
    "weather_code": 3,
-   "wind_speed_10m": 5.5,
-   "wind_direction_10m": 247,
-   "wind_gusts_10m": 14.4
+   "wind_speed_10m": 5.7,
+   "wind_direction_10m": 252,
+   "wind_gusts_10m": 15.1
   },
   "daily": {
    "time": [
@@ -162,7 +172,60 @@
  "stations": {
   "bresse": {
    "nom": "La Bresse-Hohneck",
-   "erreur_prevision": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+   "prevision": {
+    "current": {
+     "time": "2026-12-18T15:45",
+     "interval": 900,
+     "temperature_2m": 5.8,
+     "weather_code": 3,
+     "wind_speed_10m": 7.9,
+     "wind_direction_10m": 223,
+     "wind_gusts_10m": 23.0
+    },
+    "daily": {
+     "time": [
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20"
+     ],
+     "weather_code": [
+      55,
+      61,
+      51
+     ],
+     "temperature_2m_min": [
+      2.9,
+      2.4,
+      2.0
+     ],
+     "temperature_2m_max": [
+      7.8,
+      5.7,
+      4.9
+     ],
+     "snowfall_sum": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "wind_speed_10m_max": [
+      17.9,
+      21.1,
+      16.5
+     ],
+     "wind_gusts_10m_max": [
+      51.8,
+      60.1,
+      46.1
+     ],
+     "wind_direction_10m_dominant": [
+      181,
+      211,
+      217
+     ]
+    },
+    "altitude": 1021.0
+   },
    "vigilance": {
     "departement": "88",
     "jours": [
@@ -183,13 +246,13 @@
    "nom": "Flumet",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:30",
+     "time": "2026-12-18T15:45",
      "interval": 900,
-     "temperature_2m": 5.5,
-     "weather_code": 2,
-     "wind_speed_10m": 5.3,
-     "wind_direction_10m": 242,
-     "wind_gusts_10m": 16.2
+     "temperature_2m": 5.3,
+     "weather_code": 3,
+     "wind_speed_10m": 5.2,
+     "wind_direction_10m": 236,
+     "wind_gusts_10m": 16.9
     },
     "daily": {
      "time": [
@@ -238,15 +301,22 @@
    "massif": "Beaufortain",
    "bera": {
     "massif": "Beaufortain",
-    "date": "2026-12-18T08:00:00",
+    "date": "2026-12-18T16:00:00",
     "risque1": "2",
-    "risquemaxi": "2",
+    "altitude": "2200",
+    "risque2": "2",
+    "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : petits départs linéaires sous le foehn / rares avalanches de glissement. Déclenchements skieurs : quelques plaques dans la neige ventée, plutôt en versant froid."
+    "resume": "Départs spontanés : petits départs linéaires sous le vent / rares avalanches de glissement. Déclenchements skieurs : quelques plaques à vent réactives en formation, surtout en fin de journée."
    },
    "vigilance": {
     "departement": "73",
@@ -273,13 +343,13 @@
    "nom": "Manigod",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:30",
+     "time": "2026-12-18T15:45",
      "interval": 900,
-     "temperature_2m": 2.2,
-     "weather_code": 1,
-     "wind_speed_10m": 12.5,
+     "temperature_2m": 1.8,
+     "weather_code": 2,
+     "wind_speed_10m": 10.3,
      "wind_direction_10m": 192,
-     "wind_gusts_10m": 35.3
+     "wind_gusts_10m": 32.8
     },
     "daily": {
      "time": [
@@ -370,13 +440,13 @@
    "nom": "Notre-Dame-de-Bellecombe",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:30",
+     "time": "2026-12-18T15:45",
      "interval": 900,
-     "temperature_2m": 3.1,
-     "weather_code": 2,
-     "wind_speed_10m": 7.6,
-     "wind_direction_10m": 205,
-     "wind_gusts_10m": 12.2
+     "temperature_2m": 2.8,
+     "weather_code": 3,
+     "wind_speed_10m": 7.5,
+     "wind_direction_10m": 215,
+     "wind_gusts_10m": 10.8
     },
     "daily": {
      "time": [
@@ -425,15 +495,22 @@
    "massif": "Beaufortain",
    "bera": {
     "massif": "Beaufortain",
-    "date": "2026-12-18T08:00:00",
+    "date": "2026-12-18T16:00:00",
     "risque1": "2",
-    "risquemaxi": "2",
+    "altitude": "2200",
+    "risque2": "2",
+    "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : petits départs linéaires sous le foehn / rares avalanches de glissement. Déclenchements skieurs : quelques plaques dans la neige ventée, plutôt en versant froid."
+    "resume": "Départs spontanés : petits départs linéaires sous le vent / rares avalanches de glissement. Déclenchements skieurs : quelques plaques à vent réactives en formation, surtout en fin de journée."
    },
    "vigilance": {
     "departement": "73",
@@ -460,12 +537,12 @@
    "nom": "Praz-sur-Arly",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:30",
+     "time": "2026-12-18T15:45",
      "interval": 900,
-     "temperature_2m": 4.4,
-     "weather_code": 2,
-     "wind_speed_10m": 5.8,
-     "wind_direction_10m": 248,
+     "temperature_2m": 4.2,
+     "weather_code": 3,
+     "wind_speed_10m": 7.4,
+     "wind_direction_10m": 241,
      "wind_gusts_10m": 13.7
     },
     "daily": {
@@ -559,13 +636,13 @@
    "nom": "Risoul 1850",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:30",
+     "time": "2026-12-18T15:45",
      "interval": 900,
-     "temperature_2m": 0.9,
+     "temperature_2m": 0.8,
      "weather_code": 3,
-     "wind_speed_10m": 0.0,
-     "wind_direction_10m": 270,
-     "wind_gusts_10m": 5.4
+     "wind_speed_10m": 1.9,
+     "wind_direction_10m": 292,
+     "wind_gusts_10m": 2.2
     },
     "daily": {
      "time": [
@@ -656,13 +733,13 @@
    "nom": "La Schlucht",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:30",
+     "time": "2026-12-18T15:45",
      "interval": 900,
-     "temperature_2m": 5.3,
+     "temperature_2m": 5.0,
      "weather_code": 3,
-     "wind_speed_10m": 11.9,
-     "wind_direction_10m": 267,
-     "wind_gusts_10m": 31.0
+     "wind_speed_10m": 10.8,
+     "wind_direction_10m": 266,
+     "wind_gusts_10m": 30.2
     },
     "daily": {
      "time": [
@@ -728,13 +805,13 @@
    "nom": "Saint-François-Longchamp · Valmorel",
    "prevision": {
     "current": {
-     "time": "2026-12-18T15:30",
+     "time": "2026-12-18T15:45",
      "interval": 900,
-     "temperature_2m": 0.7,
+     "temperature_2m": 0.4,
      "weather_code": 3,
-     "wind_speed_10m": 6.6,
-     "wind_direction_10m": 257,
-     "wind_gusts_10m": 14.8
+     "wind_speed_10m": 7.4,
+     "wind_direction_10m": 256,
+     "wind_gusts_10m": 15.8
     },
     "daily": {
      "time": [
@@ -783,15 +860,22 @@
    "massif": "Vanoise",
    "bera": {
     "massif": "Vanoise",
-    "date": "2026-12-18T08:00:00",
+    "date": "2026-12-18T16:00:00",
     "risque1": "2",
-    "risquemaxi": "2",
+    "altitude": "2200",
+    "risque2": "2",
+    "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : petits départs linéaires sous le foehn / rares avalanches de glissement. Déclenchements skieurs : quelques plaques dans la neige ventée, plutôt en versant froid."
+    "resume": "Départs spontanés : petits départs linéaires sous le vent / rares avalanches de glissement. Déclenchements skieurs : quelques plaques à vent réactives en formation, surtout en fin de journée."
    },
    "vigilance": {
     "departement": "73",
