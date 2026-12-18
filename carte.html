@@ -6,6 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon-64.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="360 data"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0f1419">
 <title>Carte 3D – 360 data</title>
 <meta name="claude:search" content="Carte 3D interactive de 360 data : relief coloré par pente et avalanches observées, avec menu des secteurs, filtres, statistiques de pente, orientation, altitude et risque, et fiche par avalanche.">
 <style>
@@ -155,6 +156,7 @@ a{color:var(--acc)}
    <button id="tEx" class="opt" title="Exagération du relief">Relief ×1.5</button>
    <button id="tCol" class="opt" title="Couleur des points">Points : déclench.</button>
    <button id="tTop" class="opt" title="Vue de dessus">Vue dessus</button>
+   <button id="tPiste" class="on opt" title="Pistes de ski (OpenStreetMap)">Pistes</button>
    <button id="tLift" class="on opt" title="Remontées mécaniques (IGN)">Remontées</button>
    <button id="tLbl" class="on opt" title="Noms des sommets et cols (IGN)">Noms</button>
    <button id="tLeg" class="opt" style="display:none">Légende</button>
@@ -260,7 +262,7 @@ function buildDomain(){
  G=DATA.G[dom]; H=decode(G);
  lat0c=G.lat0+G.dlat*(G.nr-1)/2; lon0c=G.lon0+G.dlon*(G.nc-1)/2;
  mz=111320; mx=111320*Math.cos(lat0c*Math.PI/180);
- buildTerrain(); buildLifts(); buildPins(); buildLabels(); legend(); tlInit(); fitView(); intro(); renderPanel(); closeDet(); recentInit();
+ buildTerrain(); buildLifts(); buildPistes(); buildPins(); buildLabels(); legend(); tlInit(); fitView(); intro(); renderPanel(); closeDet(); recentInit();
 }
 // ---------- récentes
 const DAY=864e5,NOW=Date.now(),RECENT=10;
@@ -345,6 +347,25 @@ let liftGroup=null,showLifts=true,showLbl=true;
 function buildLifts(){if(liftGroup){SCN.remove(liftGroup);liftGroup.traverse(o=>{if(o.geometry)o.geometry.dispose()})}liftGroup=new THREE.Group();const col={TS:0x14324a,TK:0x2c516b,TC:0xff5a1f};
  (DATA.LF[dom]||[]).forEach(([n,ty,a1,o1,z1,a2,o2,z2])=>{const pts=[];for(let i=0;i<=12;i++){const t=i/12,la=a1+(a2-a1)*t,lo=o1+(o2-o1)*t;pts.push(P3(la,lo,18))}const g=new THREE.BufferGeometry().setFromPoints(pts);liftGroup.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:col[ty]||0x14324a,transparent:true,opacity:.85})))});
  liftGroup.visible=showLifts;SCN.add(liftGroup)}
+// ---------- pistes (OpenStreetMap), chargées à la demande depuis les fichiers des stations
+const PST={sfl:["sfl"],ed:["flumet","ndb","praz","manigod"],lb:["bresse","schlucht"]};
+const PCOL={novice:0x16a34a,easy:0x1d6fe0,intermediate:0xe0262f,advanced:0x161616,expert:0x161616,extreme:0x161616,freeride:0xf08a24};
+let pisteGroup=null,showPistes=true;const pisteData={};
+function loadPistes(d){if(pisteData[d])return Promise.resolve(pisteData[d]);
+ return Promise.all((PST[d]||[]).map(id=>fetch("data/stations/"+id+".json").then(r=>r.ok?r.json():null).catch(()=>null))).then(js=>{const seen=new Set(),out=[];
+  js.forEach(j=>{if(!j)return;j.pistes.forEach(([n,df,ar,pts])=>{if(ar||pts.length<2)return;const k=pts[0].join()+"|"+pts[pts.length-1].join()+"|"+pts.length;if(seen.has(k))return;seen.add(k);out.push([df,pts])})});
+  if(out.length)pisteData[d]=out;return out})}
+function dropPistes(){if(pisteGroup){SCN.remove(pisteGroup);pisteGroup.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});pisteGroup=null}}
+function buildPistes(){dropPistes();if(!showPistes)return;const d=dom,ex=EX;
+ loadPistes(d).then(list=>{if(d!=dom||ex!=EX||!showPistes)return;dropPistes();
+  const la1=G.lat0+G.dlat*(G.nr-1),lo1=G.lon0+G.dlon*(G.nc-1),inG=(la,lo)=>la>G.lat0&&lo>G.lon0&&la<la1&&lo<lo1,by={};
+  list.forEach(([df,pts])=>{const c=PCOL[df]!=null?PCOL[df]:0x8a94a0,arr=by[c]||(by[c]=[]);
+   for(let i=1;i<pts.length;i++){const [a1,o1]=pts[i-1],[a2,o2]=pts[i];if(!inG(a1,o1)||!inG(a2,o2))continue;
+    const n=Math.max(1,Math.ceil(Math.hypot((a2-a1)*mz,(o2-o1)*mx)/25));let p=P3(a1,o1,9);
+    for(let k=1;k<=n;k++){const t=k/n,q=P3(a1+(a2-a1)*t,o1+(o2-o1)*t,9);arr.push(p.x,p.y,p.z,q.x,q.y,q.z);p=q}}});
+  pisteGroup=new THREE.Group();
+  Object.entries(by).forEach(([c,a])=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(a,3));pisteGroup.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:+c,transparent:true,opacity:.92})))});
+  SCN.add(pisteGroup)})}
 const PMAT=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:{value:0},uPR:{value:Math.min(devicePixelRatio,2)}},
  vertexShader:`attribute vec3 color;attribute float aV;attribute float aSel;attribute float aP;attribute float aB;uniform float uT;uniform float uPR;varying vec3 vC;varying float vSel;varying float vB;
  void main(){vC=color;vSel=aSel;vB=aB;vec4 mv=modelViewMatrix*vec4(position,1.0);float s=mix(mix(23.0,38.0,aSel),12.0,aB);s*=1.0+0.05*sin(uT*1.4+aP*6.28)*(1.0-aB);gl_PointSize=s*uPR*aV;gl_Position=projectionMatrix*mv;}`,
@@ -425,7 +446,7 @@ function legend(){
  if(colMode=="trig")h+='<div class="row"><span class="dot" style="background:var(--nat)"></span>Naturelle / artificielle</div><div class="row"><span class="dot" style="background:var(--acci)"></span>Accidentelle (personne)</div>';
  else h+='<div class="row">Couleur = pente IGN au point</div>';
  if(A.some(a=>a.k==dom&&isRecent(a)))h+='<div class="row"><span class="dot" style="background:none;border:2px solid #ff3b6b;width:12px;height:12px"></span>Onde rose : moins de '+RECENT+' jours</div>';
- h+='<div class="row" style="margin-top:4px"><span class="sw" style="background:#14324a;height:3px;outline:1px solid #6b8aa0"></span>Télésiège / téléski</div><div class="row"><span class="sw" style="background:#ff6a2b;height:3px"></span>Télécabine / téléphérique</div>';h+=`<div class="note" style="margin-top:4px">Relief : ${G.src}. Remontées et noms : IGN BD TOPO.</div>`;
+ h+='<div class="row" style="margin-top:4px"><span class="sw" style="background:#14324a;height:3px;outline:1px solid #6b8aa0"></span>Télésiège / téléski</div><div class="row"><span class="sw" style="background:#ff6a2b;height:3px"></span>Télécabine / téléphérique</div><div class="row"><span class="sw" style="background:linear-gradient(90deg,#16a34a 0 25%,#1d6fe0 25% 50%,#e0262f 50% 75%,#161616 75%);height:3px"></span>Pistes (verte → noire)</div>';h+=`<div class="note" style="margin-top:4px">Relief : ${G.src}. Remontées et noms : IGN BD TOPO. Pistes : © contributeurs OpenStreetMap.</div>`;
  $("#legend").innerHTML=h;
 }
 // ---------- panel
@@ -539,9 +560,10 @@ $("#tSpot").onclick=e=>{spotMode=!spotMode;e.target.classList.toggle("on",spotMo
 $("#tOpt").onclick=e=>{const o=document.body.classList.toggle("opts");e.target.classList.toggle("on",o);e.target.setAttribute("aria-expanded",o)};
 // ---------- tools
 $("#tShade").onclick=e=>{shade=!shade;e.target.classList.toggle("on",shade);TMAT.uniforms.uShade.value=shade?1:0;legend()};
-$("#tEx").onclick=e=>{EX=EX==1?1.5:EX==1.5?2:1;e.target.textContent="Relief ×"+EX;const t=CTL.target.clone();buildTerrain();buildLifts();buildPins();buildLabels();if(spotObj&&spotLL)drawSpot(spotLL[0],spotLL[1]);if(selA)select(selA,false)};
+$("#tEx").onclick=e=>{EX=EX==1?1.5:EX==1.5?2:1;e.target.textContent="Relief ×"+EX;const t=CTL.target.clone();buildTerrain();buildLifts();buildPistes();buildPins();buildLabels();if(spotObj&&spotLL)drawSpot(spotLL[0],spotLL[1]);if(selA)select(selA,false)};
 $("#tCol").onclick=e=>{colMode=colMode=="trig"?"slope":"trig";e.target.textContent="Points : "+(colMode=="trig"?"déclench.":"pente");recolor();legend()};
 $("#tLeg").onclick=e=>{document.body.classList.toggle("leg");e.target.classList.toggle("on")};
+$("#tPiste").onclick=e=>{showPistes=!showPistes;e.target.classList.toggle("on",showPistes);buildPistes()};
 $("#tLift").onclick=e=>{showLifts=!showLifts;e.target.classList.toggle("on",showLifts);if(liftGroup)liftGroup.visible=showLifts};
 $("#tLbl").onclick=e=>{showLbl=!showLbl;e.target.classList.toggle("on",showLbl);$("#lbl").classList.toggle("off",!showLbl)};
 $("#tTop").onclick=e=>{topView=!topView;e.target.classList.toggle("on",topView);fitView()};
@@ -574,5 +596,6 @@ if(deepId){const a=A.find(x=>String(x.id)==deepId&&x.k==dom);if(a)setTimeout(()=
 window.__app={select,A,pins,terr,showSpot,setDom:d=>{dom=d;$("#dom").value=d;resetF();buildDomain()}};
 })();
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>

@@ -3,6 +3,10 @@
 import json, os, re, sys, time, urllib.request
 from html.parser import HTMLParser
 
+# station du site -> bulletin Lumiplan (Flumet, N.-D.-de-Bellecombe et Praz partagent celui du Val d'Arly)
+SLUG = {"sfl": "saint-francois-longchamp", "flumet": "val-d-arly", "ndb": "val-d-arly", "praz": "val-d-arly",
+        "manigod": "manigod", "risoul": "risoul", "schlucht": "la-schlucht",
+        "bresse": ["la-bresse-hohneck", "labresse-hohneck", "bresse-hohneck", "la-bresse", "hohneck", "labresse"]}
 CAND = {
   "sfl": ["saint-francois-longchamp", "st-francois-longchamp", "saint-francois", "stfrancois"],
   "val": ["valmorel"],
@@ -39,6 +43,70 @@ def get(u):
 def toks(html):
     p = Tok(); p.feed(html); return p.t
 
+ETAT = {"opened": "ouvert", "closed": "ferme", "out_period": "hors_periode", "scheduled": "prevu",
+        "delayed": "retarde", "forecast": "prevu", "groomed": "ouvert"}
+LIFT = ("CHAIRLIFT", "SURFACE_LIFT", "GONDOLA", "CABLE", "ROPE_TOW", "MAGIC_CARPET", "FUNITEL", "TELEMIX", "TRAM", "FUNICULAR", "T_BAR", "PLATTER", "LIFT")
+PISTE = ("DOWNHILL_SKIING", "BOARDERCROSS", "SNOWPARK", "SLEDDING", "FREERIDE", "SKI_TOURING", "NORDIC", "SNOWSHOE", "COASTER", "LUGE")
+COUL = {"GREEN": "v", "BLUE": "b", "RED": "r", "BLACK": "n"}
+
+def parse(t):
+    """Jetons -> liste d'éléments {k: 'L' remontée / 'P' piste / 'A' autre, ty, n, h, s, sec}."""
+    out, sec, it, maj, want = [], "", None, "", None
+    for i, (k, a, b) in enumerate(t):
+        if k == "txt" and a.startswith("Mis à jour le"):
+            maj = a
+        if k == "cls" and a == "h2" and "bloc_title_text" in b:
+            want = "sec"; continue
+        if want == "sec" and k == "txt":
+            sec = a; want = None; continue
+        if k == "img" and b == "pistes/remontées":
+            ty = a.rsplit(".", 1)[0].upper()
+            kind = "L" if any(x in ty for x in LIFT) else "P" if any(x in ty for x in PISTE) else "A"
+            col = next((v for c, v in COUL.items() if ty.endswith(c)), "")
+            it = {"k": kind, "ty": ty, "c": col, "n": "", "h": [], "s": "", "sec": sec}
+            continue
+        if it is None:
+            continue
+        if k == "cls" and a == "span" and b == "nom":
+            want = "nom"; continue
+        if want == "nom" and k == "txt":
+            it["n"] = a; want = None; continue
+        if k == "txt" and re.match(r"^\d{1,2}[:h]\d{2}$", a):
+            it["h"].append(a.replace("h", ":")); continue
+        if k == "img" and b == "statut ouverture":
+            st = a.rsplit(".", 1)[0].replace("lp_runway_trail_", "")
+            it["s"] = ETAT.get(st, st)
+            it["h"] = "–".join(it["h"][:2])
+            if it["k"] != "A" and it["n"]:
+                out.append(it)
+            it = None
+    return out, maj
+
+def main():
+    res = {"maj": time.strftime("%Y-%m-%dT%H:%M+00:00", time.gmtime()), "source": "Bulletins Lumiplan publics des stations", "stations": {}, "erreurs": []}
+    cache = {}
+    for sid, slugs in SLUG.items():
+        for slug in ([slugs] if isinstance(slugs, str) else slugs):
+            if slug not in cache:
+                try:
+                    items, maj = parse(toks(get(URL.format(slug))))
+                    cache[slug] = (items, maj)
+                except Exception as e:
+                    cache[slug] = ([], ""); res["erreurs"].append(f"{slug} : {e}")
+                time.sleep(1)
+            items, maj = cache[slug]
+            if items:
+                n = lambda k, s: sum(1 for x in items if x["k"] == k and x["s"] == s)
+                res["stations"][sid] = {"bulletin": slug, "maj": maj, "items": items,
+                    "total": {"L_ouvert": n("L", "ouvert"), "L": sum(1 for x in items if x["k"] == "L"),
+                              "P_ouvert": n("P", "ouvert"), "P": sum(1 for x in items if x["k"] == "P")}}
+                print(f"{sid:9} {slug:26} {len(items):3} éléments  {res['stations'][sid]['total']}  {maj}")
+                break
+        else:
+            print(f"{sid:9} pas de bulletin trouvé")
+    os.makedirs("data", exist_ok=True)
+    json.dump(res, open("data/ouverture.json", "w"), ensure_ascii=False, separators=(",", ":"))
+
 if os.environ.get("SONDE"):
     for sid, cs in CAND.items():
         for c in cs:
@@ -52,3 +120,6 @@ if os.environ.get("SONDE"):
                 for x in t[:900]: print("   ", x)
             time.sleep(1)
     sys.exit(0)
+
+if __name__ == "__main__" and not os.environ.get("SONDE"):
+    main()
