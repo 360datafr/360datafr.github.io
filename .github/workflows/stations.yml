@@ -1,0 +1,26 @@
+name: Pistes des stations (OpenStreetMap)
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "11 3 * * 1"   # chaque lundi à 4 h 11 (Paris, hiver)
+permissions:
+  contents: write
+concurrency:
+  group: meteo
+  cancel-in-progress: false
+jobs:
+  stations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python outils/stations.py
+      - name: Enregistrer
+        run: |
+          git config user.name "360data-robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/stations/
+          git diff --cached --quiet || (git commit -m "Pistes des stations (OSM) $(date -u +%Y-%m-%d)" && git pull --rebase -q && git push)
