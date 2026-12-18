@@ -102,51 +102,28 @@ if KEY:
                 res.append(str(e)[:40])
         out["abonnements"][nom] = 200 if 200 in res else res
 
-# --- Observations : stations Météo-France les plus proches de Saint-François-Longchamp
-import math
-def dist(la, lo):
-    return math.hypot((la - 45.43) * 111.32, (lo - 6.38) * 78.2)
+# --- Observations réelles : stations Météo-France autour de Saint-François-Longchamp
+STATIONS = [("73167001", "Montgellafrey", 1057, 6), ("73257001", "St-Martin-de-Belleville", 1443, 12),
+            ("73257005", "Val Thorens", 2277, 22), ("73257003", "La Masse", 2800, 18)]
+O8 = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"]
+def num(v):
+    return None if v is None else float(v)
 if KEYS:
-    try:
-        raw = get(f"{BASE}/DPObs/v1/liste-stations")
-        txt = raw.decode("utf-8", "replace")
-        st = []
-        if txt.lstrip().startswith(("[", "{")):
-            js = json.loads(txt); rows = js if isinstance(js, list) else js.get("stations", js.get("features", []))
-            for r in rows:
-                pr = r.get("properties", r)
-                try:
-                    la, lo = float(pr.get("lat") or pr.get("latitude")), float(pr.get("lon") or pr.get("longitude"))
-                except Exception:
-                    continue
-                st.append({"id": str(pr.get("id") or pr.get("id_station") or pr.get("geo_id_insee")), "nom": pr.get("nom") or pr.get("name"),
-                           "alt": pr.get("alt") or pr.get("altitude"), "lat": la, "lon": lo})
-        else:
-            lines = [l for l in txt.splitlines() if l.strip()]
-            sep = ";" if ";" in lines[0] else ","
-            head = [h.strip().lower() for h in lines[0].split(sep)]
-            for l in lines[1:]:
-                c = dict(zip(head, [x.strip() for x in l.split(sep)]))
-                try:
-                    la, lo = float(c.get("latitude") or c.get("lat")), float(c.get("longitude") or c.get("lon"))
-                except Exception:
-                    continue
-                st.append({"id": c.get("id_station") or c.get("id") or c.get("geo_id_insee"), "nom": c.get("nom_usuel") or c.get("nom"),
-                           "alt": c.get("altitude") or c.get("alt"), "lat": la, "lon": lo})
-        proches = sorted([dict(x, km=round(dist(x["lat"], x["lon"]), 1)) for x in st if dist(x["lat"], x["lon"]) < 30], key=lambda x: x["km"])[:12]
-        out["stations_proches"] = proches
-        out["info"]["format_liste_stations"] = txt[:160]
-        mesures = []
-        for x in proches[:6]:
-            try:
-                o = json.loads(get(f"{BASE}/DPObs/v1/station/horaire?id_station={x['id']}&format=json"))
-                o = o[-1] if isinstance(o, list) and o else o
-                mesures.append({"station": x["nom"], "alt": x["alt"], "km": x["km"], "mesure": o})
-            except Exception as e:
-                mesures.append({"station": x["nom"], "erreur": str(e)[:80]})
-        out["observations"] = mesures
-    except Exception as e:
-        out["erreurs"].append(f"observations : {e}")
+    obs = []
+    for sid, nom, alt, km in STATIONS:
+        try:
+            o = json.loads(get(f"{BASE}/DPObs/v1/station/horaire?id_station={sid}&format=json"))
+            o = o[-1] if isinstance(o, list) and o else o
+            t, ff, fxy, dd, sss = num(o.get("t")), num(o.get("ff")), num(o.get("fxy")), o.get("dd"), num(o.get("sss"))
+            obs.append({"station": nom, "alt": alt, "km": km, "heure": o.get("validity_time"),
+                        "temp": None if t is None else round(t - 273.15, 1),
+                        "vent_kmh": None if ff is None else round(ff * 3.6), "rafale_kmh": None if fxy is None else round(fxy * 3.6),
+                        "vent_dir": None if dd is None else O8[round(float(dd) / 45) % 8],
+                        "neige_cm": None if sss is None else round(sss * 100 if sss < 10 else sss),
+                        "pluie_1h_mm": num(o.get("rr1"))})
+        except Exception as e:
+            obs.append({"station": nom, "alt": alt, "erreur": str(e)[:80]})
+    out["observations"] = obs
 
 # --- Prévisions Météo-France (AROME/ARPEGE) via Open-Meteo, 2000 m vers le col de la Madeleine (sans clé)
 try:
