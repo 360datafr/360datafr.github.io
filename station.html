@@ -1157,8 +1157,8 @@ function applyOuv(){if(!D.box)return;D.pistes.forEach(p=>{p.st=null;p.hr=""});D.
 function styleOuv(){const on=grey&&D.ouv&&D.ouv.fresh,off=x=>on&&(x.st=="ferme"||x.st=="hors_periode");
  D.pistes.forEach(p=>{if(!p.ly||p.area)return;const f=off(p);p.ly.setStyle({color:f?"#8f99a3":p.c,opacity:f?.7:.95,dashArray:f?"1 7":(p.fr?"6 6":null),weight:f?3:(p.fr?2.5:4),lineCap:"round"});if(p.cas)p.cas.setStyle({opacity:f?.35:.85})});
  D.lifts.forEach(l=>{if(!l.ln)return;const f=off(l);l.ln.setStyle({color:f?"#8f99a3":l.c,dashArray:f?"2 6":null});if(l.cas)l.cas.setStyle({opacity:f?.35:.8})})}
-function ouvPill(){const b=$("#ouv");if(!D.ouv){b.classList.remove("on");return}const o=D.ouv.o,t=D.ouv.t,h=(/à (\d{1,2}:\d{2})/.exec(o.maj)||[])[1]||"";
- b.innerHTML=D.ouv.fresh?`<i class="dot"></i><span><b>${t.L_ouvert}/${t.L}</b> remontées · <b>${t.P_ouvert}/${t.P}</b> pistes ouvertes${h?` <small>· ${h}</small>`:""}</span><small class="sw">${grey?"Fermées en gris":"Tout en couleur"}</small>`:`<i class="dot old"></i><span>Bulletin d'ouverture pas encore publié aujourd'hui</span>`;
+function ouvPill(){const b=$("#ouv");if(!D.ouv){b.classList.remove("on");return}const o=D.ouv.o,t=o.total,h=(/à (\d{1,2}:\d{2})/.exec(o.maj)||[])[1]||"";
+ b.innerHTML=D.ouv.fresh?`<i class="dot"></i><span><b>${t.L_ouvert}/${t.L}</b> remontées · <b>${t.P_ouvert}/${t.P}</b> pistes ouvertes${h?` <small>· vérifié à ${h}</small>`:""}</span><small class="sw">${grey?"Fermées en gris":"Tout en couleur"}</small>`:`<i class="dot old"></i><span>Bulletin d'ouverture pas encore publié aujourd'hui</span>`;
  b.classList.add("on")}
 $("#ouv").onclick=()=>{if(!D.ouv||!D.ouv.fresh){const a=$("#open");if(a.href&&a.href!="#")window.open(a.href,"_blank","noopener");return}grey=!grey;try{localStorage.setItem("st-grey",grey?"1":"0")}catch(e){}styleOuv();ouvPill();toast(grey?"Pistes et remontées fermées en gris.":"Toutes les pistes en couleur.",2200)};
 fetch("data/ouverture.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){OUV=j;applyOuv()}}).catch(()=>{});

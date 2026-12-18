@@ -1,5 +1,7 @@
 name: Ouverture des pistes (Lumiplan)
 on:
+  schedule:
+    - cron: "*/15 6-17 * * *"   # toutes les 15 min de 7 h à 18 h 45 (heure d'hiver de Paris)
   workflow_dispatch:
     inputs:
       sonde:
@@ -8,7 +10,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: meteo
+  group: ouverture
   cancel-in-progress: false
 jobs:
   ouverture:
@@ -21,9 +23,9 @@ jobs:
           python-version: "3.12"
       - run: python outils/ouverture.py
         env:
-          SONDE: ${{ inputs.sonde }}
+          SONDE: ${{ inputs.sonde || '' }}
       - name: Enregistrer
-        if: ${{ inputs.sonde == '' }}
+        if: ${{ !inputs.sonde }}
         run: |
           git config user.name "360data-robot"
           git config user.email "actions@users.noreply.github.com"

@@ -24,10 +24,6 @@ jobs:
           OB_API_KEY: ${{ secrets.OB_API_KEY }}
           OBS_API_KEY: ${{ secrets.OBS_API_KEY }}
         run: python meteo.py
-      - name: Ouverture des pistes (bulletins Lumiplan)
-        continue-on-error: true
-        timeout-minutes: 3
-        run: python outils/ouverture.py
       - name: Enregistrer
         run: |
           git config user.name "360data-robot"

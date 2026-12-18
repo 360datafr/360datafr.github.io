@@ -43,6 +43,12 @@ def get(u):
 def toks(html):
     p = Tok(); p.feed(html); return p.t
 
+# partie du bulletin propre à chaque station (mot présent dans le titre de section)
+SECT = {"manigod": "manigod", "flumet": "flumet", "ndb": "bellecombe", "praz": "praz"}
+def nr(x):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", x.lower()) if unicodedata.category(c) != "Mn")
+
 ETAT = {"opened": "ouvert", "closed": "ferme", "out_period": "hors_periode", "scheduled": "prevu",
         "delayed": "retarde", "forecast": "prevu", "groomed": "ouvert"}
 LIFT = ("CHAIRLIFT", "SURFACE_LIFT", "GONDOLA", "CABLE", "ROPE_TOW", "MAGIC_CARPET", "FUNITEL", "TELEMIX", "TRAM", "FUNICULAR", "T_BAR", "PLATTER", "LIFT")
@@ -95,17 +101,31 @@ def main():
                     cache[slug] = ([], ""); res["erreurs"].append(f"{slug} : {e}")
                 time.sleep(1)
             items, maj = cache[slug]
+            if sid in SECT:
+                items = [x for x in items if SECT[sid] in nr(x["sec"])]
             if items:
-                n = lambda k, s: sum(1 for x in items if x["k"] == k and x["s"] == s)
+                # même calcul que le site officiel : remontées = toutes ; pistes = ski alpin seulement
+                L_ = [x for x in items if x["k"] == "L"]
+                A_ = [x for x in items if x["ty"].startswith("DOWNHILL_SKIING")]
                 res["stations"][sid] = {"bulletin": slug, "maj": maj, "items": items,
-                    "total": {"L_ouvert": n("L", "ouvert"), "L": sum(1 for x in items if x["k"] == "L"),
-                              "P_ouvert": n("P", "ouvert"), "P": sum(1 for x in items if x["k"] == "P")}}
+                    "total": {"L_ouvert": sum(x["s"] == "ouvert" for x in L_), "L": len(L_),
+                              "P_ouvert": sum(x["s"] == "ouvert" for x in A_), "P": len(A_)}}
                 print(f"{sid:9} {slug:26} {len(items):3} éléments  {res['stations'][sid]['total']}  {maj}")
                 break
         else:
             print(f"{sid:9} pas de bulletin trouvé")
     os.makedirs("data", exist_ok=True)
-    json.dump(res, open("data/ouverture.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    # n'écrit (et donc ne publie) que si un état a changé, ou au moins une fois par heure
+    f = "data/ouverture.json"
+    try:
+        old = json.load(open(f))
+        same = {k: v["items"] for k, v in old.get("stations", {}).items()} == {k: v["items"] for k, v in res["stations"].items()}
+        age = time.time() - time.mktime(time.strptime(old["maj"][:16], "%Y-%m-%dT%H:%M")) + time.timezone
+        if same and age < 3600 and not res["erreurs"]:
+            print("rien de changé"); return
+    except Exception:
+        pass
+    json.dump(res, open(f, "w"), ensure_ascii=False, separators=(",", ":"))
 
 if os.environ.get("SONDE"):
     for sid, cs in CAND.items():
