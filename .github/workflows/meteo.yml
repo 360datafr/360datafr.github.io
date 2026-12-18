@@ -21,6 +21,7 @@ jobs:
         env:
           MF_API_KEY: ${{ secrets.MF_API_KEY }}
           VI_API_KEY: ${{ secrets.VI_API_KEY }}
+          OB_API_KEY: ${{ secrets.OB_API_KEY }}
           OBS_API_KEY: ${{ secrets.OBS_API_KEY }}
         run: python meteo.py
       - name: Enregistrer

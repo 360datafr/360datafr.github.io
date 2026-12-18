@@ -3,7 +3,7 @@ La clé vient du secret GitHub MF_API_KEY : elle n'est jamais écrite dans le d�
 import json, os, sys, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-KEYS = [k for k in (os.environ.get(n, "").strip().removeprefix("Bearer ").strip() for n in ("MF_API_KEY", "VI_API_KEY", "OBS_API_KEY")) if k]
+KEYS = [k for k in (os.environ.get(n, "").strip().removeprefix("Bearer ").strip() for n in ("MF_API_KEY", "VI_API_KEY", "OB_API_KEY", "OBS_API_KEY")) if k]
 KEY = KEYS[0] if KEYS else ""
 BASE = "https://public-api.meteofrance.fr/public"
 MASSIF_VANOISE = 10
