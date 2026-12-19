@@ -959,9 +959,10 @@ const poiTxt={D:"Défibrillateur",M:"Médecin",P:"Pharmacie",I:"Office de touris
 function ohFr(s){s=String(s||"").trim();if(s=="24/7")return "24 h/24, 7 j/7";
  const J={Mo:"lun",Tu:"mar",We:"mer",Th:"jeu",Fr:"ven",Sa:"sam",Su:"dim",PH:"jours fériés",SH:"vacances scolaires"},
   Mo={Jan:"janv.",Feb:"févr.",Mar:"mars",Apr:"avr.",May:"mai",Jun:"juin",Jul:"juil.",Aug:"août",Sep:"sept.",Oct:"oct.",Nov:"nov.",Dec:"déc."};
- return s.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)\b/g,x=>J[x]).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,x=>Mo[x])
+ return s.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})\b/g,(x,m,d)=>(+d)+" "+m).replace(/\bweek\b/g,"semaines")
+  .replace(/\bMo-Su\b/g,"tous les jours").replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)\b/g,x=>J[x]).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,x=>Mo[x])
   .replace(/\b(off|closed)\b/gi,"fermé").replace(/\bopen\b/gi,"ouvert").replace(/(\d)\s*-\s*(\d)/g,"$1–$2").replace(/(\d{1,2}):(\d\d)/g,(x,a,b)=>(+a)+"h"+(b=="00"?"":b))
-  .replace(/:\s*/g," : ").replace(/([a-zé.])-([a-zé])/g,"$1–$2").replace(/\s*;\s*/g," · ").replace(/,(?=\S)/g,", ").replace(/"/g,"")}
+  .replace(/:\s*/g," : ").replace(/([a-zé.])-([a-zé])/g,"$1–$2").replace(/([a-zé.])-(\d)/g,"$1–$2").replace(/\s*;\s*/g," · ").replace(/,(?=\S)/g,", ").replace(/"/g,"")}
 function plen(p){let d=0;for(let i=1;i<p.length;i++)d+=Math.hypot((p[i][0]-p[i-1][0])*MZ,(p[i][1]-p[i-1][1])*MX);return d}
 function nearestV(ll){if(!ll)return "";let b=null,bd=4000;D.villages.forEach(v=>{const d=Math.hypot((v.ll[0]-ll[0])*MZ,(v.ll[1]-ll[1])*MX);if(d<bd){bd=d;b=v.n}});return b||""}
 const STN={ouvert:["Ouverte","#16a34a"],ferme:["Fermée","#8a94a0"],hors_periode:["Hors période","#8a94a0"],prevu:["Ouverture prévue","#f2a93a"],retarde:["Ouverture retardée","#f2a93a"]};
