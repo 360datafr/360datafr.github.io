@@ -195,8 +195,8 @@ a{color:var(--acc)}
    <button id="tEx" class="opt" title="Exagération du relief">Relief ×1.5</button>
    <button id="tCol" class="opt" title="Couleur des points">Points : déclench.</button>
    <button id="tTop" class="opt" title="Vue de dessus">Vue dessus</button>
-   <button id="tPiste" class="on opt" title="Pistes de ski (OpenStreetMap)">Pistes</button>
-   <button id="tLift" class="on opt" title="Remontées mécaniques (IGN)">Remontées</button>
+   <button id="tPiste" class="opt" title="Pistes de ski (OpenStreetMap)">Pistes</button>
+   <button id="tLift" class="opt" title="Remontées mécaniques (IGN)">Remontées</button>
    <button id="tLbl" class="on opt" title="Noms des sommets et cols (IGN)">Noms</button>
    <button id="tLeg" class="opt" style="display:none">Légende</button>
   </div>
@@ -395,14 +395,14 @@ function fitView(){
 const GLOW=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(.18,"rgba(255,255,255,.85)");r.addColorStop(.4,"rgba(255,255,255,.25)");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
 const geoB=new THREE.CylinderGeometry(0.05,0.05,1,6,1,true),geoR=new THREE.RingGeometry(0.55,0.75,40);geoR.rotateX(-Math.PI/2);
 function pinColor(a){if(colMode=="trig")return a.acc?0xff6a2b:0x1fb6ff;return new THREE.Color(slopeCol(a.sl)).getHex()}
-let liftGroup=null,showLifts=true,showLbl=true;
+let liftGroup=null,showLifts=false,showLbl=true;
 function buildLifts(){if(liftGroup){SCN.remove(liftGroup);liftGroup.traverse(o=>{if(o.geometry)o.geometry.dispose()})}liftGroup=new THREE.Group();const col={TS:0x14324a,TK:0x2c516b,TC:0xff5a1f};
  (DATA.LF[dom]||[]).forEach(([n,ty,a1,o1,z1,a2,o2,z2])=>{const pts=[];for(let i=0;i<=12;i++){const t=i/12,la=a1+(a2-a1)*t,lo=o1+(o2-o1)*t;pts.push(P3(la,lo,18))}const g=new THREE.BufferGeometry().setFromPoints(pts);liftGroup.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:col[ty]||0x14324a,transparent:true,opacity:.85})))});
  liftGroup.visible=showLifts;SCN.add(liftGroup)}
 // ---------- pistes (OpenStreetMap), chargées à la demande depuis les fichiers des stations
 const PST={sfl:["sfl"],ed:["flumet","ndb","praz","manigod"],lb:["bresse","schlucht"]};
 const PCOL={novice:0x16a34a,easy:0x1d6fe0,intermediate:0xe0262f,advanced:0x161616,expert:0x161616,extreme:0x161616,freeride:0xf08a24};
-let pisteGroup=null,showPistes=true;const pisteData={};
+let pisteGroup=null,showPistes=false;   // masquées par défaut en 3D, à remettre dans Optionsconst pisteData={};
 function loadPistes(d){if(pisteData[d])return Promise.resolve(pisteData[d]);
  return Promise.all((PST[d]||[]).map(id=>fetch("data/stations/"+id+".json").then(r=>r.ok?r.json():null).catch(()=>null))).then(js=>{const seen=new Set(),out=[];
   js.forEach(j=>{if(!j)return;j.pistes.forEach(([n,df,ar,pts])=>{if(ar||pts.length<2)return;const k=pts[0].join()+"|"+pts[pts.length-1].join()+"|"+pts.length;if(seen.has(k))return;seen.add(k);out.push([df,pts])})});
