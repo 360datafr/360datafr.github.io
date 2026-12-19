@@ -1,0 +1,222 @@
+{
+ "alpedhuez": [
+  {
+   "libelle": "Alpe d'Huez · urgence domaine skiable",
+   "numero": "04 76 80 37 38",
+   "source": "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf"
+  }
+ ],
+ "areches": [
+  {
+   "libelle": "Arêches-Beaufort · service des pistes",
+   "numero": "04 79 38 12 70",
+   "source": "https://www.areches-beaufort.com/wp-content/uploads/2024/12/Livret-daccueil-Hiver-2025-2026-WEB2.pdf"
+  }
+ ],
+ "aussois": [
+  {
+   "libelle": "Aussois · secours sur piste",
+   "numero": "04 79 20 40 68",
+   "source": "https://www.mairie-aussois.com/wp-content/uploads/2023/12/aussois-guide-pratique-famille-plus-23-24.pdf"
+  }
+ ],
+ "avoriaz": [
+  {
+   "libelle": "Avoriaz",
+   "numero": "04 50 74 11 13",
+   "source": "https://www.avoriaz.com/en/winter/practical-information/useful-information/emergency-numbers/"
+  }
+ ],
+ "carroz": [
+  {
+   "libelle": "Les Carroz · poste de secours sur pistes",
+   "numero": "04 50 90 00 42",
+   "source": "https://reservation.lescarroz.com/medias/documents/documentation/documentation-HIV25-FR.pdf"
+  }
+ ],
+ "chamonix": [
+  {
+   "libelle": "PGHM Chamonix",
+   "numero": "04 50 53 16 89",
+   "source": "https://www.chamonix.com/sites/default/files/media/brochures/Brochure%20Malvoyants%20Hiver%202025-2026.pdf"
+  }
+ ],
+ "chamrousse": [
+  {
+   "libelle": "Chamrousse · sécurité des pistes",
+   "numero": "04 76 59 09 12",
+   "source": "https://en.chamrousse.com/security-service-for-alpine-skiing.html"
+  }
+ ],
+ "chatel": [
+  {
+   "libelle": "Châtel · service des pistes",
+   "numero": "04 50 73 35 99",
+   "source": "https://www.portesdusoleil.com/app/uploads/lesportesdusoleil/2025/10/PDS_PLAN_HIVER_656x396_CHATEL_WEB.pdf"
+  }
+ ],
+ "contamines": [
+  {
+   "libelle": "Versant Contamines",
+   "numero": "04 50 47 02 05",
+   "source": "https://skipass.lescontamines.net/media/download/contaminesb2c/cms/media/Plan%20des%20pistes/Plan%20piste%20pdf_compressed.pdf"
+  },
+  {
+   "libelle": "Versant Hauteluce",
+   "numero": "04 79 38 80 57",
+   "source": "https://skipass.lescontamines.net/media/download/contaminesb2c/cms/media/Plan%20des%20pistes/Plan%20piste%20pdf_compressed.pdf"
+  }
+ ],
+ "courchevel": [
+  {
+   "libelle": "Courchevel · postes de secours des pistes",
+   "numero": "04 79 08 99 00",
+   "source": "https://courchevel.com/en/a/poste-de-secours-saulire-courchevel-7563399"
+  }
+ ],
+ "crestvoland": [
+  {
+   "libelle": "Crest-Voland · Cohennoz",
+   "numero": "04 79 31 74 84",
+   "source": "https://www.lessaisies.com/app/uploads/les-saisies/2024/10/14892%E2%80%A2SAISIES_PlanAlpin_23-24_3-bis.pdf"
+  }
+ ],
+ "deuxalpes": [
+  {
+   "libelle": "Les 2 Alpes · secours des pistes",
+   "numero": "04 76 79 75 02",
+   "source": "https://www.les2alpes.com/app/uploads/les-deux-alpes/2024/12/Guide-Pratique-H25.pdf"
+  }
+ ],
+ "flaine": [
+  {
+   "libelle": "Flaine · sécurité des pistes",
+   "numero": "04 50 90 80 58",
+   "source": "https://www.flaine.com/wp-content/uploads/2025/10/Flaine-plan-station_2025-26.pdf"
+  }
+ ],
+ "grandbornand": [
+  {
+   "libelle": "Le Grand-Bornand · secours pistes",
+   "numero": "04 50 27 02 62",
+   "source": "https://en.legrandbornand.com/discover/news-and-advice/safety-on-the-slopes/"
+  }
+ ],
+ "laclusaz": [
+  {
+   "libelle": "La Clusaz · service des pistes",
+   "numero": "04 50 32 65 15",
+   "source": "https://www.laclusaz.com/app/uploads/2025/12/GUIDE-PRATIQUE-FR-DOUBLEPAGE.pdf"
+  }
+ ],
+ "lagrave": [
+  {
+   "libelle": "La Grave · patrouilleurs",
+   "numero": "04 76 79 98 23",
+   "source": "https://la-grave.com/wp-content/uploads/2025/01/la-grave-flyer-2025-mail.pdf"
+  },
+  {
+   "libelle": "Hautes-Alpes",
+   "numero": "04 92 22 22 22",
+   "source": "https://www.hautesvallees.com/la-grave/sur-place/infos-pratiques/"
+  }
+ ],
+ "laplagne": [
+  {
+   "libelle": "La Plagne · secours sur pistes",
+   "numero": "04 79 09 67 60",
+   "source": "https://en.la-plagne.com/discover/health-and-safety-at-la-plagne/safe-on-my-skis"
+  }
+ ],
+ "larosiere": [
+  {
+   "libelle": "La Rosière · secours de pistes",
+   "numero": "04 79 40 12 02",
+   "source": "https://www.larosiere.net/wp-content/uploads/2025/12/LR_GuideStationHiver2526_WEB.pdf"
+  }
+ ],
+ "lesarcs": [
+  {
+   "libelle": "Les Arcs · secours sur pistes",
+   "numero": "04 79 07 85 66",
+   "source": "https://www.lesarcs-peiseyvallandry.com/en/slope-safety"
+  }
+ ],
+ "lesgets": [
+  {
+   "libelle": "Les Gets",
+   "numero": "04 50 79 72 22",
+   "source": "https://www.portesdusoleil.com/app/uploads/lesportesdusoleil/2025/10/PDS_PLAN_HIVER_656x396_LES_GETS_MORZINE_WEB.pdf"
+  }
+ ],
+ "leshouches": [
+  {
+   "libelle": "PGHM Chamonix",
+   "numero": "04 50 53 16 89",
+   "source": "https://www.chamonix.com/sites/default/files/media/brochures/Brochure%20Malvoyants%20Hiver%202025-2026.pdf"
+  }
+ ],
+ "lessaisies": [
+  {
+   "libelle": "Les Saisies (9 h-17 h, sinon 112)",
+   "numero": "04 79 38 93 84",
+   "source": "https://www.lessaisies.com/app/uploads/les-saisies/2024/10/14892%E2%80%A2SAISIES_PlanAlpin_23-24_3-bis.pdf"
+  }
+ ],
+ "menuires": [
+  {
+   "libelle": "Les Menuires · secours sur pistes",
+   "numero": "04 79 00 64 47",
+   "source": "https://lesmenuires.com/en/rescue-services-slopes-procedures-contacts"
+  }
+ ],
+ "meribel": [
+  {
+   "libelle": "Méribel · poste central de secours",
+   "numero": "04 79 08 65 32",
+   "source": "https://courchevel.com/pt/a/first-aid-post-meribel-ski-slope-center-7122117"
+  }
+ ],
+ "morzine": [
+  {
+   "libelle": "Morzine",
+   "numero": "04 50 79 84 55",
+   "source": "https://www.portesdusoleil.com/app/uploads/lesportesdusoleil/2025/10/PDS_PLAN_HIVER_656x396_LES_GETS_MORZINE_WEB.pdf"
+  }
+ ],
+ "serrechevalier": [
+  {
+   "libelle": "Serre Chevalier · central secours",
+   "numero": "04 92 25 55 65",
+   "source": "https://www.serre-chevalier.com/en/blog/safety-mountains"
+  }
+ ],
+ "stmartin": [
+  {
+   "libelle": "Saint-Martin-de-Belleville · secours sur pistes",
+   "numero": "04 79 00 64 47",
+   "source": "https://st-martin-belleville.com/en/rescue-services-slopes-procedures-contacts"
+  }
+ ],
+ "sybelles": [
+  {
+   "libelle": "Les Sybelles · secours sur pistes",
+   "numero": "04 79 83 92 92",
+   "source": "https://www.sybelles.ski/en/contact"
+  }
+ ],
+ "valdisere": [
+  {
+   "libelle": "Val d'Isère · secours",
+   "numero": "04 79 06 02 10",
+   "source": "https://valdisere.com/en/experiences/off-piste-skiing-basic-safety-rules"
+  }
+ ],
+ "valthorens": [
+  {
+   "libelle": "Val Thorens · service des pistes",
+   "numero": "04 79 00 01 80",
+   "source": "https://lesmenuires.com/en/rescue-services-slopes-procedures-contacts"
+  }
+ ]
+}
