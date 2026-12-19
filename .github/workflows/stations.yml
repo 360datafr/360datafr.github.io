@@ -34,9 +34,11 @@ jobs:
         continue-on-error: true
       - name: Lister sur le site les stations qui ont une carte
         run: python outils/catalogue_html.py
+      - name: Une page par station pour les moteurs de recherche
+        run: python outils/pages_stations.py
       - name: Enregistrer
         run: |
           git config user.name "360data-robot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ index.html station.html
+          git add data/ index.html station.html stations/ sitemap.xml
           git diff --cached --quiet || (git commit -m "Pistes des stations (OSM) $(date -u +%Y-%m-%d)" && git pull --rebase -X theirs -q && git push)
