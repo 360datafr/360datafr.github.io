@@ -37,3 +37,5 @@ Disallow: /outils/
 Disallow: /meteo.py
 Disallow: /.github/
 Allow: /
+
+Sitemap: https://360data.fr/sitemap.xml
