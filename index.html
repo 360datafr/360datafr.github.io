@@ -75,6 +75,28 @@
 .gauge i{height:6px;border-radius:3px;background:var(--line)}
 .ch .dot{width:10px;height:10px;border-radius:50%}
 .now .skel{color:var(--mut);font-size:14px}
+.fc{margin-top:16px}
+.fch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;margin:0 2px 8px}.fch b,.fch small{white-space:nowrap}
+.fch b{font-size:15px;color:var(--ink)}.fch small{font-size:12px;color:var(--mut)}
+.fcg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fd{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;padding:10px 6px 10px;text-align:center;background:var(--bg2)}
+.fd.sun{background:linear-gradient(180deg,#ffe9a8 0%,var(--bg2) 75%)}
+.fd.snow{background:linear-gradient(180deg,#d6ecff 0%,var(--bg2) 75%)}
+.fd.cloud{background:linear-gradient(180deg,#e4e9ee 0%,var(--bg2) 75%)}
+.fd.rain{background:linear-gradient(180deg,#d9e3f0 0%,var(--bg2) 75%)}
+:root[data-theme=dark] .fd.sun{background:linear-gradient(180deg,#5a4512 0%,var(--bg2) 75%)}
+:root[data-theme=dark] .fd.snow{background:linear-gradient(180deg,#173a5c 0%,var(--bg2) 75%)}
+:root[data-theme=dark] .fd.cloud,:root[data-theme=dark] .fd.rain{background:linear-gradient(180deg,#2a3440 0%,var(--bg2) 75%)}
+.fd .dj{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd .fi{display:block;font-size:34px;line-height:1.25;margin:2px 0}
+.fd .fw{display:block;font-size:14px;font-weight:800;color:var(--ink);line-height:1.2}
+.fd .ft{display:block;margin-top:3px;font-size:13px;color:var(--soft)}.fd .ft b{font-size:17px;color:var(--ink)}
+.fd .fs{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#1a5f9e;background:#1a5f9e14;border-radius:999px;padding:2px 8px}
+:root[data-theme=dark] .fd .fs{color:#bfe3ee;background:#bfe3ee1f}
+.fd .fv{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#9a4a10;background:#e8561c1a;border-radius:999px;padding:2px 8px}
+@keyframes fcSun{to{transform:rotate(360deg)}}@keyframes fcBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}@keyframes fcDrift{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.fd.sun .fi{animation:fcSun 24s linear infinite}.fd.snow .fi{animation:fcBob 2.6s ease-in-out infinite}.fd.cloud .fi,.fd.rain .fi{animation:fcDrift 5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.fd .fi{animation:none}}
 .sosb{display:flex;align-items:center;gap:16px;margin-top:14px;text-decoration:none;background:#e3263a;color:#fff;border-radius:18px;padding:18px 22px;min-height:92px;box-shadow:0 12px 30px -12px #e3263acc}
 .sosb svg{width:40px;height:40px;flex:none;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
 .sosb b{display:block;font-size:26px;letter-spacing:1px;line-height:1.1}
@@ -133,6 +155,7 @@
   </div>
   <div class="now" id="now" aria-live="polite"></div>
   <a class="sosb" id="aSos" href="station.html#sfl-secours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span><b>SECOURS</b><small>Appeler les secours des pistes et donner ta position GPS</small></span><span class="arr" aria-hidden="true">→</span></a>
+   <div class="fc" id="fc" hidden></div>
   <p class="fine" id="src">Météo et risque d'avalanche : Météo-France. Urgence vitale : 112.</p>
  </section>
 
@@ -220,7 +243,16 @@ const draw=()=>{const nm=S.find(x=>x[0]==sel)[1];const gm=document.getElementByI
  let h=c?`<span class="ch"><span class="ic" aria-hidden="true">${WI(c.weather_code)}</span><b>${Math.round(c.temperature_2m)}°</b>${WT(c.weather_code)}</span>`:"";
  h+=lv?`<span class="ch" title="Bulletin Météo-France${br.massif?" · massif "+E(br.massif):""}">Avalanche <b>${lv}/5 ${NM[lv]}</b><span class="gauge" aria-hidden="true">${[1,2,3,4,5].map(k=>`<i style="${k<=lv?"background:"+RC[lv-1]:""}"></i>`).join("")}</span></span>`:`<span class="ch">Avalanche : pas de bulletin pour ce massif</span>`;
  if(v&&VC[v.couleur])h+=`<span class="ch"><i class="dot" style="background:${VC[v.couleur]}"></i>Vigilance <b>${E(v.couleur)}</b></span>`;
- box.innerHTML=h};
+ box.innerHTML=h;
+ const fc=document.getElementById("fc"),dl=pv&&pv.daily;
+ if(dl&&dl.time&&dl.time.length){const T=x=>Math.round(x)+"°";
+  const kind=(c,sn)=>sn>=0.5||(c>=71&&c<=77)||c==85||c==86?"snow":c<=1?"sun":c<=3||(c>=45&&c<=48)?"cloud":"rain";
+  const word=(c,sn)=>sn>=10?"Poudreuse !":sn>=2?"Ça tombe !":sn>=0.5?"Quelques flocons":c==0?"Grand beau":c<=2?"Belles éclaircies":c==3?"Ciel gris":c<=48?"Brouillard":c>=95?"Orage":c>=71&&c<=86&&c!=80&&c!=81&&c!=82?"Quelques flocons":"Pluie";
+  const day=(t,i)=>i==0?"Aujourd'hui":i==1?"Demain":new Date(t+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long"});
+  const al=pv.altitude||(sel=="sfl"?2000:0),alt=al?" · vers "+Math.round(al/50)*50+" m":"";
+  fc.innerHTML=`<div class="fch"><b>Les 3 prochains jours</b><small>Météo-France${alt}</small></div><div class="fcg">`+dl.time.slice(0,3).map((t,i)=>{const c=dl.weather_code[i],sn=dl.snowfall_sum?dl.snowfall_sum[i]||0:0,g=dl.wind_gusts_10m_max?dl.wind_gusts_10m_max[i]||0:0;
+   return `<div class="fd ${kind(c,sn)}"><span class="dj">${E(day(t,i))}</span><span class="fi" aria-hidden="true">${WI(c)}</span><span class="fw">${word(c,sn)}</span><span class="ft"><b>${T(dl.temperature_2m_max[i])}</b> / ${T(dl.temperature_2m_min[i])}</span>${sn>=0.5?`<span class="fs">❄ ${Math.round(sn)} cm</span>`:g>=60?`<span class="fv">Vent fort</span>`:""}</div>`}).join("")+`</div>`;fc.hidden=false}
+ else{fc.hidden=true;fc.innerHTML=""}};
 draw();fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){MJ=j;draw()}}).catch(()=>{});
 }
 </script>
