@@ -741,7 +741,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 .leaflet-popup-content-wrapper{background:var(--pnl);color:var(--tx);border-radius:12px}
 .leaflet-popup-tip{background:var(--pnl)}
 .leaflet-popup-content{margin:10px 14px;font-size:14px}
-.leaflet-popup-content small{color:var(--mut)}
+.leaflet-popup-content small{color:var(--mut)}.leaflet-popup-content small.oh{display:block;margin-top:4px;font-size:11.5px;line-height:1.35}
 .leaflet-container a.leaflet-popup-close-button{color:var(--mut)}
 .leaflet-control-attribution{font-size:10px;background:#ffffffb3!important}
 .leaflet-control-attribution a{color:#1f4d7a}
@@ -867,7 +867,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
  <div class="pl"><span class="poi R">🍴</span>Restaurant / bar</div>
  <div class="pl"><span class="poi W">WC</span>Toilettes</div>
  <div class="pl"><span class="poi I">i</span>Office de tourisme</div>
- <div style="color:var(--mut);font-size:12px;display:block;margin-top:6px">Touche une piste, une remontée ou n'importe quel endroit de la carte pour savoir où c'est.<br>Pistes, remontées et repères : OpenStreetMap (remontées de Saint-François : IGN BD TOPO).<br>Touche une remontée pour voir ses horaires habituels (relevés chaque semaine).<br>La carte ne dit pas si une piste ou une remontée est ouverte aujourd'hui : ouverture du jour sur le site officiel de la station (bouton « Pistes ouvertes &amp; horaires »).<br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
+ <div style="color:var(--mut);font-size:12px;display:block;margin-top:6px">Touche une piste, une remontée ou n'importe quel endroit de la carte pour savoir où c'est.<br>Pistes, remontées et repères : OpenStreetMap (remontées de Saint-François : IGN BD TOPO).<br>Touche une remontée pour voir ses horaires habituels (relevés chaque semaine). Pour un restaurant, une pharmacie ou l'office de tourisme, les horaires s'affichent quand ils sont publiés sur OpenStreetMap.<br>La carte ne dit pas si une piste ou une remontée est ouverte aujourd'hui : ouverture du jour sur le site officiel de la station (bouton « Pistes ouvertes &amp; horaires »).<br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
  <button id="offl" type="button">⬇ Garder cette station hors réseau</button>
 </div>
 <button id="locate" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg><span>Me localiser</span></button>
@@ -955,6 +955,13 @@ const GL={big:L.layerGroup(),med:L.layerGroup(),small:L.layerGroup()},pLbl=L.lay
 let D={pistes:[],lifts:[],villages:[],secours:[],ouverture:[],box:null,alt:false};
 let MX=78200;const MZ=111320;
 const poiTxt={D:"Défibrillateur",M:"Médecin",P:"Pharmacie",I:"Office de tourisme",R:"Restaurant / bar",E:"École de ski",W:"Toilettes"};
+// horaires d'ouverture OpenStreetMap (« Mo-Sa 09:00-19:00; Su off ») en français court
+function ohFr(s){s=String(s||"").trim();if(s=="24/7")return "24 h/24, 7 j/7";
+ const J={Mo:"lun",Tu:"mar",We:"mer",Th:"jeu",Fr:"ven",Sa:"sam",Su:"dim",PH:"jours fériés",SH:"vacances scolaires"},
+  Mo={Jan:"janv.",Feb:"févr.",Mar:"mars",Apr:"avr.",May:"mai",Jun:"juin",Jul:"juil.",Aug:"août",Sep:"sept.",Oct:"oct.",Nov:"nov.",Dec:"déc."};
+ return s.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)\b/g,x=>J[x]).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,x=>Mo[x])
+  .replace(/\b(off|closed)\b/gi,"fermé").replace(/\bopen\b/gi,"ouvert").replace(/(\d)\s*-\s*(\d)/g,"$1–$2").replace(/(\d{1,2}):(\d\d)/g,(x,a,b)=>(+a)+"h"+(b=="00"?"":b))
+  .replace(/:\s*/g," : ").replace(/([a-zé.])-([a-zé])/g,"$1–$2").replace(/\s*;\s*/g," · ").replace(/,(?=\S)/g,", ").replace(/"/g,"")}
 function plen(p){let d=0;for(let i=1;i<p.length;i++)d+=Math.hypot((p[i][0]-p[i-1][0])*MZ,(p[i][1]-p[i-1][1])*MX);return d}
 function nearestV(ll){if(!ll)return "";let b=null,bd=4000;D.villages.forEach(v=>{const d=Math.hypot((v.ll[0]-ll[0])*MZ,(v.ll[1]-ll[1])*MX);if(d<bd){bd=d;b=v.n}});return b||""}
 const STN={ouvert:["Ouverte","#16a34a"],ferme:["Fermée","#8a94a0"],hors_periode:["Hors période","#8a94a0"],prevu:["Ouverture prévue","#f2a93a"],retarde:["Ouverture retardée","#f2a93a"]};
@@ -984,13 +991,14 @@ function render(m){
   const short=(l.n||"").replace(/^(Télésiège|Téléski|Télécabine|Téléphérique|Télémix|Tapis|Fil[- ]neige) (débrayable )?(de la |du |des |de l'|de |d')?/i,"");
   if(short)ln.bindTooltip(short,{permanent:true,direction:"center",className:"lbl-lift",opacity:1});
   l.a=l.pts[0];l.b=l.pts[l.pts.length-1]});
- m.poi.forEach(([k,n,a,b,ele])=>{const ll=[a,b];
+ m.poi.forEach(p=>{const [k,n,a,b,ele]=p,ll=[a,b];
   if(k=="V"){if(!n)return;const nl=n.toLowerCase(),main=m.alt||m.main.some(x=>nl.startsWith(x)||x.startsWith(nl));L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="${main?"lbl-v":"lbl-h"}">${esc(n)}</span>`,iconSize:[0,0]}),interactive:false}).addTo(main?GL.big:GL.med);return}
   if(k=="C"){if(n)L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="lbl-c">▲ ${esc(n)}${ele?"<br>"+esc(ele)+" m":""}</span>`,iconSize:[0,0]}),interactive:false}).addTo(GL.big);return}
   if(k=="K"){if(n)L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="lbl-k">▴ ${esc(n)}${ele?" "+esc(ele):""}</span>`,iconSize:[0,0]}),interactive:false}).addTo(GL.med);return}
   const sym={D:"♥",M:"⚕",P:"✚",I:"i",R:"🍴",E:"ESF",W:"WC"}[k];if(!sym)return;
-  const mk=L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="poi ${k}">${sym}</span>`,iconSize:[24,24],iconAnchor:[12,12]}),bubblingMouseEvents:false});
-  mk.bindPopup(()=>{const v=nearestV(ll);return `<b>${esc(n||poiTxt[k])}</b><br><small>${poiTxt[k]}${v?" · "+esc(v):""}${ele?" · "+esc(ele)+" m":""}</small>`});
+  const mk=L.marker(ll,{pane:"poi",icon:L.divIcon({className:"",html:`<span class="poi ${k}">${sym}</span>`,iconSize:[24,24],iconAnchor:[12,12]}),bubblingMouseEvents:false,
+   zIndexOffset:{D:500,M:400,P:400,I:300,E:200,R:100}[k]||0});  // pastilles collées : défibrillateur, santé, office de tourisme passent devant les WC
+  mk.bindPopup(()=>{const v=nearestV(ll);return `<b>${esc(n||poiTxt[k])}</b><br><small>${poiTxt[k]}${v?" · "+esc(v):""}${ele?" · "+esc(ele)+" m":""}</small>${p[5]?`<small class="oh">Horaires : ${esc(ohFr(p[5]))} · selon OpenStreetMap</small>`:""}`});
   mk.addTo("DMPI".includes(k)?GL.med:GL.small)});
  zoomLayers();
 }
@@ -1007,6 +1015,9 @@ function modelSfl(){
  const pistes=ST.P.split("\n").filter(Boolean).map(line=>{const [name,code,co]=line.split("|");const pts=[];let la=0,lo=0;co.split(";").forEach((q,i)=>{const [a,b]=q.split(",").map(Number);if(i==0){la=454000+a;lo=63000+b}else{la+=a;lo+=b}pts.push([la/1e4,lo/1e4])});return {name,diff:DC[code[0]],area:code.includes("A"),pts}});
  const lifts=ST.LF.map(([n,ty,a1,o1,z1,a2,o2,z2,sec])=>({n,ty,pts:[[a1,o1],[a2,o2]],z1,z2,sec}));
  const poi=ST.POI.split("\n").filter(Boolean).map(line=>{const [k,n,a,b,ele]=line.split("|");return [k,n,(454000+ +a)/1e4,(63000+ +b)/1e4,ele||""]});
+ // horaires des commerces : repris du fichier OpenStreetMap de la station (même type, même nom ou même endroit)
+ fetch("data/stations/sfl.json").then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.poi)return;const nk=s=>String(s||"").toLowerCase().replace(/[^a-z0-9à-ÿ]/g,"");
+  j.poi.forEach(q=>{if(!q[5])return;let best=null,bd=1e9;poi.forEach(p=>{if(p[0]!=q[0]||p[5])return;const d=Math.hypot((p[2]-q[2])*111320,(p[3]-q[3])*78200),same=nk(p[1])&&nk(p[1])==nk(q[1]);if((same&&d<400||d<40)&&d<bd){bd=d;best=p}});if(best)best[5]=q[5]})}).catch(()=>{});
  (ST.PK||[]).forEach(([n,ty,a,b])=>{if(ty!="C")poi.push(["K",n,a,b,""])});
  return {pistes,lifts,poi,villages:[],alt:true,
   secours:[["Saint-François-Longchamp","+33479591038","04 79 59 10 38"],["Valmorel","+33479098026","04 79 09 80 26"]],
@@ -1084,7 +1095,7 @@ function onPos(p,quiet){last=p;const ll=[p.coords.latitude,p.coords.longitude],a
  else{me.setLatLng(ll);acc.setLatLng(ll).setRadius(a)}
  const inBox=!!D.box&&D.box.pad(0.1).contains(ll);
  if(!quiet&&firstFix){firstFix=false;if(!inBox){const sid=STS.find(s=>s.id!=cur&&boxOf(s.id)&&boxOf(s.id).contains(ll));if(sid){toast("Tu es à <b>"+esc(sid.nom)+"</b> : je t'y emmène.",3500);zoomNext=false;loadStation(sid.id,{then:()=>map.setView(ll,16)});return}}}
- if(zoomNext&&!quiet){zoomNext=false;if(inBox)map.flyTo(ll,17,{duration:.8});else toast("Tu es en dehors de la carte de <b>"+esc(SBY[cur].court)+"</b>. Tes coordonnées GPS sont affichées en bas.",5000)}
+ if(zoomNext&&!quiet&&SBY[cur]){zoomNext=false;if(inBox)map.flyTo(ll,17,{duration:.8});else toast("Tu es en dehors de la carte de <b>"+esc(SBY[cur].court)+"</b>. Tes coordonnées GPS sont affichées en bas.",5000)}
  else if(follow&&!quiet&&inBox)map.setView(ll,Math.max(map.getZoom(),15),{animate:true});
  const n=nearest(ll);$("#where").innerHTML=`<span class="gps">GPS <b>${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}</b> <span style="color:var(--mut)">±${Math.round(a)} m · copier</span></span>`+(n.inside?nearTxt(n):"Tu es hors du domaine skiable affiché.");
  if($("#sheet").classList.contains("on"))fillSheet()}

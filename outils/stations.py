@@ -99,7 +99,10 @@ def traiter(cfg, prefere):
             g = [x for x in el.get("geometry", []) if x]
             if not g: continue
             pla, plo = sum(x["lat"] for x in g) / len(g), sum(x["lon"] for x in g) / len(g)
-        POI.append([k, nom(tg.get("name")), rd(pla), rd(plo), tg.get("ele", "")])
+        row = [k, nom(tg.get("name")), rd(pla), rd(plo), tg.get("ele", "")]
+        oh = (tg.get("opening_hours") or "").strip()
+        if oh and k in "MPREI": row.append(oh[:200])   # horaires publiés sur OSM : affichés seulement s'ils existent
+        POI.append(row)
     if "bbox" in cfg:
         bbox = cfg["bbox"]; centre = [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2]
     else:
