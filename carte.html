@@ -402,7 +402,7 @@ function buildLifts(){if(liftGroup){SCN.remove(liftGroup);liftGroup.traverse(o=>
 // ---------- pistes (OpenStreetMap), chargées à la demande depuis les fichiers des stations
 const PST={sfl:["sfl"],ed:["flumet","ndb","praz","manigod"],lb:["bresse","schlucht"]};
 const PCOL={novice:0x16a34a,easy:0x1d6fe0,intermediate:0xe0262f,advanced:0x161616,expert:0x161616,extreme:0x161616,freeride:0xf08a24};
-let pisteGroup=null,showPistes=false;   // masquées par défaut en 3D, à remettre dans Optionsconst pisteData={};
+let pisteGroup=null,showPistes=false;/* masquées par défaut, à remettre dans Options */const pisteData={};
 function loadPistes(d){if(pisteData[d])return Promise.resolve(pisteData[d]);
  return Promise.all((PST[d]||[]).map(id=>fetch("data/stations/"+id+".json").then(r=>r.ok?r.json():null).catch(()=>null))).then(js=>{const seen=new Set(),out=[];
   js.forEach(j=>{if(!j)return;j.pistes.forEach(([n,df,ar,pts])=>{if(ar||pts.length<2)return;const k=pts[0].join()+"|"+pts[pts.length-1].join()+"|"+pts.length;if(seen.has(k))return;seen.add(k);out.push([df,pts])})});
