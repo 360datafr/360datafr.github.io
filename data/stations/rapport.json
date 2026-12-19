@@ -280,7 +280,7 @@
   "pistes": 533,
   "nommees": 135,
   "remontees": 68,
-  "reperes": 196,
+  "reperes": 197,
   "bbox": [
    46.1541,
    6.7082,
@@ -397,24 +397,7 @@
   ]
  },
  "samoens": {
-  "pistes": 290,
-  "nommees": 78,
-  "remontees": 41,
-  "reperes": 177,
-  "bbox": [
-   46.0142,
-   6.6467,
-   46.0885,
-   6.7689
-  ],
-  "exemples": [
-   "Accueil Débutants",
-   "Babuches",
-   "Bergin",
-   "Biollaires",
-   "Cascades",
-   "Chariande 2"
-  ]
+  "erreur": "Overpass : HTTP Error 504: Gateway Time-out"
  },
  "laclusaz": {
   "pistes": 171,
@@ -557,10 +540,10 @@
   ]
  },
  "courchevel": {
-  "pistes": 781,
-  "nommees": 181,
-  "remontees": 98,
-  "reperes": 209,
+  "pistes": 784,
+  "nommees": 182,
+  "remontees": 99,
+  "reperes": 211,
   "bbox": [
    45.3645,
    6.5521,
@@ -577,10 +560,10 @@
   ]
  },
  "meribel": {
-  "pistes": 784,
-  "nommees": 182,
+  "pistes": 787,
+  "nommees": 183,
   "remontees": 86,
-  "reperes": 183,
+  "reperes": 184,
   "bbox": [
    45.3297,
    6.4983,
@@ -697,24 +680,7 @@
   ]
  },
  "valmeinier": {
-  "pistes": 292,
-  "nommees": 74,
-  "remontees": 30,
-  "reperes": 59,
-  "bbox": [
-   45.1434,
-   6.4298,
-   45.1953,
-   6.5306
-  ],
-  "exemples": [
-   "Arméra",
-   "Brive 2",
-   "Casses",
-   "Château Ripaille",
-   "Cornafond",
-   "Crête"
-  ]
+  "erreur": "Overpass : HTTP Error 502: Bad Gateway"
  },
  "sybelles": {
   "pistes": 285,
@@ -880,7 +846,7 @@
   "pistes": 342,
   "nommees": 80,
   "remontees": 36,
-  "reperes": 162,
+  "reperes": 163,
   "bbox": [
    44.9801,
    6.0977,
@@ -1137,24 +1103,7 @@
   ]
  },
  "valdallos": {
-  "pistes": 223,
-  "nommees": 110,
-  "remontees": 23,
-  "reperes": 56,
-  "bbox": [
-   44.2157,
-   6.5277,
-   44.3244,
-   6.6288
-  ],
-  "exemples": [
-   "Autapie 1",
-   "Autapie 2",
-   "Chauvets 1 (VALD)",
-   "Chauvets 2 (VALD)",
-   "Clos Bertrand",
-   "Font Frede"
-  ]
+  "erreur": "Overpass : HTTP Error 502: Bad Gateway"
  },
  "isola": {
   "pistes": 64,
@@ -1197,23 +1146,6 @@
   ]
  },
  "valberg": {
-  "pistes": 119,
-  "nommees": 59,
-  "remontees": 25,
-  "reperes": 48,
-  "bbox": [
-   44.0445,
-   6.9133,
-   44.1006,
-   6.9927
-  ],
-  "exemples": [
-   "Barzès",
-   "Bellecombe",
-   "Bosquet",
-   "Cinivières 1",
-   "Cinivières 2",
-   "Clot de Maty"
-  ]
+  "erreur": "Overpass : HTTP Error 504: Gateway Time-out"
  }
 }
