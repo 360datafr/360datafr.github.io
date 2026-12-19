@@ -93,3 +93,7 @@ section{border-top-color:transparent}
 /* bouton langue FR/EN */
 .lg{flex:none;height:38px;min-width:38px;padding:0 10px;border-radius:19px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-size:13px;font-weight:800;letter-spacing:.5px;cursor:pointer;margin-left:4px}
 .lg:hover{border-color:var(--hover)}
+/* lien « déclarer une avalanche » sous les dernières avalanches */
+.decl{display:inline-flex;flex-wrap:wrap;gap:4px 6px;margin-top:14px;padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;font-size:15px}
+.decl span{color:var(--acc);font-weight:700}
+.decl:hover{border-color:var(--hover)}

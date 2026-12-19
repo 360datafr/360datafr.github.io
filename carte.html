@@ -128,7 +128,7 @@ a{color:var(--acc)}
 #recent{display:none;align-items:center;gap:7px;font-size:12px;padding:5px 11px 5px 9px;border-radius:16px;background:#2a1620e6;border:1px solid #7a2f46;color:#ffd3de}
 #recent i{width:8px;height:8px;border-radius:50%;background:#ff3b6b;flex:none;animation:pp 1.6s infinite}
 @keyframes pp{0%{box-shadow:0 0 0 0 #ff3b6bcc}100%{box-shadow:0 0 0 9px #ff3b6b00}}
-#tSpot{border-color:#ff6a2b;color:var(--acci);font-weight:700}
+#tSpot{border-color:#ff6a2b;color:var(--acci);font-weight:700}#tDecl{display:block;text-decoration:none;font-size:12px;font-weight:700;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--glass);color:var(--tx);white-space:nowrap}#tDecl:hover{border-color:#ff6a2b}
 #tSpot.on{background:#ff6a2b;color:#1a0a00}
 #tOpt{display:none}
 .view-spot canvas{cursor:crosshair}
@@ -189,6 +189,7 @@ a{color:var(--acc)}
   <div id="hint"></div>
   <div id="tools">
    <button id="tSpot" title="Touche le relief pour analyser un point">Mon spot</button>
+   <a id="tDecl" href="https://www.data-avalanche.org/ReportAnAvalanche" target="_blank" rel="noopener" title="Tu as vu une avalanche ? Déclare-la sur data-avalanche.org">＋ Déclarer une avalanche</a>
    <button id="tOpt" aria-expanded="false">Options</button>
    <button id="tShade" class="on opt" title="Couleurs de pente">Pentes</button>
    <button id="tEx" class="opt" title="Exagération du relief">Relief ×1.5</button>
@@ -546,7 +547,7 @@ function renderStats(){
  const ct=cnt(L,a=>a.c);if(ct.length)h+=`<div class="card"><h3>Type de départ</h3>${bars(ct.slice(0,6))}<div class="note">Renseigné pour ${ct.reduce((s,x)=>s+x[1],0)} / ${n}.</div></div>`;
  const tt=cnt(L,a=>a.t);if(tt.length)h+=`<div class="card"><h3>Neige (écoulement)</h3>${bars(tt)}</div>`;
  const sz=L.filter(a=>a.sz);h+=`<div class="card"><h3>Taille</h3>${sz.length?bars([1,2,3,4,5].map(s=>["Taille "+s,sz.filter(a=>a.sz==s).length]).filter(x=>x[1])):""}<div class="note">Taille indiquée seulement quand elle figure dans la description (${sz.length} / ${n}). Pas d'estimation.</div></div>`;
- h+=`<div class="card"><h3>Sources</h3><div class="note" style="margin:0">Observations : <a href="https://www.data-avalanche.org" target="_blank" rel="noopener">data-avalanche.org</a> (déclarations de pisteurs, PGHM, guides, pratiquants). Positions et attributs tels que déclarés. Pentes : IGN RGE ALTI via la Géoplateforme. Risque officiel : bulletins Météo-France (archives ouvertes), massif selon les contours Météo-France. Remontées et toponymes : IGN BD TOPO. Relief 3D : ${G.src}. Données vérifiées le ${DATA.U||"17/12/2026"}.<br>Pour les zones d'avalanche connues depuis des décennies : <a href="https://map.avalanches.fr/?nom=clpa" target="_blank" rel="noopener">carte CLPA officielle (INRAE) ↗</a>, non reprise ici.</div></div>`;
+ h+=`<div class="card"><h3>Sources</h3><div class="note" style="margin:0">Observations : <a href="https://www.data-avalanche.org" target="_blank" rel="noopener">data-avalanche.org</a> (déclarations de pisteurs, PGHM, guides, pratiquants). Tu as vu une avalanche ? <a href="https://www.data-avalanche.org/ReportAnAvalanche" target="_blank" rel="noopener">Déclare-la ici ↗</a>. Positions et attributs tels que déclarés. Pentes : IGN RGE ALTI via la Géoplateforme. Risque officiel : bulletins Météo-France (archives ouvertes), massif selon les contours Météo-France. Remontées et toponymes : IGN BD TOPO. Relief 3D : ${G.src}. Données vérifiées le ${DATA.U||"17/12/2026"}.<br>Pour les zones d'avalanche connues depuis des décennies : <a href="https://map.avalanches.fr/?nom=clpa" target="_blank" rel="noopener">carte CLPA officielle (INRAE) ↗</a>, non reprise ici.</div></div>`;
  $("#pc").innerHTML=h;
  $("#pc").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{roseMode=b.dataset.rm;renderStats()});
 }
