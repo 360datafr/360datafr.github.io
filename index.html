@@ -247,7 +247,7 @@ const draw=()=>{const nm=S.find(x=>x[0]==sel)[1];const gm=document.getElementByI
  const fc=document.getElementById("fc"),dl=pv&&pv.daily;
  if(dl&&dl.time&&dl.time.length){const T=x=>Math.round(x)+"°";
   const kind=(c,sn)=>sn>=0.5||(c>=71&&c<=77)||c==85||c==86?"snow":c<=1?"sun":c<=3||(c>=45&&c<=48)?"cloud":"rain";
-  const word=(c,sn)=>sn>=10?"Poudreuse !":sn>=2?"Ça tombe !":sn>=0.5?"Quelques flocons":c==0?"Grand beau":c<=2?"Belles éclaircies":c==3?"Ciel gris":c<=48?"Brouillard":c>=95?"Orage":c>=71&&c<=86&&c!=80&&c!=81&&c!=82?"Quelques flocons":"Pluie";
+  const word=(c,sn)=>sn>=0.5||(c>=71&&c<=77)||c==85||c==86?(sn<2?"Neige faible":c==85||c==86?"Averses de neige":"Neige"):c==0?"Ensoleillé":c<=2?"Éclaircies":c==3?"Couvert":c<=48?"Brouillard":c<=57?"Bruine":c<=67?"Pluie":c<=82?"Averses":"Orage";
   const day=(t,i)=>i==0?"Aujourd'hui":i==1?"Demain":new Date(t+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long"});
   const al=pv.altitude||(sel=="sfl"?2000:0),alt=al?" · vers "+Math.round(al/50)*50+" m":"";
   fc.innerHTML=`<div class="fch"><b>Les 3 prochains jours</b><small>Météo-France${alt}</small></div><div class="fcg">`+dl.time.slice(0,3).map((t,i)=>{const c=dl.weather_code[i],sn=dl.snowfall_sum?dl.snowfall_sum[i]||0:0,g=dl.wind_gusts_10m_max?dl.wind_gusts_10m_max[i]||0:0;
