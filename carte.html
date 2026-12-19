@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://360data.goatcounter.com; font-src 'self'; connect-src 'self' https://360data.goatcounter.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){if(self===top)return;var a=location.ancestorOrigins,o=a&&a.length?a[a.length-1]:"";if(/^https:\/\/([\w-]+\.)*360data\.fr$/.test(o))return;document.documentElement.style.display="none";addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<p style="font:16px system-ui,sans-serif;padding:24px">Ce contenu est publié sur <a href="https://360data.fr/" target="_blank" rel="noopener">360data.fr</a>.</p>';document.documentElement.style.display=""})})()</script>
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -653,6 +653,7 @@ if(deepId){const a=A.find(x=>String(x.id)==deepId&&x.k==dom);if(a)setTimeout(()=
 window.__app={select,A,pins,terr,showSpot,setDom:d=>{dom=d;$("#dom").value=d;resetF();buildDomain()}};
 })();
 </script>
+<script data-goatcounter="https://360data.goatcounter.com/count" async src="vendor/goatcounter.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>

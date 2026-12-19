@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://data.geopf.fr; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://data.geopf.fr https://360data.goatcounter.com; font-src 'self'; connect-src 'self' https://360data.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon-64.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="360 data"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1024,6 +1024,8 @@ const cache={};
 // ---------- ma station : s'ouvre directement au lancement
 let FAV=null;try{FAV=localStorage.getItem("st-fav");if(!SBY[FAV])FAV=null}catch(e){}
 function favUi(){const on=!!cur&&FAV==cur,b=$("#fav");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Ne plus en faire ma station":"Faire de "+SBY[cur].court+" ma station");b.title=on?"Ma station":"En faire ma station"}
+// mesure d'audience anonyme (GoatCounter, sans cookie) : une visite par station ouverte, jamais la position
+const gcSeen={};function gcCount(id,n){if(gcSeen[id])return;n=n||0;const g=window.goatcounter;if(g&&g.count){gcSeen[id]=1;g.count({path:"/station.html#"+id,title:SBY[id].nom});return}if(n<15)setTimeout(()=>gcCount(id,n+1),700)}
 function loadStation(id,opt){if(!SBY[id])id="sfl";opt=opt||{};const s=SBY[id];
  const go=m=>{cur=id;render(m);
   map.setMaxBounds(null);if(!opt.keepView)map.fitBounds(m.alt?m.box:liftBox(m),{animate:false});const te=$("#toast");if(/Chargement/.test(te.textContent))te.style.display="none";map.setMaxBounds(m.max);zoomLayers();
@@ -1033,7 +1035,7 @@ function loadStation(id,opt){if(!SBY[id])id="sfl";opt=opt||{};const s=SBY[id];
   const o=m.ouverture[0];$("#open").href=o?o[1]:"#";$("#open").style.display=o?"":"none";
   const fo=SBY[id]&&SBY[id].fo;$("#buy").href=fo||"#";$("#buy").style.display=fo?"":"none";$("#buy").title=fo?"Site officiel : "+new URL(fo).hostname:"";
   try{localStorage.setItem("st-id",id)}catch(e){}
-  favUi();
+  favUi();gcCount(id);
   if(!$("#offl").disabled)$("#offl").textContent="⬇ Garder "+s.court+" hors réseau";
   if(location.hash.slice(1)!=id)history.replaceState(null,"","#"+id);
   wxFor(id);pickList();applyOuv();
@@ -1240,6 +1242,7 @@ window.__st={ouvStats:()=>({p:D.pistes.filter(x=>x.st).length,pf:D.pistes.filter
 document.querySelector(".tt").onclick=()=>{const r=document.documentElement,c=r.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),n=c=="light"?"dark":"light";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
 })();
 </script>
+<script data-goatcounter="https://360data.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="vendor/goatcounter.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>

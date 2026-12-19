@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://360data.goatcounter.com; font-src 'self'; connect-src 'self' https://360data.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon-64.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="360 data"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0f1419">
@@ -31,7 +31,7 @@ dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:10px 24p
 <section><div class="wrap leg">
 <h1>Confidentialité</h1>
 <p class="small">Dernière mise à jour : 19 décembre 2026.</p>
-<p><b>En bref :</b> 360 data ne demande ni compte, ni e-mail. Il n'utilise ni cookie, ni mesure d'audience, ni publicité. Ta position reste sur ton téléphone. Le site ne détient aucune donnée personnelle sur toi.</p>
+<p><b>En bref :</b> 360 data ne demande ni compte, ni e-mail. Il n'utilise ni cookie, ni publicité. Il compte les visites de façon anonyme, sans cookie, et tu peux le refuser en un clic (voir « Mesure d'audience »). Ta position reste sur ton téléphone. Le site ne détient aucune donnée qui permette de t'identifier.</p>
 
 <h2>Responsable</h2>
 <p>L'éditeur du site, un particulier (voir les <a href="mentions-legales.html">mentions légales</a>).</p>
@@ -41,7 +41,8 @@ dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:10px 24p
 <ul>
  <li>le thème clair ou sombre choisi ;</li>
  <li>la dernière station ouverte, ta station marquée d'une étoile (★ Ma station) et le fond de carte choisi ;</li>
- <li>le fait d'avoir fermé le message « Installer l'appli ».</li>
+ <li>le fait d'avoir fermé le message « Installer l'appli » ;</li>
+ <li>si tu l'as choisi, le refus de la mesure d'audience.</li>
 </ul>
 <p>Pour fonctionner sans réseau, le site garde aussi une copie des pages, des données et des fonds de carte consultés. Ces éléments servent uniquement au fonctionnement que tu demandes. Ils sont donc dispensés de consentement (article 82 de la loi Informatique et Libertés, lignes directrices de la CNIL). Tu peux tout effacer dans les réglages de ton navigateur (données du site 360data.fr).</p>
 
@@ -53,15 +54,24 @@ dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:10px 24p
 <p>Comme pour tout site, l'hébergeur reçoit l'adresse IP et les informations techniques du navigateur pour envoyer les pages. Ici, c'est GitHub, Inc. (États-Unis), qui peut garder des journaux techniques pour la sécurité du service (<a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité de GitHub</a>). GitHub déclare encadrer les transferts hors de l'Union européenne (cadre de protection des données UE–États-Unis et clauses contractuelles types). 360 data n'a pas accès à ces journaux.</p>
 <p>Sur la carte Station, les fonds Plan et Photo sont chargés depuis la Géoplateforme de l'IGN (France), qui reçoit ton adresse IP et la zone de carte affichée.</p>
 
+<h2>Mesure d'audience</h2>
+<p>Pour savoir combien de personnes utilisent 360 data et quelles pages et stations sont consultées, le site utilise <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, un outil de statistiques sans cookie. À chaque page ouverte, il reçoit : l'adresse de la page (et le nom de la station consultée, jamais ta position), le site d'où tu arrives, la taille de l'écran, le navigateur, le système et la langue. Ton adresse IP n'est jamais enregistrée : elle sert seulement, sur le moment, à déduire le pays et à ne pas compter deux fois la même visite (pendant 8 heures au plus). Rien n'est enregistré sur ton appareil.</p>
+<p>Les résultats sont uniquement des totaux : ni l'éditeur ni GoatCounter ne peuvent savoir ce que toi tu as consulté. Les données sont hébergées dans l'Union européenne (Hetzner, en Finlande et en Allemagne). Cette mesure est faite pour entrer dans le cadre des mesures d'audience dispensées de consentement (article 82 de la loi Informatique et Libertés, lignes directrices de la CNIL) : statistiques anonymes, aucun cookie, aucun suivi d'un site à l'autre. Tu peux quand même la refuser sur cet appareil :</p>
+<p><button id="gcOpt" type="button" style="font:inherit;font-weight:700;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer">Ne pas compter mes visites</button> <span id="gcSt" style="color:var(--mut);font-size:14px;margin-left:6px"></span></p>
+
 <h2>Tes droits</h2>
-<p>Le RGPD te donne un droit d'accès, de rectification, d'effacement, d'opposition et de limitation. 360 data ne conserve aucune donnée te concernant : il n'y a rien à consulter, corriger ou effacer chez nous. Les réglages enregistrés sur ton appareil s'effacent en vidant les données du site dans ton navigateur. Tu peux aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.</p>
+<p>Le RGPD te donne un droit d'accès, de rectification, d'effacement, d'opposition et de limitation. 360 data ne conserve aucune donnée qui permette de t'identifier : il n'y a rien à consulter, corriger ou effacer chez nous. Les réglages enregistrés sur ton appareil s'effacent en vidant les données du site dans ton navigateur. Tu peux aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.</p>
 
 <h2>Changements</h2>
 <p>Si le site ajoute un jour une fonction qui envoie des données (par exemple le partage de position en direct avec les secours), cette page sera mise à jour <b>avant</b> sa mise en service, et ton accord sera demandé.</p>
 </div></section>
 <footer><div class="wrap">360 data · projet indépendant, sans lien avec un exploitant de domaine skiable. · © 2026 360 data, tous droits réservés · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div></footer>
 <nav class="tabbar" aria-label="Navigation"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Accueil</a><a href="carte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 7-13 4 6 3-4 6 11z"/><path d="m7.5 10 1.5 1 1.5-1"/></svg>Avalanches</a><a class="map" href="station.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><em>Stations</em></a><a href="comprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Comprendre</a><a href="chiffres.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>Chiffres</a></nav>
+<script>(function(){const b=document.getElementById("gcOpt"),s=document.getElementById("gcSt");if(!b)return;const off=()=>{try{return localStorage.getItem("skipgc")=="t"}catch(e){return false}};
+ const ui=()=>{b.textContent=off()?"Compter à nouveau mes visites":"Ne pas compter mes visites";s.textContent=off()?"Tes visites ne sont pas comptées sur cet appareil.":"Tes visites sont comptées, de façon anonyme."};
+ b.onclick=()=>{try{off()?localStorage.removeItem("skipgc"):localStorage.setItem("skipgc","t")}catch(e){}ui()};ui()})();</script>
 <script>document.querySelectorAll(".tt").forEach(b=>b.onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),n=cur=="light"?"dark":"light";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}})</script>
+<script data-goatcounter="https://360data.goatcounter.com/count" async src="vendor/goatcounter.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>

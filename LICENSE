@@ -17,6 +17,8 @@ Composants et données de tiers, chacun sous sa propre licence :
   © 2010-2023 Vladimir Agafonkin, © 2010-2011 CloudMade
 - vendor/three.min.js, vendor/OrbitControls.js : three.js, licence MIT,
   © 2010-2021 three.js authors
+- vendor/goatcounter.js : script de comptage GoatCounter (count.js),
+  licence ISC, © Martin Tournoij, https://www.goatcounter.com
 - fonts/overpass-* : police Overpass, SIL Open Font License 1.1 (fonts/OFL.txt)
 - data/stations/*.json : dérivé d'OpenStreetMap, © contributeurs OpenStreetMap,
   licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/)
