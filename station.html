@@ -861,8 +861,8 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
  <div><i style="background:#e0262f"></i>Rouge</div>
  <div><i style="background:#111"></i>Noire</div>
  <div><i style="background:repeating-linear-gradient(90deg,#f08a24 0 6px,transparent 6px 10px)"></i>Itinéraire / freeride</div>
- <div><i style="background:#2b2b2b;height:3px"></i>Télésiège, téléski, tapis</div>
- <div><i style="background:#ff6a2b;height:3px"></i>Télécabine, téléphérique</div>
+ <div><i style="height:9px;background:linear-gradient(#2b2b2b,#2b2b2b) center/100% 4px no-repeat,repeating-linear-gradient(90deg,#2b2b2b 0 2px,transparent 2px 10px)"></i>Télésiège, téléski, tapis</div>
+ <div><i style="height:9px;background:linear-gradient(#ff6a2b,#ff6a2b) center/100% 4px no-repeat,repeating-linear-gradient(90deg,#ff6a2b 0 2px,transparent 2px 10px)"></i>Télécabine, téléphérique</div>
  <div class="pl"><span class="poi M">⚕</span>Médecin / pharmacie</div>
  <div class="pl"><span class="poi R">🍴</span>Restaurant / bar</div>
  <div class="pl"><span class="poi W">WC</span>Toilettes</div>
@@ -976,17 +976,18 @@ function render(m){
  m.poi.forEach(([k,n,a,b])=>{if(k=="V"&&n)m.villages.push({n,ll:[a,b]})});
  m.pistes.forEach(p=>{if(p.pts.length<2)return;const c=COL[p.diff]||"#8a94a0",fr=p.diff=="freeride";p.c=c;let ly;
   if(p.area)ly=L.polygon(p.pts,{renderer:RND,color:c,weight:1,opacity:.55,fillColor:c,fillOpacity:.12,bubblingMouseEvents:false});
-  else{p.cas=L.polyline(p.pts,{renderer:RND,color:"#fff",weight:fr?4:6.5,opacity:.85,interactive:false}).addTo(SL);ly=L.polyline(p.pts,{renderer:RND,color:c,weight:fr?2.5:4,opacity:.95,dashArray:fr?"6 6":null,bubblingMouseEvents:false})}
+  else{p.cas=L.polyline(p.pts,{renderer:RND,color:"#fff",weight:fr?3.5:4.6,opacity:.8,interactive:false}).addTo(SL);ly=L.polyline(p.pts,{renderer:RND,color:c,weight:fr?2:2.6,opacity:.95,dashArray:fr?"6 6":null,bubblingMouseEvents:false})}
   p.ly=ly;p.fr=fr;ly.bindPopup(()=>pisteInfo(p));ly.addTo(SL)});
  // une étiquette par nom de piste, au milieu du plus long tronçon
  const best={};m.pistes.forEach(s=>{if(!s.name||s.area||s.pts.length<2)return;const l=plen(s.pts);if(!best[s.name]||l>best[s.name].l)best[s.name]={s,l}});
  Object.values(best).forEach(({s,l})=>{if(l<150)return;let acc=0,half=l/2,pt=s.pts[0];for(let i=1;i<s.pts.length;i++){const d=Math.hypot((s.pts[i][0]-s.pts[i-1][0])*MZ,(s.pts[i][1]-s.pts[i-1][1])*MX);if(acc+d>=half){pt=s.pts[i];break}acc+=d}
   L.marker(pt,{icon:L.divIcon({className:"",html:`<span class="lbl-piste" style="--pc:${s.c}">${esc(s.name)}</span>`,iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(pLbl)});
  m.lifts.forEach(l=>{const t=LT[l.ty]||["Remontée",0],c=t[1]?"#ff6a2b":"#2b2b2b";
-  l.cas=L.polyline(l.pts,{pane:"lifts",color:"#fff",weight:5,opacity:.8,interactive:false}).addTo(SL);
-  const ln=L.polyline(l.pts,{pane:"lifts",color:c,weight:2.6,bubblingMouseEvents:false}).addTo(SL);l.ln=ln;l.c=c;
+  l.cas=L.polyline(l.pts,{pane:"lifts",color:"#fff",weight:7,opacity:.9,interactive:false}).addTo(SL);
+  l.py=L.polyline(l.pts,{pane:"lifts",color:c,weight:11,lineCap:"butt",dashArray:"2 22",dashOffset:"10",opacity:.95,interactive:false}).addTo(SL);   // pylônes
+  const ln=L.polyline(l.pts,{pane:"lifts",color:c,weight:3.6,bubblingMouseEvents:false}).addTo(SL);l.ln=ln;l.c=c;
   const up=l.z1!=null?l.z2>l.z1:true,top=up?l.pts[l.pts.length-1]:l.pts[0];
-  L.circleMarker(top,{pane:"lifts",radius:3.5,color:"#fff",weight:1.5,fillColor:c,fillOpacity:1,interactive:false}).addTo(SL);
+  [l.pts[0],l.pts[l.pts.length-1]].forEach(g=>L.circleMarker(g,{pane:"lifts",radius:g==top?4.5:3.5,color:"#fff",weight:1.8,fillColor:c,fillOpacity:1,interactive:false}).addTo(SL));
   const alt=l.z1!=null?` · ${Math.min(l.z1,l.z2)} → ${Math.max(l.z1,l.z2)} m`:"";
   ln.bindPopup(()=>`<b>${esc(l.n||t[0])}</b><br><small>${t[0]}${alt}${l.sec?" · "+(l.sec=="sfl"?"Saint-François":"Valmorel"):""}</small>${stLine(l)}`);
   const short=(l.n||"").replace(/^(Télésiège|Téléski|Télécabine|Téléphérique|Télémix|Tapis|Fil[- ]neige) (débrayable )?(de la |du |des |de l'|de |d')?/i,"");
@@ -1209,8 +1210,8 @@ function applyOuv(){if(!D.box)return;D.pistes.forEach(p=>{p.st=null;p.hr="";p.jo
   D.ouv={o,fresh:isToday(o.maj),sur:!(t.zone||(t.officiel&&k&&(k.L_ouvert+k.P_ouvert)<(t.L_ouvert+t.P_ouvert)))}}
  styleOuv();ouvPill()}
 function styleOuv(){const on=grey&&D.ouv&&D.ouv.fresh&&D.ouv.sur,off=x=>on&&(x.st=="ferme"||x.st=="hors_periode")&&!x.jo;
- D.pistes.forEach(p=>{if(!p.ly||p.area)return;const f=off(p);p.ly.setStyle({color:f?"#8f99a3":p.c,opacity:f?.7:.95,dashArray:f?"1 7":(p.fr?"6 6":null),weight:f?3:(p.fr?2.5:4),lineCap:"round"});if(p.cas)p.cas.setStyle({opacity:f?.35:.85})});
- D.lifts.forEach(l=>{if(!l.ln)return;const f=off(l);l.ln.setStyle({color:f?"#8f99a3":l.c,dashArray:f?"2 6":null});if(l.cas)l.cas.setStyle({opacity:f?.35:.8})})}
+ D.pistes.forEach(p=>{if(!p.ly||p.area)return;const f=off(p);p.ly.setStyle({color:f?"#8f99a3":p.c,opacity:f?.7:.95,dashArray:f?"1 7":(p.fr?"6 6":null),weight:f?2.4:(p.fr?2:2.6),lineCap:"round"});if(p.cas)p.cas.setStyle({opacity:f?.35:.8})});
+ D.lifts.forEach(l=>{if(!l.ln)return;const f=off(l);l.ln.setStyle({color:f?"#8f99a3":l.c,dashArray:f?"2 6":null});if(l.cas)l.cas.setStyle({opacity:f?.35:.9});if(l.py)l.py.setStyle({color:f?"#8f99a3":l.c})})}
 function ouvPill(){const b=$("#ouv");if(!D.ouv||D.ouv.hor){b.classList.remove("on");return}const o=D.ouv.o,t=o.total,h=(/à (\d{1,2}:\d{2})/.exec(o.maj)||[])[1]||"";
  b.innerHTML=D.ouv.fresh?`<i class="dot"></i><span><b>${t.L_ouvert}/${t.L}</b> remontées · <b>${t.P_ouvert}/${t.P}</b> pistes ouvertes${t.zone?` <small>(${esc(t.zone)})</small>`:""}${h?` <small>· vérifié à ${h}</small>`:""}</span>${D.ouv.sur?`<small class="sw">${grey?"Fermées en gris":"Tout en couleur"}</small>`:""}`:`<i class="dot old"></i><span>Bulletin d'ouverture pas encore publié aujourd'hui</span>`;
  b.classList.add("on")}
