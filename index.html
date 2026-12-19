@@ -111,6 +111,12 @@
 .sc b{font-size:15px;line-height:1.2}
 .sc .mt{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut);white-space:nowrap}
 .rk{font-weight:800;color:#111;border-radius:6px;padding:0 6px;font-size:12px}
+.fd .fp{display:grid;gap:3px;margin:8px -2px 0;padding-top:7px;border-top:1px solid var(--line);font-size:10.5px;text-align:left}
+.fd .fp>span{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:2px}
+.fd .fp em{font-style:normal;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd .fp i{font-style:normal;font-size:11px;line-height:1}
+.fd .fp b{font-weight:700;color:var(--ink);min-width:21px;text-align:right}
+.fd .fp .past{opacity:.4}
 .fine{font-size:12.5px;color:var(--mut);margin:10px 2px 0}
 .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
 .acts a{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:16px;padding:14px 18px;min-height:72px}
@@ -253,9 +259,15 @@ const draw=()=>{const nm=S.find(x=>x[0]==sel)[1];const gm=document.getElementByI
   const kind=(c,sn)=>sn>=0.5||(c>=71&&c<=77)||c==85||c==86?"snow":c<=1?"sun":c<=3||(c>=45&&c<=48)?"cloud":"rain";
   const word=(c,sn)=>EN?(sn>=0.5||(c>=71&&c<=77)||c==85||c==86?(sn<2?"Light snow":c==85||c==86?"Snow showers":"Snow"):c==0?"Sunny":c<=2?"Sunny spells":c==3?"Cloudy":c<=48?"Fog":c<=57?"Drizzle":c<=67?"Rain":c<=82?"Showers":"Thunderstorm"):(sn>=0.5||(c>=71&&c<=77)||c==85||c==86?(sn<2?"Neige faible":c==85||c==86?"Averses de neige":"Neige"):c==0?"Ensoleillé":c<=2?"Éclaircies":c==3?"Couvert":c<=48?"Brouillard":c<=57?"Bruine":c<=67?"Pluie":c<=82?"Averses":"Orage");
   const day=(t,i)=>i==0?TR("Aujourd'hui","Today"):i==1?TR("Demain","Tomorrow"):new Date(t+"T12:00:00").toLocaleDateString(EN?"en-GB":"fr-FR",{weekday:"long"});
+  // matin, après-midi, nuit : une ligne sobre par période (les périodes déjà passées aujourd'hui sont estompées)
+  const PN=EN?["Morning","Afternoon","Night"]:["Matin","Après-midi","Nuit"],hr=new Date().getHours();
+  const per=i=>{const p=pv.periodes&&pv.periodes[i];if(!p||!p.some(Boolean))return "";
+   return `<span class="fp">`+p.map((x,k)=>x?`<span${i==0&&k<2&&hr>=(k?18:12)?' class="past"':""}><em>${PN[k]}</em><i aria-hidden="true">${k==2&&x[0]<=2?"🌙":WI(x[0])}</i><b>${T(x[1])}</b></span>`:"").join("")+`</span>`};
   const al=pv.altitude||(sel=="sfl"?2000:0),alt=al?TR(" · vers "," · around ")+Math.round(al/50)*50+" m":"";
   fc.innerHTML=`<div class="fch"><b>${TR("Les 3 prochains jours","Next 3 days")}</b><small>Météo-France${alt}</small></div><div class="fcg">`+dl.time.slice(0,3).map((t,i)=>{const c=dl.weather_code[i],sn=dl.snowfall_sum?dl.snowfall_sum[i]||0:0,g=dl.wind_gusts_10m_max?dl.wind_gusts_10m_max[i]||0:0;
-   return `<div class="fd ${kind(c,sn)}"><span class="dj">${E(day(t,i))}</span><span class="fi" aria-hidden="true">${WI(c)}</span><span class="fw">${word(c,sn)}</span><span class="ft"><b>${T(dl.temperature_2m_max[i])}</b> / ${T(dl.temperature_2m_min[i])}</span>${sn>=0.5?`<span class="fs">❄ ${Math.round(sn)} cm</span>`:g>=60?`<span class="fv">${TR("Vent fort","Strong wind")}</span>`:""}</div>`}).join("")+`</div>`;fc.hidden=false}
+   return `<div class="fd ${kind(c,sn)}"><span class="dj">${E(day(t,i))}</span><span class="fi" aria-hidden="true">${WI(c)}</span><span class="fw">${word(c,sn)}</span><span class="ft"><b>${T(dl.temperature_2m_max[i])}</b> / ${T(dl.temperature_2m_min[i])}</span>${sn>=0.5?`<span class="fs">❄ ${Math.round(sn)} cm</span>`:g>=60?`<span class="fv">${TR("Vent fort","Strong wind")}</span>`:""}${per(i)}</div>`}).join("")+`</div>`;fc.hidden=false;
+  // écran étroit : libellés courts si « Après-midi » ne tient pas
+  fc.querySelectorAll(".fp em").forEach(e=>{if(e.scrollWidth>e.clientWidth+1){const s={"Après-midi":"Ap.-midi","Morning":"AM","Afternoon":"PM"}[e.textContent];if(s)e.textContent=s}})}
  else{fc.hidden=true;fc.innerHTML=""}};
 draw();fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){MJ=j;draw()}}).catch(()=>{});
 }

@@ -125,15 +125,51 @@ if KEYS:
             obs.append({"station": nom, "alt": alt, "erreur": str(e)[:80]})
     out["observations"] = obs
 
+# --- Prévisions découpées en matin (6-12 h), après-midi (12-18 h) et nuit (18-6 h), à partir des prévisions horaires
+HORAIRE = "&hourly=weather_code,temperature_2m,snowfall&forecast_days=4"
+
+def code_periode(codes):
+    """Le temps qui résume une période : précipitations si au moins 2 heures, sinon le ciel le plus fréquent."""
+    pr = [c for c in codes if c >= 51]
+    if len(pr) >= 2:
+        neige = [c for c in pr if 71 <= c <= 77 or c in (85, 86)]
+        pr = neige if len(neige) >= 2 else pr
+        return max(set(pr), key=lambda c: (pr.count(c), c))
+    ciel = [c for c in codes if c < 51] or codes
+    return max(set(ciel), key=lambda c: (ciel.count(c), c))
+
+def decoupe(w):
+    """Garde 3 jours dans daily et ajoute periodes : [[matin, après-midi, nuit] par jour], chaque période [code, °C, neige cm]."""
+    d = w.get("daily") or {}
+    for k in list(d): d[k] = d[k][:3]
+    h = w.get("hourly") or {}; t = h.get("time") or []
+    if not t: return d, None
+    ix = {x: i for i, x in enumerate(t)}; out = []
+    from datetime import date, timedelta
+    for j in d.get("time", []):
+        jn = (date.fromisoformat(j) + timedelta(days=1)).isoformat()
+        tranches = [([f"{j}T{k:02d}:00" for k in range(6, 12)], "moy"), ([f"{j}T{k:02d}:00" for k in range(12, 18)], "max"),
+                    ([f"{j}T{k:02d}:00" for k in range(18, 24)] + [f"{jn}T{k:02d}:00" for k in range(0, 6)], "min")]
+        ligne = []
+        for heures, mode in tranches:
+            ii = [ix[x] for x in heures if x in ix and h["weather_code"][ix[x]] is not None and h["temperature_2m"][ix[x]] is not None]
+            if len(ii) < 3: ligne.append(None); continue
+            te = [h["temperature_2m"][i] for i in ii]
+            tt = sum(te) / len(te) if mode == "moy" else max(te) if mode == "max" else min(te)
+            ligne.append([code_periode([h["weather_code"][i] for i in ii]), round(tt), round(sum(h["snowfall"][i] or 0 for i in ii), 1)])
+        out.append(ligne)
+    return d, out
+
 # --- Prévisions Météo-France (AROME/ARPEGE) via Open-Meteo, 2000 m vers le col de la Madeleine (sans clé)
 try:
     u = ("https://api.open-meteo.com/v1/forecast?latitude=45.432&longitude=6.378&elevation=2000"
-         "&models=meteofrance_seamless&timezone=Europe%2FParis&forecast_days=3"
+         "&models=meteofrance_seamless&timezone=Europe%2FParis" + HORAIRE +
          "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
          "&daily=weather_code,temperature_2m_min,temperature_2m_max,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant")
     with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "360data.fr"}), timeout=40) as r:
         w = json.loads(r.read())
-    out["prevision"] = {"current": w.get("current"), "daily": w.get("daily")}
+    dl, pe = decoupe(w)
+    out["prevision"] = {"current": w.get("current"), "daily": dl, "periodes": pe}
 except Exception as e:
     out["erreurs"].append(f"prévisions : {e}")
 
@@ -188,11 +224,11 @@ for f in sorted(os.listdir("data/stations")) if os.path.isdir("data/stations") e
     st = json.load(open(f"data/stations/{f}")); sid = st["id"]; la, lo = st["centre"]; o = {"nom": st["nom"]}
     for essai in range(3):
       try:
-        u = (f"https://api.open-meteo.com/v1/forecast?latitude={la:.4f}&longitude={lo:.4f}&models=meteofrance_seamless&timezone=Europe%2FParis&forecast_days=3"
+        u = (f"https://api.open-meteo.com/v1/forecast?latitude={la:.4f}&longitude={lo:.4f}&models=meteofrance_seamless&timezone=Europe%2FParis" + HORAIRE +
              "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
              "&daily=weather_code,temperature_2m_min,temperature_2m_max,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant")
         with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "360data.fr"}), timeout=40) as r:
-            w = json.loads(r.read()); o["prevision"] = {"current": w.get("current"), "daily": w.get("daily"), "altitude": w.get("elevation")}
+            w = json.loads(r.read()); dl, pe = decoupe(w); o["prevision"] = {"current": w.get("current"), "daily": dl, "periodes": pe, "altitude": w.get("elevation")}
         o.pop("erreur_prevision", None); break
       except Exception as e:
         o["erreur_prevision"] = str(e)[:80]; time.sleep(4 * (essai + 1))
