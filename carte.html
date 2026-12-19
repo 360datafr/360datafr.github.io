@@ -5,9 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://360data.goatcounter.com; font-src 'self'; connect-src 'self' https://360data.goatcounter.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){if(self===top)return;var a=location.ancestorOrigins,o=a&&a.length?a[a.length-1]:"";if(/^https:\/\/([\w-]+\.)*360data\.fr$/.test(o))return;document.documentElement.style.display="none";addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<p style="font:16px system-ui,sans-serif;padding:24px">Ce contenu est publié sur <a href="https://360data.fr/" target="_blank" rel="noopener">360data.fr</a>.</p>';document.documentElement.style.display=""})})()</script>
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>var d=document.documentElement;d.dataset.theme="light";try{if(localStorage.getItem("theme2")=="dark")d.dataset.theme="dark"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon-64.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="360 data"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0f1419">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon-64.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="360 data"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#f2f6f9">
 <title>Carte 3D – 360 data</title>
 <meta name="description" content="Les avalanches déclarées, posées sur le relief en 3D : pente, orientation, altitude, date. Données passées : pas une aide à la décision.">
 <link rel="canonical" href="https://360data.fr/carte.html">
@@ -645,7 +645,7 @@ $("#tlR").oninput=e=>{tlStop();tlSet(+e.target.value,true)};
 $("#tlP").onclick=()=>{if(tlTimer){tlStop();return}const r=$("#tlR");let v=(F.tl==null)?+r.min:+r.value+1;if(v>+r.max)v=+r.min;$("#tlP").textContent="❚❚";tlSet(v,true);tlTimer=setInterval(()=>{v++;if(v>+r.max){tlStop();tlSet(+r.max,false);return}tlSet(v,true)},850)};
 function isLight(){const t=document.documentElement.dataset.theme;return t?t=="light":matchMedia("(prefers-color-scheme: light)").matches}
 function applyTheme(){const L=isLight();TMAT.uniforms.uFog.value.set(...(L?[0.86,0.91,0.95]:[0.03,0.07,0.11]));TMAT.uniforms.uLo.value.set(...(L?[0.40,0.50,0.60]:[0.13,0.21,0.30]))}
-document.querySelector(".tt").onclick=()=>{const n=isLight()?"dark":"light";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}applyTheme()};
+document.querySelector(".tt").onclick=()=>{const n=isLight()?"dark":"light";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme2",n)}catch(e){}applyTheme()};
 try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",applyTheme)}catch(e){}
 applyTheme();
 resize();buildDomain();requestAnimationFrame(loop);
