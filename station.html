@@ -794,6 +794,9 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 }
 @media (prefers-reduced-motion:reduce){.me{animation:none}}
 .tt{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--pnl);color:var(--tx);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#fav{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--pnl);color:var(--tx);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}#fav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}#fav.on{border-color:#f5b301}#fav.on svg{fill:#f5b301;stroke:#f5b301}
+#toast .tb{display:block;margin:8px auto 0;border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:10px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}
+.pi .st{color:#f5b301;margin-right:4px}
 .tt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .tt .moon{display:none}
 :root[data-theme=light] .tt .sun{display:none}:root[data-theme=light] .tt .moon{display:block}
@@ -844,6 +847,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 <div id="top">
  <a class="logo" href="index.html" aria-label="360 data, accueil">360 <b>data</b></a>
  <button id="stBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Changer de station"><span id="stN">Station</span><small id="stR">Choisis ta station</small><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+ <button id="fav" type="button" aria-pressed="false" aria-label="Faire de cette station ma station" title="Ma station"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.2 5.8.9-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.9z"/></svg></button>
  <button class="tt" type="button" aria-label="Thème clair ou sombre"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
  <div class="seg" role="group" aria-label="Fond de carte"><button data-bg="plan" class="on">Plan</button><button data-bg="relief">Relief</button><button data-bg="photo">Photo</button></div>
 </div>
@@ -1017,6 +1021,9 @@ function modelJson(j){const bb=j.bbox,box=L.latLngBounds([bb[0],bb[1]],[bb[2],bb
 function liftBox(m){const b=L.latLngBounds([]);m.lifts.forEach(l=>l.pts.forEach(p=>b.extend(p)));return b.isValid()?b.pad(0.12):m.box}
 function mainNames(j){const s=SBY[j.id]||{};return [(s.nom||"").toLowerCase(),(s.court||"").toLowerCase()].concat((j.ouverture||[]).map(o=>o[0].toLowerCase())).filter(Boolean)}
 const cache={};
+// ---------- ma station : s'ouvre directement au lancement
+let FAV=null;try{FAV=localStorage.getItem("st-fav");if(!SBY[FAV])FAV=null}catch(e){}
+function favUi(){const on=!!cur&&FAV==cur,b=$("#fav");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Ne plus en faire ma station":"Faire de "+SBY[cur].court+" ma station");b.title=on?"Ma station":"En faire ma station"}
 function loadStation(id,opt){if(!SBY[id])id="sfl";opt=opt||{};const s=SBY[id];
  const go=m=>{cur=id;render(m);
   map.setMaxBounds(null);if(!opt.keepView)map.fitBounds(m.alt?m.box:liftBox(m),{animate:false});const te=$("#toast");if(/Chargement/.test(te.textContent))te.style.display="none";map.setMaxBounds(m.max);zoomLayers();
@@ -1026,6 +1033,7 @@ function loadStation(id,opt){if(!SBY[id])id="sfl";opt=opt||{};const s=SBY[id];
   const o=m.ouverture[0];$("#open").href=o?o[1]:"#";$("#open").style.display=o?"":"none";
   const fo=SBY[id]&&SBY[id].fo;$("#buy").href=fo||"#";$("#buy").style.display=fo?"":"none";$("#buy").title=fo?"Site officiel : "+new URL(fo).hostname:"";
   try{localStorage.setItem("st-id",id)}catch(e){}
+  favUi();
   if(!$("#offl").disabled)$("#offl").textContent="⬇ Garder "+s.court+" hors réseau";
   if(location.hash.slice(1)!=id)history.replaceState(null,"","#"+id);
   wxFor(id);pickList();applyOuv();
@@ -1034,7 +1042,7 @@ function loadStation(id,opt){if(!SBY[id])id="sfl";opt=opt||{};const s=SBY[id];
  if(id=="sfl"){go(cache.sfl||(cache.sfl=modelSfl()));return}
  if(cache[id]){go(modelJson(cache[id]));return}
  toast("Chargement de "+esc(s.nom)+"…",1500);
- fetch("data/stations/"+id+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{cache[id]=j;go(modelJson(j))}).catch(()=>toast("Impossible de charger "+esc(s.nom)+". Vérifie ta connexion.",5000));
+ fetch("data/stations/"+id+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{cache[id]=j;go(modelJson(j))}).catch(()=>toast(navigator.onLine?"Impossible de charger "+esc(s.nom)+". Vérifie ta connexion.":"Pas de réseau : "+esc(s.nom)+" n'est pas encore gardée sur ce téléphone. Ouvre-la une fois avec du réseau.",6000));
 }
 // ---------- choix de la station
 const NO=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean).map(w=>w=="st"?"saint":w=="ste"?"sainte":w=="trois"?"3":w=="deux"?"2":w).join(" ");
@@ -1042,11 +1050,11 @@ const ART=/^(les?|la|l) /,hasW=(h,w)=>(" "+h).includes(" "+w);
 function pickList(){const q=NO(($("#pickQ")||{}).value||""),ws=q?q.split(" "):[];const by={};
  const list=STS.map(s=>({s,nn:NO(s.nom),key:NO(s.nom).replace(ART,""),all:[NO(s.nom),NO(s.court),...(s.al||[]).map(NO),NO(s.reg)].join(" ")})).filter(x=>ws.every(w=>hasW(x.all,w)));
  if(q)list.sort((a,b)=>(+!a.nn.startsWith(q)-+!b.nn.startsWith(q))||a.key.localeCompare(b.key)).forEach(x=>(by[""]=by[""]||[]).push(x.s));
- else{list.sort((a,b)=>a.key.localeCompare(b.key));["Alpes du Nord","Alpes du Sud","Vosges"].forEach(g=>list.filter(x=>x.s.grp==g).forEach(x=>(by[g]=by[g]||[]).push(x.s)))}
+ else{list.sort((a,b)=>a.key.localeCompare(b.key));const f=list.find(x=>x.s.id==FAV);if(f)by["★ Ma station"]=[f.s];["Alpes du Nord","Alpes du Sud","Vosges"].forEach(g=>list.filter(x=>x.s.grp==g).forEach(x=>(by[g]=by[g]||[]).push(x.s)))}
  $("#pickL").innerHTML=(list.length?"":`<div class="note2" style="margin:12px 4px">Aucune station trouvée. 360 data couvre ${STS.length} stations pour l'instant.</div>`)+Object.keys(by).map(g=>(g?`<div class="pg">${g}</div>`:"")+by[g].map(s=>{const w=wxOf(s.id);let r="";
   if(w.t!=null)r+=`<span class="tp">${w.t}°</span>`;
   if(w.lv)r+=`<span class="rk" style="background:${RC[w.lv-1]};${w.lv>=4?"color:#fff":""}" title="Risque d'avalanche">${w.lv}/5</span>`;
-  return `<button class="pi${s.id==cur?" on":""}" data-id="${s.id}"><span><b>${esc(s.nom)}</b><small>${esc(s.reg)}</small></span><span class="r">${r}</span></button>`}).join("")).join("")+
+  return `<button class="pi${s.id==cur?" on":""}" data-id="${s.id}"><span><b>${s.id==FAV?'<span class="st" aria-label="Ma station">★</span>':""}${esc(s.nom)}</b><small>${esc(s.reg)}</small></span><span class="r">${r}</span></button>`}).join("")).join("")+
   `<div class="note2" style="margin:10px 4px 2px">Le chiffre sur 5 est le risque d'avalanche maximal du bulletin Météo-France du massif. Les Vosges n'ont pas de bulletin.</div>`;
  document.querySelectorAll(".pi").forEach(b=>b.onclick=()=>{closePick();if(b.dataset.id!=cur){follow=false;loadStation(b.dataset.id)}})}
 function openPick(){if($("#pickQ"))$("#pickQ").value="";pickList();$("#pick").classList.add("on");$("#stBtn").setAttribute("aria-expanded","true");if(matchMedia("(pointer:fine)").matches)$("#pickQ").focus();else{const o=$(".pi.on");if(o)o.focus()}}
@@ -1196,10 +1204,10 @@ $("#ouv").onclick=()=>{if(!D.ouv||!D.ouv.fresh||!D.ouv.sur){const a=$("#open");i
 $("#where").onclick=async e=>{if(!last||!e.target.closest(".gps"))return;const t=last.coords.latitude.toFixed(5)+", "+last.coords.longitude.toFixed(5);try{await navigator.clipboard.writeText(t);toast("Coordonnées copiées : "+t,2500)}catch(err){toast("Coordonnées : "+t,6000)}};
 fetch("data/horaires.json").then(r=>r.ok?r.json():null).then(j=>{if(j){OUV=j;applyOuv()}}).catch(()=>{});
 fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;MJ=j;if(cur)wxFor(cur);if($("#pick").classList.contains("on"))pickList()}).catch(()=>{});
-// ---------- démarrage : #station dans l'adresse, sinon la dernière vue, sinon Saint-François
+// ---------- démarrage : #station dans l'adresse, sinon ma station, sinon la dernière vue, sinon Saint-François
 function fromHash(){const raw=location.hash.slice(1).toLowerCase(),[h,at]=raw.split("@");const [id,act]=h.split("-");let pt=null;if(at){const m=at.split(",").map(Number);if(m.length==2&&m.every(isFinite)&&Math.abs(m[0])<=90&&Math.abs(m[1])<=180)pt=m}return {id:SBY[id]?id:(SBY[h]?h:null),sos:h=="secours"||act=="secours",pt}}
 let shared=null;function showShared(pt){if(!pt)return;if(shared)map.removeLayer(shared);shared=L.marker(pt,{icon:L.divIcon({className:"",html:'<div class="pin"></div>',iconSize:[26,26],iconAnchor:[13,26]}),zIndexOffset:900}).addTo(map);const n=nearest(pt),a=altAt(pt);shared.bindPopup(`<b>Position partagée</b><br><small>${pt[0].toFixed(5)}, ${pt[1].toFixed(5)}<br>${nearTxt(n)}${a!=null?"<br>Altitude ≈ "+a+" m":""}</small>`).openPopup();follow=false;map.setView(pt,16)}
-let start=fromHash();let sid=start.id;if(!sid){try{sid=localStorage.getItem("st-id")}catch(e){}}
+let start=fromHash();let sid=start.id;if(!sid){try{sid=FAV||localStorage.getItem("st-id")}catch(e){}}
 if(!start.id&&start.pt){const s=STS.find(s=>boxOf(s.id).contains(start.pt));if(s)sid=s.id}
 loadStation(sid||"sfl",{then:()=>{if(start.pt){showShared(start.pt);start.pt=null}if(start.sos){start.sos=false;$("#sos").click()}}});
 addEventListener("hashchange",()=>{const h=fromHash();if(h.id&&h.id!=cur)loadStation(h.id,{then:()=>showShared(h.pt)});else showShared(h.pt);if(h.sos)$("#sos").click()});
@@ -1215,6 +1223,19 @@ $("#offl").onclick=()=>{const sw=navigator.serviceWorker&&navigator.serviceWorke
  const urls=tilesFor(D.alt?D.box:liftBox(D)),tot=urls.length,ch=new MessageChannel(),b=$("#offl"),nom=SBY[cur].court;b.disabled=true;
  ch.port1.onmessage=e=>{const m=e.data;b.textContent=m.fin?`✓ ${nom} gardée hors réseau (${m.ok}/${tot} morceaux de carte)`:`⬇ ${nom} : ${Math.round(m.done/tot*100)} %`;if(m.fin){b.disabled=false;toast(`<b>${esc(nom)}</b> est gardée sur ce téléphone : la carte s'affiche même sans réseau.`,5000)}};
  b.textContent=`⬇ ${nom} : 0 %`;sw.postMessage({type:"prefetch",urls},[ch.port2])};
+$("#fav").onclick=()=>{if(!cur)return;const s=SBY[cur];
+ if(FAV==cur){FAV=null;try{localStorage.removeItem("st-fav")}catch(e){}toast(esc(s.court)+" n'est plus ta station.",2500)}
+ else{FAV=cur;try{localStorage.setItem("st-fav",cur)}catch(e){}
+  fetch("data/stations/"+cur+".json").catch(()=>{});fetch("data/meteo.json").catch(()=>{});
+  const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;
+  toast(`★ <b>${esc(s.court)}</b> est ta station : 360 data l'ouvrira directement.`+(sw&&!$("#offl").disabled?`<button class="tb" id="favOff" type="button">⬇ Garder aussi sa carte hors réseau</button><small style="display:block;color:var(--mut);margin-top:4px">Quelques Mo : en Wi-Fi c'est mieux.</small>`:""),9000)}
+ favUi();if($("#pick").classList.contains("on"))pickList()};
+$("#toast").addEventListener("click",e=>{if(e.target.id=="favOff"){$("#toast").style.display="none";$("#offl").click()}});
+// sans réseau : on le dit, et on rappelle ce qui marche
+function offNote(){if(navigator.onLine)return;const h=MJ&&MJ.maj?new Date(MJ.maj).toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"}):"";
+ toast(`<b>Pas de réseau.</b> La carte gardée, ta position GPS et le bouton Secours marchent quand même.${h?`<br><small>Météo et bulletin de ${h}.</small>`:""}`,8000)}
+addEventListener("offline",offNote);addEventListener("online",()=>toast("Réseau retrouvé.",2000));
+if(!navigator.onLine)setTimeout(offNote,1500);
 window.__st={ouvStats:()=>({p:D.pistes.filter(x=>x.st).length,pf:D.pistes.filter(x=>x.st=="ferme").map(x=>x.name),l:D.lifts.filter(x=>x.st).map(x=>x.n+":"+x.st)}),map,nearest,onPos,loadStation,get cur(){return cur}};
 document.querySelector(".tt").onclick=()=>{const r=document.documentElement,c=r.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),n=c=="light"?"dark":"light";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
 })();

@@ -58,7 +58,7 @@
 .stl{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:40;background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #0003;max-height:min(52vh,430px);overflow:auto;padding:6px;overscroll-behavior:contain}
 .stl .sg{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);font-weight:800;margin:10px 8px 4px}
 .sto{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:9px 10px;border-radius:10px;cursor:pointer}
-.sto span{display:flex;flex-direction:column;min-width:0}.sto b{font-size:16px;font-weight:800}.sto small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sto .sep{display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;margin:0 .5em;vertical-align:middle}
+.sto span{display:flex;flex-direction:column;min-width:0}.sto b{font-size:16px;font-weight:800}.sto small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sto .fv{color:#f5b301}.sto .sep{display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;margin:0 .5em;vertical-align:middle}
 .sto.on,.sto:hover{background:var(--bg)}.sto[aria-selected=true] b{color:var(--acc)}
 .sto.near{color:var(--acc);font-weight:800;font-size:15px;gap:8px}.sto.near svg{position:static;transform:none;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .stl .none{padding:12px 10px;color:var(--mut);font-size:14px}
@@ -178,7 +178,7 @@ const RC=["#9ccc65","#f2d43a","#f08a24","#d7263d","#7b1f3a"],NM=["","Faible","Li
 const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const WI=c=>c==0?"☀️":c<=2?"🌤️":c==3?"☁️":c<=48?"🌫️":c<=57?"🌦️":c<=67?"🌧️":c<=77?"🌨️":c<=82?"🌦️":c<=86?"🌨️":"⛈️";
 const WT=c=>c==0?"Ciel clair":c<=2?"Peu nuageux":c==3?"Couvert":c<=48?"Brouillard":c<=57?"Bruine":c<=67?"Pluie":c<=77?"Neige":c<=82?"Averses":c<=86?"Averses de neige":"Orage";
-const q$=document.getElementById("stQ"),L$=document.getElementById("stList"),P$=q$.parentNode;let sel="sfl",MJ=null;try{const s=localStorage.getItem("st-id");if(S.some(x=>x[0]==s))sel=s}catch(e){}
+const q$=document.getElementById("stQ"),L$=document.getElementById("stList"),P$=q$.parentNode;let sel="sfl",MJ=null,FAV=null;try{FAV=localStorage.getItem("st-fav");const s=FAV||localStorage.getItem("st-id");if(S.some(x=>x[0]==s))sel=s}catch(e){}
 // ---------- recherche de station : « la grave », « st francois », « 3 vallees »…
 const NO=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean).map(w=>w=="st"?"saint":w=="ste"?"sainte":w=="trois"?"3":w=="deux"?"2":w).join(" ");
 const ART=/^(les?|la|l) /,IX=S.map(([id,n,r,c,al])=>({id,n,r,dep:r.split(" · ")[0],nn:NO(n),key:NO(n).replace(ART,""),al:al.map(NO),rr:NO(r)}));
@@ -190,7 +190,7 @@ function find(q){q=NO(q);if(!q)return null;const ws=q.split(" ");const out=[];
 const PINI='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>';
 let act=-1,opts=[],nearMsg="";
 const nameOf=id=>S.find(x=>x[0]==id)[1];
-function opt(x){return `<button type="button" class="sto" role="option" id="o-${x.id}" data-id="${x.id}" aria-selected="${x.id==sel}"><span><b>${E(x.n)}</b><small>${E(x.r).split(" · ").join('<i class="sep"></i>')}</small></span></button>`}
+function opt(x){return `<button type="button" class="sto" role="option" id="o-${x.id}" data-id="${x.id}" aria-selected="${x.id==sel}"><span><b>${x.id==FAV?'<span class="fv" aria-label="Ma station">★ </span>':""}${E(x.n)}</b><small>${E(x.r).split(" · ").join('<i class="sep"></i>')}</small></span></button>`}
 function render(){const r=find(q$.value==nameOf(sel)?"":q$.value);let h=`<button type="button" class="sto near" data-id="@near">${PINI}${nearMsg||"La station la plus proche de moi"}</button>`;
  if(r)h+=r.length?r.map(opt).join(""):`<div class="none">Aucune station trouvée. 360 data couvre ${S.length} stations pour l'instant.</div>`;
  else{const by={};[...IX].sort((a,b)=>a.key.localeCompare(b.key)).forEach(x=>(by[x.dep]=by[x.dep]||[]).push(x));const ORD=["Haute-Savoie","Savoie","Isère","Hautes-Alpes","Alpes-de-Haute-Provence","Alpes-Maritimes","Vosges"];h+=Object.keys(by).sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99||a.localeCompare(b)).map(d=>`<div class="sg">${E(d)}</div>`+by[d].map(opt).join("")).join("")}
