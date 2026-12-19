@@ -90,3 +90,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vmax 50vmax at 92% -8%,var(--g1),transparent 62%),radial-gradient(55vmax 45vmax at -10% 28%,var(--g2),transparent 62%),radial-gradient(50vmax 40vmax at 70% 105%,var(--g3),transparent 62%)}
 .box{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 section{border-top-color:transparent}
+/* bouton langue FR/EN */
+.lg{flex:none;height:38px;min-width:38px;padding:0 10px;border-radius:19px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-size:13px;font-weight:800;letter-spacing:.5px;cursor:pointer;margin-left:4px}
+.lg:hover{border-color:var(--hover)}

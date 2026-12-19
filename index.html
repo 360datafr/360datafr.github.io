@@ -16,11 +16,12 @@
 <meta name="claude:search" content="Accueil de 360 data. On écrit ou choisit sa station parmi 61 stations des Alpes (Haute-Savoie, Savoie, Isère, Hautes-Alpes, Alpes-de-Haute-Provence, Alpes-Maritimes) et des Vosges, avec un bouton Secours direct ; dessous, la carte des stations avec météo, risque d'avalanche et bouton secours, et la carte 3D des avalanches observées.">
 <link rel="artifact-thumbnail" href="hero.jpg">
 <script>(function(){if(self===top)return;var a=location.ancestorOrigins,o=a&&a.length?a[a.length-1]:"";if(/^https:\/\/([\w-]+\.)*360data\.fr$/.test(o))return;document.documentElement.style.display="none";addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<p style="font:16px system-ui,sans-serif;padding:24px">Ce contenu est publié sur <a href="https://360data.fr/" target="_blank" rel="noopener">360data.fr</a>.</p>';document.documentElement.style.display=""})})()</script>
+<script>var LG="fr";try{LG=localStorage.getItem("lang")||(/^fr/i.test(navigator.language||"fr")?"fr":"en")}catch(e){}document.documentElement.lang=LG=="en"?"en":"fr";</script>
 <script>var d=document.documentElement;d.dataset.theme="light";try{if(localStorage.getItem("theme2")=="dark")d.dataset.theme="dark"}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="index.html">360 <b>data</b></a><a class="l on" href="index.html">Accueil</a><a class="l" href="station.html">Stations</a><a class="l" href="carte.html">Avalanches 3D</a><a class="l" href="comprendre.html">Comprendre</a><a class="l" href="chiffres.html">Chiffres</a><a class="l" href="sources.html">Sources</a><button class="tt" type="button" aria-label="Changer de thème clair/sombre" title="Thème clair / sombre"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div></nav>
+<nav><div class="wrap"><a class="logo" href="index.html">360 <b>data</b></a><a class="l on" href="index.html" data-i="n1">Accueil</a><a class="l" href="station.html" data-i="n2">Stations</a><a class="l" href="carte.html" data-i="n3">Avalanches 3D</a><a class="l" href="comprendre.html" data-i="n4">Comprendre</a><a class="l" href="chiffres.html" data-i="n5">Chiffres</a><a class="l" href="sources.html">Sources</a><button class="lg" type="button" aria-label="English version" title="English" lang="en">EN</button><button class="tt" type="button" aria-label="Changer de thème clair/sombre" title="Thème clair / sombre"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div></nav>
 
 <style>
 .hx{padding:26px 0 6px}
@@ -139,49 +140,49 @@
 </style>
 
 <header class="hx"><div class="wrap">
- <span class="kick"><i></i>Météo-France · mis à jour chaque heure</span>
- <h1>Vue à 360° sur les pistes, la météo et la sécurité.</h1>
- <p class="lead">L'essentiel de ta station, réuni au même endroit. Gratuit et sans inscription.</p>
- <div id="inst" hidden><span><b>Installe 360 data sur ton téléphone</b><small id="instT">Une icône sur l'écran d'accueil, et la carte s'ouvre même sans réseau.</small></span><button id="instB" type="button">Installer</button><button id="instX" type="button" aria-label="Masquer">×</button></div>
+ <span class="kick"><i></i><span data-i="kick">Météo-France · mis à jour chaque heure</span></span>
+ <h1 data-i="h1">Vue à 360° sur les pistes, la météo et la sécurité.</h1>
+ <p class="lead" data-i="lead">L'essentiel de ta station, réuni au même endroit. Gratuit et sans inscription.</p>
+ <div id="inst" hidden><span><b data-i="instH">Installe 360 data sur ton téléphone</b><small id="instT">Une icône sur l'écran d'accueil, et la carte s'ouvre même sans réseau.</small></span><button id="instB" type="button" data-i="instB">Installer</button><button id="instX" type="button" aria-label="Masquer">×</button></div>
 </div></header>
 
 <div class="wrap">
  <section class="band stb" aria-labelledby="stT">
-  <h2 id="stT">Carte des stations</h2>
-  <label class="pickl" for="stQ">Sélectionne ta station<svg class="ar" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 4h13v17"/><path d="m10 16 5 5 5-5"/></svg></label>
+  <h2 id="stT" data-i="stT">Carte des stations</h2>
+  <label class="pickl" for="stQ"><span data-i="pick">Sélectionne ta station</span><svg class="ar" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 4h13v17"/><path d="m10 16 5 5 5-5"/></svg></label>
   <div class="pick">
    <div class="psel"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><input id="stQ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="stList" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Écris ta station"><button class="chevb" id="stTog" type="button" tabindex="-1" aria-label="Voir toutes les stations"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="stl" id="stList" role="listbox" aria-label="Stations" hidden></div></div>
-   <a class="gomap" id="goMap" href="station.html#sfl">Voir la carte<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <a class="gomap" id="goMap" href="station.html#sfl"><span data-i="go">Voir la carte</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
   <div class="now" id="now" aria-live="polite"></div>
-  <a class="sosb" id="aSos" href="station.html#sfl-secours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span><b>SECOURS</b><small>Appeler les secours des pistes et donner ta position GPS</small></span><span class="arr" aria-hidden="true">→</span></a>
+  <a class="sosb" id="aSos" href="station.html#sfl-secours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span><b data-i="sosH">SECOURS</b><small data-i="sosS">Appeler les secours des pistes et donner ta position GPS</small></span><span class="arr" aria-hidden="true">→</span></a>
    <div class="fc" id="fc" hidden></div>
-  <p class="fine" id="src">Météo et risque d'avalanche : Météo-France. Urgence vitale : 112.</p>
+  <p class="fine" id="src" data-i="src">Météo et risque d'avalanche : Météo-France. Urgence vitale : 112.</p>
  </section>
 
  <section class="band avb" aria-labelledby="avT">
   <div>
-   <span class="lab">Avalanches 3D</span>
-   <h2 id="avT">Les avalanches observées, sur le relief</h2>
-   <p>Chaque avalanche déclarée posée sur la carte : pente, orientation, altitude, date.</p>
-   <div class="kpi"><span><b>341</b>avalanches</span><span><b>35°</b>pente médiane</span></div>
+   <span class="lab" data-i="avL">Avalanches 3D</span>
+   <h2 id="avT" data-i="avT">Les avalanches observées, sur le relief</h2>
+   <p data-i="avP">Chaque avalanche déclarée posée sur la carte : pente, orientation, altitude, date.</p>
+   <div class="kpi"><span><b>341</b>avalanches</span><span><b>35°</b><span data-i="med">pente médiane</span></span></div>
   </div>
-  <a class="go" href="carte.html">Explorer en 3D →</a>
+  <a class="go" href="carte.html" data-i="avGo">Explorer en 3D →</a>
   <div class="sec3"><a href="carte.html#sfl">Saint-François · Valmorel</a><a href="carte.html#ed">Espace Diamant</a><a href="carte.html#lb">La Bresse-Hohneck</a></div>
  </section>
 </div>
 
 <div class="wrap" style="padding:34px 16px 34px">
- <h2 style="font-size:22px;margin:0 0 12px">Dernières avalanches observées</h2>
- <p class="warnl">⚠ Avalanches <b>passées</b>, positions <b>approximatives</b>, et beaucoup ne sont jamais déclarées. Elles ne prédisent rien et ne servent pas à décider d'une sortie : <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">bulletin d'avalanche du jour (Météo-France) ↗</a></p>
+ <h2 style="font-size:22px;margin:0 0 12px" data-i="liveH">Dernières avalanches observées</h2>
+ <p class="warnl" data-i="warnl">⚠ Avalanches <b>passées</b>, positions <b>approximatives</b>, et beaucoup ne sont jamais déclarées. Elles ne prédisent rien et ne servent pas à décider d'une sortie : <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">bulletin d'avalanche du jour (Météo-France) ↗</a></p>
  <div class="live" id="live"></div>
 </div>
 
 <div class="wrap" style="padding-bottom:56px">
  <div class="trio">
-  <a href="comprendre.html"><b>Comprendre</b><span>Bulletin, vent, orientation, pente : les bases en clair.</span></a>
-  <a href="chiffres.html"><b>Les chiffres</b><span>Quelles pentes, quels mois, quelles orientations.</span></a>
-  <a href="sources.html"><b>Sources</b><span>D'où viennent les données, et leurs limites.</span></a>
+  <a href="comprendre.html"><b data-i="t1">Comprendre</b><span data-i="t1s">Bulletin, vent, orientation, pente : les bases en clair.</span></a>
+  <a href="chiffres.html"><b data-i="t2">Les chiffres</b><span data-i="t2s">Quelles pentes, quels mois, quelles orientations.</span></a>
+  <a href="sources.html"><b>Sources</b><span data-i="t3s">D'où viennent les données, et leurs limites.</span></a>
  </div>
 </div>
 
@@ -189,18 +190,20 @@
 {
 const L=[["2026-12-16","Valmorel — col du Mottet","sfl","N",49,2200,0,1797459914390],["2026-12-15","Pointe de Combe Bronsin — par le col du Loup","sfl","S",31,2200,1,1797421157115],["2026-12-10","Valmorel — Pointe de Pelève","sfl","N",40,2300,0,1796932472715],["2026-12-05","Saint-Jean-de-Belleville — Niélard","sfl","SE",31,1975,0,1796506501994],["2026-12-05","Les Belleville — Pointe de Daillait","sfl","SE",36,2020,0,1796505510197],["2026-12-04","Pointe de Pelève","sfl","N",25,2250,0,1796904982633]];
 const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12).getTime();
-const M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
-document.getElementById("live").innerHTML=L.map(([d,t,k,o,sl,al,acc,id])=>{const dt=new Date(d+"T12:00:00"),g=Math.round((t0-dt.getTime())/864e5);const ago=g<=0?"Aujourd'hui":g==1?"Hier":g<=30?"Il y a "+g+" jours":dt.getDate()+" "+M[dt.getMonth()]+" "+dt.getFullYear();
-return `<a href="carte.html#${k}-${id}"><span class="ago${g>10?" old":""}"><i></i>${ago}</span><b>${t}</b><span class="m">${o} · ${sl}° · ${al} m · ${acc?"déclenchée par une personne":"départ naturel"}</span></a>`}).join("");
+const EN=document.documentElement.lang=="en";
+const M=EN?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]:["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+document.getElementById("live").innerHTML=L.map(([d,t,k,o,sl,al,acc,id])=>{const dt=new Date(d+"T12:00:00"),g=Math.round((t0-dt.getTime())/864e5);const ago=g<=0?(EN?"Today":"Aujourd'hui"):g==1?(EN?"Yesterday":"Hier"):g<=30?(EN?g+" days ago":"Il y a "+g+" jours"):dt.getDate()+" "+M[dt.getMonth()]+" "+dt.getFullYear();
+return `<a href="carte.html#${k}-${id}"><span class="ago${g>10?" old":""}"><i></i>${ago}</span><b>${t}</b><span class="m">${o} · ${sl}° · ${al} m · ${acc?(EN?"triggered by a person":"déclenchée par une personne"):(EN?"natural release":"départ naturel")}</span></a>`}).join("");
 }
 </script>
 <script>
 {
 const S=/*catalogue*/[["sfl","Saint-François · Valmorel","Savoie · Vanoise · avec Valmorel",[45.445,6.4],["Valmorel","Saint-François · Valmorel","Grand Domaine","Longchamp"]],["flumet","Flumet","Savoie · Val d'Arly",[45.802,6.52],["Espace Diamant","Val d'Arly"]],["ndb","Notre-Dame-de-Bellecombe","Savoie · Val d'Arly",[45.788,6.555],["Bellecombe","Espace Diamant","Val d'Arly"]],["praz","Praz-sur-Arly","Haute-Savoie · Val d'Arly",[45.822,6.565],["Espace Diamant","Val d'Arly"]],["manigod","Manigod","Haute-Savoie · Aravis",[45.862,6.425],["Aravis","Col de la Croix Fry","Merdassier"]],["risoul","Risoul 1850","Hautes-Alpes · Forêt Blanche",[44.63,6.64],["Forêt Blanche"]],["bresse","La Bresse-Hohneck","Vosges · Hautes-Vosges",[48.038,6.98],["Hohneck"]],["schlucht","La Schlucht","Vosges · col de la Schlucht",[48.062,7.02],["Col de la Schlucht"]],["chamonix","Chamonix-Mont-Blanc","Haute-Savoie · Brévent, Flégère, Grands Montets, Balme",[45.955,6.9],["Argentière","Brévent","Flégère","Grands Montets","Le Tour","Balme","Mont-Blanc"]],["leshouches","Les Houches","Haute-Savoie · vallée de Chamonix",[45.875,6.78],["Prarion","Bellevue"]],["megeve","Megève","Haute-Savoie · Évasion Mont-Blanc",[45.85,6.625],["Rochebrune","Mont d'Arbois","Jaillet","Évasion Mont-Blanc"]],["stgervais","Saint-Gervais Mont-Blanc","Haute-Savoie · Évasion Mont-Blanc",[45.865,6.69],["Le Bettex","Saint-Nicolas-de-Véroce","Évasion Mont-Blanc"]],["contamines","Les Contamines-Montjoie","Haute-Savoie · Évasion Mont-Blanc",[45.8,6.71],["Hauteluce","Évasion Mont-Blanc"]],["combloux","Combloux","Haute-Savoie · Évasion Mont-Blanc",[45.885,6.65],["Évasion Mont-Blanc","La Giettaz"]],["avoriaz","Avoriaz","Haute-Savoie · Portes du Soleil",[46.19,6.78],["Portes du Soleil"]],["morzine","Morzine","Haute-Savoie · Portes du Soleil",[46.17,6.705],["Pleney","Nyon","Portes du Soleil"]],["lesgets","Les Gets","Haute-Savoie · Portes du Soleil",[46.16,6.665],["Portes du Soleil"]],["chatel","Châtel","Haute-Savoie · Portes du Soleil",[46.26,6.83],["Super-Châtel","Linga","Portes du Soleil"]],["flaine","Flaine","Haute-Savoie · Grand Massif",[46.0,6.7],["Grand Massif"]],["carroz","Les Carroz d'Arâches","Haute-Savoie · Grand Massif",[46.03,6.64],["Grand Massif"]],["samoens","Samoëns","Haute-Savoie · Grand Massif",[46.06,6.71],["Morillon","Sixt","Grand Massif"]],["laclusaz","La Clusaz","Haute-Savoie · Aravis",[45.9,6.44],["Aravis","Balme","Beauregard"]],["grandbornand","Le Grand-Bornand","Haute-Savoie · Aravis",[45.96,6.46],["Chinaillon","Aravis"]],["valdisere","Val d'Isère","Savoie · Espace Killy",[45.445,6.97],["Espace Killy","Tignes-Val d'Isère"]],["tignes","Tignes","Savoie · Espace Killy",[45.46,6.9],["Espace Killy","Tignes-Val d'Isère","Grande Motte"]],["lesarcs","Les Arcs","Savoie · Paradiski",[45.57,6.81],["Paradiski","Arc 1600","Arc 1800","Arc 1950","Arc 2000","Peisey-Vallandry","Bourg-Saint-Maurice"]],["laplagne","La Plagne","Savoie · Paradiski",[45.51,6.7],["Paradiski","Champagny","Montchavin","Les Coches","Montalbert","Belle Plagne"]],["larosiere","La Rosière","Savoie · Espace San Bernardo",[45.63,6.85],["Espace San Bernardo","La Thuile"]],["courchevel","Courchevel","Savoie · Les 3 Vallées",[45.41,6.63],["3 Vallées","Trois Vallées","La Tania"]],["meribel","Méribel","Savoie · Les 3 Vallées",[45.38,6.57],["3 Vallées","Trois Vallées","Mottaret"]],["valthorens","Val Thorens","Savoie · Les 3 Vallées",[45.29,6.58],["3 Vallées","Trois Vallées","Orelle"]],["menuires","Les Menuires","Savoie · Les 3 Vallées",[45.32,6.54],["3 Vallées","Trois Vallées"]],["stmartin","Saint-Martin-de-Belleville","Savoie · Les 3 Vallées",[45.375,6.51],["3 Vallées","Trois Vallées"]],["valcenis","Val Cenis","Savoie · Haute-Maurienne",[45.275,6.9],["Lanslebourg","Lanslevillard","Termignon"]],["valloire","Valloire","Savoie · Galibier-Thabor",[45.16,6.42],["Galibier-Thabor"]],["valmeinier","Valmeinier","Savoie · Galibier-Thabor",[45.18,6.48],["Galibier-Thabor"]],["sybelles","Les Sybelles","Savoie · Le Corbier, La Toussuire, Saint-Sorlin",[45.235,6.26],["Le Corbier","La Toussuire","Saint-Sorlin-d'Arves","Saint-Jean-d'Arves","Les Bottières","Saint-Colomban"]],["aussois","Aussois","Savoie · Haute-Maurienne",[45.235,6.735],[]],["bonneval","Bonneval-sur-Arc","Savoie · Haute-Maurienne",[45.37,7.06],[]],["pralognan","Pralognan-la-Vanoise","Savoie · Vanoise",[45.38,6.72],[]],["lessaisies","Les Saisies","Savoie · Espace Diamant",[45.755,6.53],["Espace Diamant","Hauteluce"]],["areches","Arêches-Beaufort","Savoie · Beaufortain",[45.68,6.58],["Beaufort","Beaufortain"]],["crestvoland","Crest-Voland","Savoie · Espace Diamant",[45.79,6.5],["Cohennoz","Espace Diamant","Val d'Arly"]],["alpedhuez","L'Alpe d'Huez","Isère · Oisans · avec Oz, Vaujany, Auris",[45.1,6.07],["Oz-en-Oisans","Vaujany","Auris","Villard-Reculas","Pic Blanc"]],["deuxalpes","Les 2 Alpes","Isère · Oisans",[45.0,6.13],["Les Deux Alpes","Deux Alpes"]],["chamrousse","Chamrousse","Isère · Belledonne",[45.12,5.88],["Grenoble"]],["villard","Villard-de-Lans","Isère · Vercors · avec Corrençon",[45.05,5.56],["Corrençon","Vercors"]],["septlaux","Les 7 Laux","Isère · Belledonne",[45.265,6.03],["Sept Laux","Prapoutel","Le Pleynet","Pipay"]],["lagrave","La Grave-La Meije","Hautes-Alpes · Oisans · haute montagne",[45.03,6.29],["La Meije"]],["serrechevalier","Serre Chevalier","Hautes-Alpes · Briançonnais",[44.93,6.56],["Briançon","Chantemerle","Villeneuve","Le Monêtier-les-Bains","La Salle-les-Alpes"]],["montgenevre","Montgenèvre","Hautes-Alpes · Voie Lactée",[44.93,6.72],["Voie Lactée"]],["vars","Vars","Hautes-Alpes · Forêt Blanche",[44.57,6.7],["Forêt Blanche","Vars les Claux"]],["orcieres","Orcières Merlette 1850","Hautes-Alpes · Champsaur",[44.69,6.33],["Merlette","Champsaur"]],["superdevoluy","SuperDévoluy","Hautes-Alpes · Dévoluy · avec La Joue du Loup",[44.63,5.91],["Dévoluy","La Joue du Loup","Super Dévoluy"]],["puystvincent","Puy-Saint-Vincent","Hautes-Alpes · Écrins",[44.82,6.49],["Vallouise"]],["lesorres","Les Orres","Hautes-Alpes · Embrunais",[44.49,6.55],["Embrun"]],["praloup","Pra Loup","Alpes-de-Haute-Provence · Espace Lumière",[44.37,6.59],["Praloup","Espace Lumière","Barcelonnette"]],["valdallos","Val d'Allos","Alpes-de-Haute-Provence · Espace Lumière",[44.27,6.59],["La Foux d'Allos","Le Seignus","Allos","Espace Lumière"]],["isola","Isola 2000","Alpes-Maritimes · Mercantour",[44.19,7.16],["Mercantour","Nice"]],["auron","Auron","Alpes-Maritimes · Tinée",[44.22,6.93],["Saint-Étienne-de-Tinée"]],["valberg","Valberg","Alpes-Maritimes · avec Beuil",[44.09,6.93],["Beuil"]]];/*fin*/
-const RC=["#9ccc65","#f2d43a","#f08a24","#d7263d","#7b1f3a"],NM=["","Faible","Limité","Marqué","Fort","Très fort"],VC={jaune:"#f2d43a",orange:"#f08a24",rouge:"#d7263d"};
+const EN=document.documentElement.lang=="en",TR=(f,e)=>EN?e:f;
+const RC=["#9ccc65","#f2d43a","#f08a24","#d7263d","#7b1f3a"],NM=EN?["","Low","Moderate","Considerable","High","Very high"]:["","Faible","Limité","Marqué","Fort","Très fort"],VC={jaune:"#f2d43a",orange:"#f08a24",rouge:"#d7263d"},VN={jaune:"yellow",orange:"orange",rouge:"red"};
 const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const WI=c=>c==0?"☀️":c<=2?"🌤️":c==3?"☁️":c<=48?"🌫️":c<=57?"🌦️":c<=67?"🌧️":c<=77?"🌨️":c<=82?"🌦️":c<=86?"🌨️":"⛈️";
-const WT=c=>c==0?"Ciel clair":c<=2?"Peu nuageux":c==3?"Couvert":c<=48?"Brouillard":c<=57?"Bruine":c<=67?"Pluie":c<=77?"Neige":c<=82?"Averses":c<=86?"Averses de neige":"Orage";
+const WT=c=>EN?(c==0?"Clear sky":c<=2?"Partly cloudy":c==3?"Overcast":c<=48?"Fog":c<=57?"Drizzle":c<=67?"Rain":c<=77?"Snow":c<=82?"Showers":c<=86?"Snow showers":"Thunderstorm"):(c==0?"Ciel clair":c<=2?"Peu nuageux":c==3?"Couvert":c<=48?"Brouillard":c<=57?"Bruine":c<=67?"Pluie":c<=77?"Neige":c<=82?"Averses":c<=86?"Averses de neige":"Orage");
 const q$=document.getElementById("stQ"),L$=document.getElementById("stList"),P$=q$.parentNode;let sel="sfl",MJ=null,FAV=null;try{FAV=localStorage.getItem("st-fav");const s=FAV||localStorage.getItem("st-id");if(S.some(x=>x[0]==s))sel=s}catch(e){}
 // ---------- recherche de station : « la grave », « st francois », « 3 vallees »…
 const NO=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean).map(w=>w=="st"?"saint":w=="ste"?"sainte":w=="trois"?"3":w=="deux"?"2":w).join(" ");
@@ -213,18 +216,18 @@ function find(q){q=NO(q);if(!q)return null;const ws=q.split(" ");const out=[];
 const PINI='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>';
 let act=-1,opts=[],nearMsg="";
 const nameOf=id=>S.find(x=>x[0]==id)[1];
-function opt(x){return `<button type="button" class="sto" role="option" id="o-${x.id}" data-id="${x.id}" aria-selected="${x.id==sel}"><span><b>${x.id==FAV?'<span class="fv" aria-label="Ma station">★ </span>':""}${E(x.n)}</b><small>${E(x.r).split(" · ").join('<i class="sep"></i>')}</small></span></button>`}
-function render(){const r=find(q$.value==nameOf(sel)?"":q$.value);let h=`<button type="button" class="sto near" data-id="@near">${PINI}${nearMsg||"La station la plus proche de moi"}</button>`;
- if(r)h+=r.length?r.map(opt).join(""):`<div class="none">Aucune station trouvée. 360 data couvre ${S.length} stations pour l'instant.</div>`;
+function opt(x){return `<button type="button" class="sto" role="option" id="o-${x.id}" data-id="${x.id}" aria-selected="${x.id==sel}"><span><b>${x.id==FAV?'<span class="fv" aria-label="${TR("Ma station","My resort")}">★ </span>':""}${E(x.n)}</b><small>${E(EN?x.r.replace(/\bavec\b/g,"with"):x.r).split(" · ").join('<i class="sep"></i>')}</small></span></button>`}
+function render(){const r=find(q$.value==nameOf(sel)?"":q$.value);let h=`<button type="button" class="sto near" data-id="@near">${PINI}${nearMsg||TR("La station la plus proche de moi","The resort nearest to me")}</button>`;
+ if(r)h+=r.length?r.map(opt).join(""):`<div class="none">${TR(`Aucune station trouvée. 360 data couvre ${S.length} stations pour l'instant.`,`No resort found. 360 data covers ${S.length} resorts for now.`)}</div>`;
  else{const by={};[...IX].sort((a,b)=>a.key.localeCompare(b.key)).forEach(x=>(by[x.dep]=by[x.dep]||[]).push(x));const ORD=["Haute-Savoie","Savoie","Isère","Hautes-Alpes","Alpes-de-Haute-Provence","Alpes-Maritimes","Vosges"];h+=Object.keys(by).sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99||a.localeCompare(b)).map(d=>`<div class="sg">${E(d)}</div>`+by[d].map(opt).join("")).join("")}
  L$.innerHTML=h;opts=[...L$.querySelectorAll(".sto")];act=r&&r.length?1:-1;mark()}
 function mark(){opts.forEach((o,i)=>o.classList.toggle("on",i==act));const o=opts[act];if(o){q$.setAttribute("aria-activedescendant",o.id||"");o.scrollIntoView({block:"nearest"})}else q$.removeAttribute("aria-activedescendant")}
 function openL(){if(!L$.hidden)return;L$.hidden=false;P$.classList.add("open");q$.setAttribute("aria-expanded","true");render();if(innerWidth<760)P$.scrollIntoView({block:"start",behavior:"smooth"})}
 function closeL(){L$.hidden=true;P$.classList.remove("open");q$.setAttribute("aria-expanded","false");q$.removeAttribute("aria-activedescendant")}
 function choose(id){sel=id;q$.value=nameOf(id);closeL();q$.blur();try{localStorage.setItem("st-id",sel)}catch(err){}draw();const gm=document.getElementById("goMap");gm.classList.remove("pop");void gm.offsetWidth;gm.classList.add("pop")}
-function nearest(){if(!navigator.geolocation){nearMsg="Position indisponible sur cet appareil";render();return}nearMsg="Recherche de ta position…";render();
+function nearest(){if(!navigator.geolocation){nearMsg=TR("Position indisponible sur cet appareil","Location unavailable on this device");render();return}nearMsg=TR("Recherche de ta position…","Finding your location…");render();
  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,k=Math.cos(la*Math.PI/180);let b=null,bd=1e9;S.forEach(x=>{const d=Math.hypot(x[3][0]-la,(x[3][1]-lo)*k)*111.2;if(d<bd){bd=d;b=x}});nearMsg="";choose(b[0])},
-  e=>{nearMsg=e&&e.code==1?"Position refusée : autorise la localisation pour ce site":"Position introuvable, réessaie dehors";render()},{enableHighAccuracy:false,timeout:12000,maximumAge:600000})}
+  e=>{nearMsg=e&&e.code==1?TR("Position refusée : autorise la localisation pour ce site","Location denied: allow location access for this site"):TR("Position introuvable, réessaie dehors","Location not found, try again outdoors");render()},{enableHighAccuracy:false,timeout:12000,maximumAge:600000})}
 q$.value=nameOf(sel);
 q$.addEventListener("focus",()=>{q$.select();openL()});
 q$.addEventListener("click",openL);
@@ -236,22 +239,22 @@ L$.addEventListener("mousedown",e=>e.preventDefault());
 L$.addEventListener("click",e=>{const b=e.target.closest(".sto");if(!b)return;if(b.dataset.id=="@near")nearest();else choose(b.dataset.id)});
 document.getElementById("stTog").onclick=()=>{if(L$.hidden){q$.focus()}else{q$.value=nameOf(sel);closeL()}};
 document.addEventListener("click",e=>{if(!P$.contains(e.target)&&!L$.hidden){q$.value=nameOf(sel);closeL()}});
-q$.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==q$&&!L$.hidden&&!nearMsg.startsWith("Recherche")){q$.value=nameOf(sel);closeL()}},150));
-const draw=()=>{const nm=S.find(x=>x[0]==sel)[1];const gm=document.getElementById("goMap");gm.href="station.html#"+sel;gm.setAttribute("aria-label","Voir la carte de "+nm);document.getElementById("aSos").href="station.html#"+sel+"-secours";
- const box=document.getElementById("now");if(!MJ){box.innerHTML='<div class="skel">Météo en cours de chargement…</div>';return}
+q$.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==q$&&!L$.hidden&&!nearMsg.startsWith(TR("Recherche","Finding"))){q$.value=nameOf(sel);closeL()}},150));
+const draw=()=>{const nm=S.find(x=>x[0]==sel)[1];const gm=document.getElementById("goMap");gm.href="station.html#"+sel;gm.setAttribute("aria-label",TR("Voir la carte de ","See the map of ")+nm);document.getElementById("aSos").href="station.html#"+sel+"-secours";
+ const box=document.getElementById("now");if(!MJ){box.innerHTML='<div class="skel">'+TR("Météo en cours de chargement…","Loading weather…")+'</div>';return}
  const s=MJ.stations&&MJ.stations[sel]||{},pv=sel=="sfl"&&MJ.prevision?MJ.prevision:s.prevision,br=sel=="sfl"&&MJ.bera?MJ.bera:s.bera,vg=sel=="sfl"&&MJ.vigilance?MJ.vigilance:s.vigilance,c=pv&&pv.current,lv=br?+(br.risquemaxi||br.risque1||0):0,v=vg&&vg.jours&&vg.jours[0];
  let h=c?`<span class="ch"><span class="ic" aria-hidden="true">${WI(c.weather_code)}</span><b>${Math.round(c.temperature_2m)}°</b>${WT(c.weather_code)}</span>`:"";
- h+=lv?`<span class="ch" title="Bulletin Météo-France${br.massif?" · massif "+E(br.massif):""}">Avalanche <b>${lv}/5 ${NM[lv]}</b><span class="gauge" aria-hidden="true">${[1,2,3,4,5].map(k=>`<i style="${k<=lv?"background:"+RC[lv-1]:""}"></i>`).join("")}</span></span>`:`<span class="ch">Avalanche : pas de bulletin pour ce massif</span>`;
- if(v&&VC[v.couleur])h+=`<span class="ch"><i class="dot" style="background:${VC[v.couleur]}"></i>Vigilance <b>${E(v.couleur)}</b></span>`;
+ h+=lv?`<span class="ch" title="${TR("Bulletin Météo-France","Météo-France bulletin")}${br.massif?TR(" · massif "," · ")+E(br.massif):""}">Avalanche <b>${lv}/5 ${NM[lv]}</b><span class="gauge" aria-hidden="true">${[1,2,3,4,5].map(k=>`<i style="${k<=lv?"background:"+RC[lv-1]:""}"></i>`).join("")}</span></span>`:`<span class="ch">${TR("Avalanche : pas de bulletin pour ce massif","Avalanche: no bulletin for this area")}</span>`;
+ if(v&&VC[v.couleur])h+=`<span class="ch"><i class="dot" style="background:${VC[v.couleur]}"></i>${TR("Vigilance","Weather warning")} <b>${E(EN?VN[v.couleur]||v.couleur:v.couleur)}</b></span>`;
  box.innerHTML=h;
  const fc=document.getElementById("fc"),dl=pv&&pv.daily;
  if(dl&&dl.time&&dl.time.length){const T=x=>Math.round(x)+"°";
   const kind=(c,sn)=>sn>=0.5||(c>=71&&c<=77)||c==85||c==86?"snow":c<=1?"sun":c<=3||(c>=45&&c<=48)?"cloud":"rain";
-  const word=(c,sn)=>sn>=0.5||(c>=71&&c<=77)||c==85||c==86?(sn<2?"Neige faible":c==85||c==86?"Averses de neige":"Neige"):c==0?"Ensoleillé":c<=2?"Éclaircies":c==3?"Couvert":c<=48?"Brouillard":c<=57?"Bruine":c<=67?"Pluie":c<=82?"Averses":"Orage";
-  const day=(t,i)=>i==0?"Aujourd'hui":i==1?"Demain":new Date(t+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long"});
-  const al=pv.altitude||(sel=="sfl"?2000:0),alt=al?" · vers "+Math.round(al/50)*50+" m":"";
-  fc.innerHTML=`<div class="fch"><b>Les 3 prochains jours</b><small>Météo-France${alt}</small></div><div class="fcg">`+dl.time.slice(0,3).map((t,i)=>{const c=dl.weather_code[i],sn=dl.snowfall_sum?dl.snowfall_sum[i]||0:0,g=dl.wind_gusts_10m_max?dl.wind_gusts_10m_max[i]||0:0;
-   return `<div class="fd ${kind(c,sn)}"><span class="dj">${E(day(t,i))}</span><span class="fi" aria-hidden="true">${WI(c)}</span><span class="fw">${word(c,sn)}</span><span class="ft"><b>${T(dl.temperature_2m_max[i])}</b> / ${T(dl.temperature_2m_min[i])}</span>${sn>=0.5?`<span class="fs">❄ ${Math.round(sn)} cm</span>`:g>=60?`<span class="fv">Vent fort</span>`:""}</div>`}).join("")+`</div>`;fc.hidden=false}
+  const word=(c,sn)=>EN?(sn>=0.5||(c>=71&&c<=77)||c==85||c==86?(sn<2?"Light snow":c==85||c==86?"Snow showers":"Snow"):c==0?"Sunny":c<=2?"Sunny spells":c==3?"Cloudy":c<=48?"Fog":c<=57?"Drizzle":c<=67?"Rain":c<=82?"Showers":"Thunderstorm"):(sn>=0.5||(c>=71&&c<=77)||c==85||c==86?(sn<2?"Neige faible":c==85||c==86?"Averses de neige":"Neige"):c==0?"Ensoleillé":c<=2?"Éclaircies":c==3?"Couvert":c<=48?"Brouillard":c<=57?"Bruine":c<=67?"Pluie":c<=82?"Averses":"Orage");
+  const day=(t,i)=>i==0?TR("Aujourd'hui","Today"):i==1?TR("Demain","Tomorrow"):new Date(t+"T12:00:00").toLocaleDateString(EN?"en-GB":"fr-FR",{weekday:"long"});
+  const al=pv.altitude||(sel=="sfl"?2000:0),alt=al?TR(" · vers "," · around ")+Math.round(al/50)*50+" m":"";
+  fc.innerHTML=`<div class="fch"><b>${TR("Les 3 prochains jours","Next 3 days")}</b><small>Météo-France${alt}</small></div><div class="fcg">`+dl.time.slice(0,3).map((t,i)=>{const c=dl.weather_code[i],sn=dl.snowfall_sum?dl.snowfall_sum[i]||0:0,g=dl.wind_gusts_10m_max?dl.wind_gusts_10m_max[i]||0:0;
+   return `<div class="fd ${kind(c,sn)}"><span class="dj">${E(day(t,i))}</span><span class="fi" aria-hidden="true">${WI(c)}</span><span class="fw">${word(c,sn)}</span><span class="ft"><b>${T(dl.temperature_2m_max[i])}</b> / ${T(dl.temperature_2m_min[i])}</span>${sn>=0.5?`<span class="fs">❄ ${Math.round(sn)} cm</span>`:g>=60?`<span class="fv">${TR("Vent fort","Strong wind")}</span>`:""}</div>`}).join("")+`</div>`;fc.hidden=false}
  else{fc.hidden=true;fc.innerHTML=""}};
 draw();fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){MJ=j;draw()}}).catch(()=>{});
 }
@@ -261,13 +264,22 @@ draw();fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).t
 {const box=document.getElementById("inst"),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;let ev=null,no=false;try{no=localStorage.getItem("inst-x")=="1"}catch(e){}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
  if(!sa&&!no){addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;box.hidden=false});
-  if(ios){document.getElementById("instT").textContent="Dans Safari : touche Partager, puis « Sur l'écran d'accueil ». La carte s'ouvrira même sans réseau.";document.getElementById("instB").hidden=true;box.hidden=false}}
+  const EN=document.documentElement.lang=="en";if(EN)document.getElementById("instT").textContent="An icon on your home screen, and the map opens even without signal.";
+  if(ios){document.getElementById("instT").textContent=EN?"In Safari: tap Share, then “Add to Home Screen”. The map will open even without signal.":"Dans Safari : touche Partager, puis « Sur l'écran d'accueil ». La carte s'ouvrira même sans réseau.";document.getElementById("instB").hidden=true;box.hidden=false}}
  document.getElementById("instB").onclick=async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;box.hidden=true};
  document.getElementById("instX").onclick=()=>{box.hidden=true;try{localStorage.setItem("inst-x","1")}catch(e){}};}
 </script>
-<footer><div class="wrap">360 data est un projet indépendant d'information. Il montre des observations passées et ne remplace ni le bulletin d'estimation du risque d'avalanche du jour, ni l'avis des professionnels sur place. <a href="sources.html">Sources et avertissement</a>. · © 2026 360 data, tous droits réservés · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div></footer>
-<nav class="tabbar" aria-label="Navigation"><a class="on" aria-current="page" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Accueil</a><a href="carte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 7-13 4 6 3-4 6 11z"/><path d="m7.5 10 1.5 1 1.5-1"/></svg>Avalanches</a><a class="map" href="station.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><em>Stations</em></a><a href="comprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Comprendre</a><a href="chiffres.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>Chiffres</a></nav>
+<footer><div class="wrap" data-i="foot">360 data est un projet indépendant d'information. Il montre des observations passées et ne remplace ni le bulletin d'estimation du risque d'avalanche du jour, ni l'avis des professionnels sur place. <a href="sources.html">Sources et avertissement</a>. · © 2026 360 data, tous droits réservés · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div></footer>
+<nav class="tabbar" aria-label="Navigation"><a class="on" aria-current="page" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span data-i="n1">Accueil</span></a><a href="carte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 7-13 4 6 3-4 6 11z"/><path d="m7.5 10 1.5 1 1.5-1"/></svg><span data-i="tb2">Avalanches</span></a><a class="map" href="station.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><em data-i="n2">Stations</em></a><a href="comprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span data-i="n4">Comprendre</span></a><a href="chiffres.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span data-i="n5">Chiffres</span></a></nav>
 <script>document.querySelectorAll(".tt").forEach(b=>b.onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),n=cur=="light"?"dark":"light";r.dataset.theme=n;try{localStorage.setItem("theme2",n)}catch(e){}})</script>
+<script>
+{const EN=document.documentElement.lang=="en",lb=document.querySelector(".lg");
+ if(lb){lb.textContent=EN?"FR":"EN";lb.lang=EN?"fr":"en";lb.setAttribute("aria-label",EN?"Version française":"English version");lb.title=EN?"Français":"English";lb.onclick=()=>{try{localStorage.setItem("lang",EN?"fr":"en")}catch(e){}location.reload()}}
+ if(EN){const D={"n1": "Home", "n2": "Resorts", "n3": "3D avalanches", "n4": "Learn", "n5": "Figures", "tb2": "Avalanches", "kick": "Météo-France · updated every hour", "h1": "A 360° view of the slopes, the weather and safety.", "lead": "Everything about your ski resort, in one place. Free, no sign-up.", "instH": "Install 360 data on your phone", "instB": "Install", "stT": "Resort maps", "pick": "Choose your resort", "go": "See the map", "sosH": "EMERGENCY", "sosS": "Call ski patrol rescue and share your GPS position", "src": "Weather and avalanche danger: Météo-France. Life-threatening emergency: 112.", "avL": "3D avalanches", "avT": "Observed avalanches, on the terrain", "avP": "Every reported avalanche placed on the map: slope, aspect, altitude, date.", "med": "median slope", "avGo": "Explore in 3D →", "liveH": "Latest observed avalanches", "warnl": "⚠ <b>Past</b> avalanches, <b>approximate</b> positions, and many are never reported. They predict nothing and must not be used to decide on an outing: <a href=\"https://meteofrance.com/meteo-montagne\" target=\"_blank\" rel=\"noopener\">today's avalanche bulletin (Météo-France) ↗</a>", "t1": "Learn", "t1s": "Bulletin, wind, aspect, slope: the basics, clearly explained (in French).", "t2": "The figures", "t2s": "Which slopes, which months, which aspects (in French).", "t3s": "Where the data come from, and their limits (in French).", "foot": "360 data is an independent information project. It shows past observations and does not replace the daily avalanche danger bulletin or the advice of professionals on site. <a href=\"sources.html\">Sources and disclaimer</a> (in French). · © 2026 360 data, all rights reserved · <a href=\"mentions-legales.html\">Legal notice</a> · <a href=\"confidentialite.html\">Privacy</a>"};
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=D[e.dataset.i];if(v!=null)e.innerHTML=v});
+  [["#stQ","placeholder","Type your resort"],["#stTog","aria-label","See all resorts"],["#stList","aria-label","Resorts"],["#instX","aria-label","Hide"],[".tt","aria-label","Switch between light and dark theme"],[".tt","title","Light / dark theme"]].forEach(([s,a,v])=>document.querySelectorAll(s).forEach(e=>e.setAttribute(a,v)));
+  document.title="360 data · slopes, weather and safety for your ski resort"}}
+</script>
 <script data-goatcounter="https://360data.goatcounter.com/count" async src="vendor/goatcounter.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
