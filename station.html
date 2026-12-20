@@ -1252,10 +1252,11 @@ function offNote(){if(navigator.onLine)return;const h=MJ&&MJ.maj?new Date(MJ.maj
  toast(`<b>Pas de réseau.</b> La carte gardée, ta position GPS et le bouton Secours marchent quand même.${h?`<br><small>Météo et bulletin de ${h}.</small>`:""}`,8000)}
 addEventListener("offline",offNote);addEventListener("online",()=>toast("Réseau retrouvé.",2000));
 if(!navigator.onLine)setTimeout(offNote,1500);
-window.__st={ouvStats:()=>({p:D.pistes.filter(x=>x.st).length,pf:D.pistes.filter(x=>x.st=="ferme").map(x=>x.name),l:D.lifts.filter(x=>x.st).map(x=>x.n+":"+x.st)}),map,nearest,onPos,loadStation,get cur(){return cur}};
+window.__st={get last(){return last},get D(){return D},SBY,toast,esc,ouvStats:()=>({p:D.pistes.filter(x=>x.st).length,pf:D.pistes.filter(x=>x.st=="ferme").map(x=>x.name),l:D.lifts.filter(x=>x.st).map(x=>x.n+":"+x.st)}),map,nearest,onPos,loadStation,get cur(){return cur}};
 document.querySelector(".tt").onclick=()=>{const r=document.documentElement,c=r.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),n=c=="light"?"dark":"light";r.dataset.theme=n;try{localStorage.setItem("theme2",n)}catch(e){}};
 })();
 </script>
+<script src="amis.js"></script>
 <script data-goatcounter="https://360data.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="vendor/goatcounter.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
