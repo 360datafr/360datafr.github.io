@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-20T06:59+00:00",
+ "maj": "2026-12-20T07:55+00:00",
  "bera": {
   "massif": "Vanoise",
   "date": "2026-12-19T16:00:00",
@@ -57,8 +57,8 @@
    "station": "Montgellafrey",
    "alt": 1057,
    "km": 6,
-   "heure": "2026-12-20T06:00:00Z",
-   "temp": 1.2,
+   "heure": "2026-12-20T07:00:00Z",
+   "temp": 1.0,
    "vent_kmh": null,
    "rafale_kmh": null,
    "vent_dir": null,
@@ -69,34 +69,34 @@
    "station": "St-Martin-de-Belleville",
    "alt": 1443,
    "km": 12,
-   "heure": "2026-12-20T06:00:00Z",
-   "temp": -0.6,
+   "heure": "2026-12-20T07:00:00Z",
+   "temp": -0.4,
    "vent_kmh": null,
    "rafale_kmh": null,
    "vent_dir": null,
    "neige_cm": null,
-   "pluie_1h_mm": 0.1
+   "pluie_1h_mm": 0.0
   },
   {
    "station": "Val Thorens",
    "alt": 2277,
    "km": 22,
-   "heure": "2026-12-20T06:00:00Z",
-   "temp": -3.6,
+   "heure": "2026-12-20T07:00:00Z",
+   "temp": -3.8,
    "vent_kmh": null,
    "rafale_kmh": null,
    "vent_dir": null,
-   "neige_cm": 84,
-   "pluie_1h_mm": 1.3
+   "neige_cm": 87,
+   "pluie_1h_mm": 2.2
   },
   {
    "station": "La Masse",
    "alt": 2800,
    "km": 18,
-   "heure": "2026-12-20T06:00:00Z",
-   "temp": -7.0,
-   "vent_kmh": 15,
-   "rafale_kmh": 29,
+   "heure": "2026-12-20T07:00:00Z",
+   "temp": -7.3,
+   "vent_kmh": 17,
+   "rafale_kmh": 18,
    "vent_dir": "S",
    "neige_cm": null,
    "pluie_1h_mm": null
@@ -104,13 +104,13 @@
  ],
  "prevision": {
   "current": {
-   "time": "2026-12-20T07:45",
+   "time": "2026-12-20T08:45",
    "interval": 900,
-   "temperature_2m": -4.8,
-   "weather_code": 1,
-   "wind_speed_10m": 7.4,
-   "wind_direction_10m": 219,
-   "wind_gusts_10m": 19.4
+   "temperature_2m": -7.2,
+   "weather_code": 0,
+   "wind_speed_10m": 4.3,
+   "wind_direction_10m": 85,
+   "wind_gusts_10m": 4.7
   },
   "daily": {
    "time": [
@@ -124,7 +124,7 @@
     75
    ],
    "temperature_2m_min": [
-    -7.7,
+    -7.5,
     -9.8,
     -8.3
    ],
@@ -149,7 +149,7 @@
     19.4
    ],
    "wind_direction_10m_dominant": [
-    209,
+    210,
     170,
     251
    ]
@@ -213,13 +213,13 @@
    "nom": "L'Alpe d'Huez",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -4.8,
-     "weather_code": 3,
-     "wind_speed_10m": 4.6,
-     "wind_direction_10m": 72,
-     "wind_gusts_10m": 7.9
+     "temperature_2m": -4.1,
+     "weather_code": 1,
+     "wind_speed_10m": 4.7,
+     "wind_direction_10m": 122,
+     "wind_gusts_10m": 8.6
     },
     "daily": {
      "time": [
@@ -233,12 +233,12 @@
       75
      ],
      "temperature_2m_min": [
-      -5.3,
+      -4.6,
       -8.5,
       -6.9
      ],
      "temperature_2m_max": [
-      -0.7,
+      -0.6,
       -2.9,
       -1.6
      ],
@@ -258,7 +258,7 @@
       22.3
      ],
      "wind_direction_10m_dominant": [
-      93,
+      100,
       343,
       70
      ]
@@ -267,7 +267,7 @@
      [
       [
        1,
-       -4,
+       -3,
        0.3
       ],
       [
@@ -368,13 +368,13 @@
    "nom": "Arêches-Beaufort",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 1.2,
-     "weather_code": 3,
-     "wind_speed_10m": 0.5,
-     "wind_direction_10m": 315,
-     "wind_gusts_10m": 11.2
+     "temperature_2m": 0.9,
+     "weather_code": 1,
+     "wind_speed_10m": 2.1,
+     "wind_direction_10m": 149,
+     "wind_gusts_10m": 9.0
     },
     "daily": {
      "time": [
@@ -413,7 +413,7 @@
       15.8
      ],
      "wind_direction_10m_dominant": [
-      30,
+      54,
       47,
       341
      ]
@@ -523,13 +523,13 @@
    "nom": "Auron",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 1.3,
+     "temperature_2m": 1.4,
      "weather_code": 3,
-     "wind_speed_10m": 8.4,
-     "wind_direction_10m": 140,
-     "wind_gusts_10m": 20.2
+     "wind_speed_10m": 6.4,
+     "wind_direction_10m": 137,
+     "wind_gusts_10m": 19.1
     },
     "daily": {
      "time": [
@@ -675,13 +675,13 @@
    "nom": "Aussois",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
      "temperature_2m": -1.7,
      "weather_code": 73,
-     "wind_speed_10m": 3.7,
-     "wind_direction_10m": 299,
-     "wind_gusts_10m": 5.4
+     "wind_speed_10m": 3.6,
+     "wind_direction_10m": 53,
+     "wind_gusts_10m": 4.0
     },
     "daily": {
      "time": [
@@ -700,12 +700,12 @@
       -3.9
      ],
      "temperature_2m_max": [
-      3.2,
+      3.3,
       -0.5,
       1.5
      ],
      "snowfall_sum": [
-      3.36,
+      3.43,
       0.35,
       1.24
      ],
@@ -715,12 +715,12 @@
       4.3
      ],
      "wind_gusts_10m_max": [
-      25.6,
+      25.1,
       31.7,
       10.8
      ],
      "wind_direction_10m_dominant": [
-      204,
+      199,
       228,
       330
      ]
@@ -730,7 +730,7 @@
       [
        73,
        -1,
-       1.3
+       1.4
       ],
       [
        3,
@@ -829,13 +829,13 @@
    "nom": "Avoriaz",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -2.4,
-     "weather_code": 3,
-     "wind_speed_10m": 16.4,
-     "wind_direction_10m": 206,
-     "wind_gusts_10m": 30.2
+     "temperature_2m": -2.7,
+     "weather_code": 1,
+     "wind_speed_10m": 15.5,
+     "wind_direction_10m": 198,
+     "wind_gusts_10m": 29.2
     },
     "daily": {
      "time": [
@@ -854,7 +854,7 @@
       -5.3
      ],
      "temperature_2m_max": [
-      -0.7,
+      -0.6,
       -2.7,
       -2.7
      ],
@@ -874,7 +874,7 @@
       27.4
      ],
      "wind_direction_10m_dominant": [
-      219,
+      218,
       240,
       200
      ]
@@ -984,13 +984,13 @@
    "nom": "Bonneval-sur-Arc",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -4.0,
+     "temperature_2m": -3.8,
      "weather_code": 71,
-     "wind_speed_10m": 0.8,
-     "wind_direction_10m": 297,
-     "wind_gusts_10m": 11.9
+     "wind_speed_10m": 5.4,
+     "wind_direction_10m": 222,
+     "wind_gusts_10m": 18.7
     },
     "daily": {
      "time": [
@@ -1014,7 +1014,7 @@
       -4.0
      ],
      "snowfall_sum": [
-      3.03,
+      2.94,
       1.33,
       1.0
      ],
@@ -1024,12 +1024,12 @@
       4.9
      ],
      "wind_gusts_10m_max": [
-      19.4,
+      18.4,
       29.9,
       9.0
      ],
      "wind_direction_10m_dominant": [
-      238,
+      237,
       173,
       207
      ]
@@ -1039,7 +1039,7 @@
       [
        71,
        -3,
-       0.5
+       0.4
       ],
       [
        2,
@@ -1138,13 +1138,13 @@
    "nom": "La Bresse-Hohneck",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 1.6,
+     "temperature_2m": 1.3,
      "weather_code": 0,
-     "wind_speed_10m": 10.5,
-     "wind_direction_10m": 202,
-     "wind_gusts_10m": 29.9
+     "wind_speed_10m": 8.1,
+     "wind_direction_10m": 201,
+     "wind_gusts_10m": 22.0
     },
     "daily": {
      "time": [
@@ -1158,12 +1158,12 @@
       73
      ],
      "temperature_2m_min": [
-      1.2,
+      1.3,
       0.3,
       -1.7
      ],
      "temperature_2m_max": [
-      3.7,
+      3.8,
       1.9,
       1.5
      ],
@@ -1173,17 +1173,17 @@
       1.24
      ],
      "wind_speed_10m_max": [
-      16.2,
+      17.5,
       13.2,
       15.3
      ],
      "wind_gusts_10m_max": [
-      45.2,
+      45.8,
       36.4,
       42.8
      ],
      "wind_direction_10m_dominant": [
-      209,
+      210,
       237,
       237
      ]
@@ -1263,13 +1263,13 @@
    "nom": "Les Carroz d'Arâches",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
      "temperature_2m": 2.5,
-     "weather_code": 3,
-     "wind_speed_10m": 11.6,
-     "wind_direction_10m": 187,
-     "wind_gusts_10m": 23.4
+     "weather_code": 1,
+     "wind_speed_10m": 11.5,
+     "wind_direction_10m": 180,
+     "wind_gusts_10m": 25.2
     },
     "daily": {
      "time": [
@@ -1418,13 +1418,13 @@
    "nom": "Chamonix-Mont-Blanc",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 1.7,
-     "weather_code": 3,
-     "wind_speed_10m": 1.5,
-     "wind_direction_10m": 284,
-     "wind_gusts_10m": 2.5
+     "temperature_2m": 1.9,
+     "weather_code": 2,
+     "wind_speed_10m": 2.2,
+     "wind_direction_10m": 360,
+     "wind_gusts_10m": 4.3
     },
     "daily": {
      "time": [
@@ -1463,7 +1463,7 @@
       14.8
      ],
      "wind_direction_10m_dominant": [
-      318,
+      319,
       303,
       337
      ]
@@ -1573,13 +1573,13 @@
    "nom": "Chamrousse",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.8,
-     "weather_code": 2,
-     "wind_speed_10m": 6.5,
-     "wind_direction_10m": 177,
-     "wind_gusts_10m": 18.0
+     "temperature_2m": -1.1,
+     "weather_code": 0,
+     "wind_speed_10m": 6.8,
+     "wind_direction_10m": 162,
+     "wind_gusts_10m": 15.1
     },
     "daily": {
      "time": [
@@ -1618,7 +1618,7 @@
       28.4
      ],
      "wind_direction_10m_dominant": [
-      217,
+      218,
       356,
       277
      ]
@@ -1728,13 +1728,13 @@
    "nom": "Châtel",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 1.3,
+     "temperature_2m": 1.5,
      "weather_code": 3,
-     "wind_speed_10m": 5.1,
-     "wind_direction_10m": 176,
-     "wind_gusts_10m": 19.8
+     "wind_speed_10m": 2.7,
+     "wind_direction_10m": 113,
+     "wind_gusts_10m": 15.5
     },
     "daily": {
      "time": [
@@ -1753,7 +1753,7 @@
       -2.3
      ],
      "temperature_2m_max": [
-      4.6,
+      4.7,
       1.2,
       1.3
      ],
@@ -1773,7 +1773,7 @@
       22.0
      ],
      "wind_direction_10m_dominant": [
-      192,
+      189,
       40,
       70
      ]
@@ -1883,13 +1883,13 @@
    "nom": "Combloux",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 2.7,
-     "weather_code": 3,
-     "wind_speed_10m": 5.2,
-     "wind_direction_10m": 192,
-     "wind_gusts_10m": 18.0
+     "temperature_2m": 2.8,
+     "weather_code": 1,
+     "wind_speed_10m": 7.4,
+     "wind_direction_10m": 223,
+     "wind_gusts_10m": 25.6
     },
     "daily": {
      "time": [
@@ -1908,7 +1908,7 @@
       -0.6
      ],
      "temperature_2m_max": [
-      5.3,
+      5.4,
       3.0,
       3.6
      ],
@@ -1928,7 +1928,7 @@
       38.3
      ],
      "wind_direction_10m_dominant": [
-      195,
+      197,
       183,
       184
      ]
@@ -2038,13 +2038,13 @@
    "nom": "Les Contamines-Montjoie",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.1,
+     "temperature_2m": 0.0,
      "weather_code": 3,
-     "wind_speed_10m": 8.3,
-     "wind_direction_10m": 214,
-     "wind_gusts_10m": 20.2
+     "wind_speed_10m": 4.3,
+     "wind_direction_10m": 222,
+     "wind_gusts_10m": 19.8
     },
     "daily": {
      "time": [
@@ -2063,7 +2063,7 @@
       -5.0
      ],
      "temperature_2m_max": [
-      1.9,
+      2.0,
       -0.5,
       -0.2
      ],
@@ -2078,12 +2078,12 @@
       7.9
      ],
      "wind_gusts_10m_max": [
-      24.1,
+      24.3,
       13.0,
       19.8
      ],
      "wind_direction_10m_dominant": [
-      216,
+      214,
       185,
       293
      ]
@@ -2193,13 +2193,13 @@
    "nom": "Courchevel",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -2.0,
+     "temperature_2m": -2.4,
      "weather_code": 73,
-     "wind_speed_10m": 4.5,
-     "wind_direction_10m": 61,
-     "wind_gusts_10m": 8.6
+     "wind_speed_10m": 2.8,
+     "wind_direction_10m": 50,
+     "wind_gusts_10m": 6.8
     },
     "daily": {
      "time": [
@@ -2238,7 +2238,7 @@
       14.8
      ],
      "wind_direction_10m_dominant": [
-      42,
+      46,
       316,
       279
      ]
@@ -2348,13 +2348,13 @@
    "nom": "Crest-Voland",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.3,
-     "weather_code": 1,
-     "wind_speed_10m": 3.1,
-     "wind_direction_10m": 135,
-     "wind_gusts_10m": 4.0
+     "temperature_2m": -0.6,
+     "weather_code": 0,
+     "wind_speed_10m": 5.2,
+     "wind_direction_10m": 102,
+     "wind_gusts_10m": 6.8
     },
     "daily": {
      "time": [
@@ -2503,13 +2503,13 @@
    "nom": "Les 2 Alpes",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -2.3,
-     "weather_code": 3,
-     "wind_speed_10m": 6.4,
-     "wind_direction_10m": 16,
-     "wind_gusts_10m": 10.1
+     "temperature_2m": -2.9,
+     "weather_code": 0,
+     "wind_speed_10m": 2.5,
+     "wind_direction_10m": 352,
+     "wind_gusts_10m": 3.2
     },
     "daily": {
      "time": [
@@ -2543,12 +2543,12 @@
       5.5
      ],
      "wind_gusts_10m_max": [
-      19.8,
+      20.0,
       12.6,
       19.4
      ],
      "wind_direction_10m_dominant": [
-      255,
+      252,
       241,
       332
      ]
@@ -2562,7 +2562,7 @@
       ],
       [
        73,
-       1,
+       2,
        0.5
       ],
       [
@@ -2658,13 +2658,13 @@
    "nom": "Flaine",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.7,
-     "weather_code": 3,
-     "wind_speed_10m": 12.8,
-     "wind_direction_10m": 190,
-     "wind_gusts_10m": 33.5
+     "temperature_2m": -1.2,
+     "weather_code": 1,
+     "wind_speed_10m": 11.1,
+     "wind_direction_10m": 193,
+     "wind_gusts_10m": 28.8
     },
     "daily": {
      "time": [
@@ -2813,13 +2813,13 @@
    "nom": "Flumet",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 0.6,
+     "temperature_2m": 0.3,
      "weather_code": 0,
-     "wind_speed_10m": 3.1,
-     "wind_direction_10m": 315,
-     "wind_gusts_10m": 2.5
+     "wind_speed_10m": 0.7,
+     "wind_direction_10m": 360,
+     "wind_gusts_10m": 5.8
     },
     "daily": {
      "time": [
@@ -2968,13 +2968,13 @@
    "nom": "Le Grand-Bornand",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -3.6,
-     "weather_code": 3,
-     "wind_speed_10m": 6.3,
-     "wind_direction_10m": 211,
-     "wind_gusts_10m": 14.0
+     "temperature_2m": -4.0,
+     "weather_code": 1,
+     "wind_speed_10m": 5.2,
+     "wind_direction_10m": 205,
+     "wind_gusts_10m": 10.8
     },
     "daily": {
      "time": [
@@ -2993,7 +2993,7 @@
       -5.3
      ],
      "temperature_2m_max": [
-      1.2,
+      1.1,
       -1.3,
       -0.5
      ],
@@ -3003,7 +3003,7 @@
       7.7
      ],
      "wind_speed_10m_max": [
-      8.9,
+      9.1,
       5.3,
       7.6
      ],
@@ -3013,7 +3013,7 @@
       25.8
      ],
      "wind_direction_10m_dominant": [
-      207,
+      206,
       156,
       351
      ]
@@ -3123,13 +3123,13 @@
    "nom": "Isola 2000",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -1.2,
-     "weather_code": 51,
-     "wind_speed_10m": 20.4,
-     "wind_direction_10m": 226,
-     "wind_gusts_10m": 33.5
+     "temperature_2m": -2.1,
+     "weather_code": 2,
+     "wind_speed_10m": 19.7,
+     "wind_direction_10m": 204,
+     "wind_gusts_10m": 34.9
     },
     "daily": {
      "time": [
@@ -3153,7 +3153,7 @@
       -4.8
      ],
      "snowfall_sum": [
-      3.73,
+      3.85,
       0.0,
       5.48
      ],
@@ -3168,7 +3168,7 @@
       49.0
      ],
      "wind_direction_10m_dominant": [
-      210,
+      215,
       12,
       48
      ]
@@ -3178,7 +3178,7 @@
       [
        73,
        -2,
-       1.1
+       1.2
       ],
       [
        1,
@@ -3275,13 +3275,13 @@
    "nom": "La Clusaz",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
      "temperature_2m": 1.9,
      "weather_code": 0,
-     "wind_speed_10m": 7.2,
-     "wind_direction_10m": 186,
-     "wind_gusts_10m": 27.0
+     "wind_speed_10m": 5.4,
+     "wind_direction_10m": 200,
+     "wind_gusts_10m": 23.8
     },
     "daily": {
      "time": [
@@ -3300,7 +3300,7 @@
       -2.4
      ],
      "temperature_2m_max": [
-      3.8,
+      3.7,
       0.7,
       1.3
      ],
@@ -3430,13 +3430,13 @@
    "nom": "La Grave-La Meije",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -4.4,
+     "temperature_2m": -4.9,
      "weather_code": 73,
      "wind_speed_10m": 5.7,
      "wind_direction_10m": 35,
-     "wind_gusts_10m": 10.4
+     "wind_gusts_10m": 4.7
     },
     "daily": {
      "time": [
@@ -3460,7 +3460,7 @@
       -4.4
      ],
      "snowfall_sum": [
-      12.3,
+      12.09,
       0.7,
       3.34
      ],
@@ -3475,7 +3475,7 @@
       29.5
      ],
      "wind_direction_10m_dominant": [
-      36,
+      35,
       239,
       38
      ]
@@ -3485,12 +3485,12 @@
       [
        73,
        -5,
-       2.3
+       2.2
       ],
       [
        73,
        -4,
-       2.6
+       2.4
       ],
       [
        71,
@@ -3589,13 +3589,13 @@
    "nom": "La Plagne",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -2.4,
-     "weather_code": 73,
-     "wind_speed_10m": 3.6,
-     "wind_direction_10m": 233,
-     "wind_gusts_10m": 19.1
+     "temperature_2m": -3.3,
+     "weather_code": 3,
+     "wind_speed_10m": 3.4,
+     "wind_direction_10m": 148,
+     "wind_gusts_10m": 13.0
     },
     "daily": {
      "time": [
@@ -3609,7 +3609,7 @@
       73
      ],
      "temperature_2m_min": [
-      -4.7,
+      -4.6,
       -9.2,
       -8.4
      ],
@@ -3744,13 +3744,13 @@
    "nom": "La Rosière",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -3.2,
+     "temperature_2m": -3.0,
      "weather_code": 71,
-     "wind_speed_10m": 2.3,
-     "wind_direction_10m": 198,
-     "wind_gusts_10m": 8.6
+     "wind_speed_10m": 2.4,
+     "wind_direction_10m": 117,
+     "wind_gusts_10m": 12.2
     },
     "daily": {
      "time": [
@@ -3779,7 +3779,7 @@
       1.02
      ],
      "wind_speed_10m_max": [
-      6.9,
+      7.2,
       7.7,
       6.0
      ],
@@ -3789,7 +3789,7 @@
       14.8
      ],
      "wind_direction_10m_dominant": [
-      246,
+      244,
       297,
       331
      ]
@@ -3899,13 +3899,13 @@
    "nom": "Les Arcs",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -4.9,
-     "weather_code": 75,
-     "wind_speed_10m": 4.8,
-     "wind_direction_10m": 243,
-     "wind_gusts_10m": 18.7
+     "temperature_2m": -4.8,
+     "weather_code": 73,
+     "wind_speed_10m": 3.2,
+     "wind_direction_10m": 207,
+     "wind_gusts_10m": 14.0
     },
     "daily": {
      "time": [
@@ -3924,7 +3924,7 @@
       -10.2
      ],
      "temperature_2m_max": [
-      -3.4,
+      -3.3,
       -5.5,
       -5.8
      ],
@@ -3944,7 +3944,7 @@
       14.0
      ],
      "wind_direction_10m_dominant": [
-      261,
+      260,
       249,
       38
      ]
@@ -3958,7 +3958,7 @@
       ],
       [
        3,
-       -4,
+       -3,
        0
       ],
       [
@@ -4054,13 +4054,13 @@
    "nom": "Les Gets",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 1.1,
-     "weather_code": 3,
-     "wind_speed_10m": 12.6,
-     "wind_direction_10m": 193,
-     "wind_gusts_10m": 33.1
+     "temperature_2m": 1.0,
+     "weather_code": 1,
+     "wind_speed_10m": 10.4,
+     "wind_direction_10m": 194,
+     "wind_gusts_10m": 26.3
     },
     "daily": {
      "time": [
@@ -4079,7 +4079,7 @@
       -2.2
      ],
      "temperature_2m_max": [
-      3.5,
+      3.7,
       0.5,
       1.1
      ],
@@ -4089,17 +4089,17 @@
       5.51
      ],
      "wind_speed_10m_max": [
-      14.2,
+      13.6,
       8.9,
       13.0
      ],
      "wind_gusts_10m_max": [
-      34.3,
+      34.0,
       19.8,
       28.4
      ],
      "wind_direction_10m_dominant": [
-      210,
+      211,
       210,
       228
      ]
@@ -4209,13 +4209,13 @@
    "nom": "Les Houches",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.6,
-     "weather_code": 3,
-     "wind_speed_10m": 6.1,
-     "wind_direction_10m": 273,
-     "wind_gusts_10m": 19.1
+     "temperature_2m": -0.8,
+     "weather_code": 1,
+     "wind_speed_10m": 2.7,
+     "wind_direction_10m": 247,
+     "wind_gusts_10m": 10.4
     },
     "daily": {
      "time": [
@@ -4229,7 +4229,7 @@
       73
      ],
      "temperature_2m_min": [
-      -2.3,
+      -2.2,
       -5.0,
       -4.6
      ],
@@ -4364,13 +4364,13 @@
    "nom": "Les Orres",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
      "temperature_2m": -0.1,
      "weather_code": 73,
-     "wind_speed_10m": 5.7,
-     "wind_direction_10m": 55,
-     "wind_gusts_10m": 15.5
+     "wind_speed_10m": 1.9,
+     "wind_direction_10m": 22,
+     "wind_gusts_10m": 11.2
     },
     "daily": {
      "time": [
@@ -4394,7 +4394,7 @@
       2.4
      ],
      "snowfall_sum": [
-      3.29,
+      3.08,
       0.0,
       1.24
      ],
@@ -4409,7 +4409,7 @@
       34.6
      ],
      "wind_direction_10m_dominant": [
-      57,
+      54,
       143,
       46
      ]
@@ -4419,7 +4419,7 @@
       [
        73,
        0,
-       1.7
+       1.5
       ],
       [
        3,
@@ -4523,13 +4523,13 @@
    "nom": "Les Saisies",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -1.8,
-     "weather_code": 1,
-     "wind_speed_10m": 7.6,
+     "temperature_2m": -3.1,
+     "weather_code": 0,
+     "wind_speed_10m": 7.1,
      "wind_direction_10m": 225,
-     "wind_gusts_10m": 16.6
+     "wind_gusts_10m": 15.8
     },
     "daily": {
      "time": [
@@ -4558,17 +4558,17 @@
       4.8
      ],
      "wind_speed_10m_max": [
-      12.5,
+      13.8,
       8.7,
       8.7
      ],
      "wind_gusts_10m_max": [
-      29.2,
+      29.8,
       19.4,
       16.9
      ],
      "wind_direction_10m_dominant": [
-      226,
+      227,
       238,
       222
      ]
@@ -4678,13 +4678,13 @@
    "nom": "Manigod",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -2.7,
+     "temperature_2m": -3.4,
      "weather_code": 0,
-     "wind_speed_10m": 10.4,
-     "wind_direction_10m": 178,
-     "wind_gusts_10m": 29.9
+     "wind_speed_10m": 9.2,
+     "wind_direction_10m": 169,
+     "wind_gusts_10m": 25.6
     },
     "daily": {
      "time": [
@@ -4698,7 +4698,7 @@
       73
      ],
      "temperature_2m_min": [
-      -3.5,
+      -3.6,
       -5.7,
       -5.0
      ],
@@ -4713,7 +4713,7 @@
       5.72
      ],
      "wind_speed_10m_max": [
-      14.1,
+      13.7,
       10.0,
       16.2
      ],
@@ -4723,7 +4723,7 @@
       35.3
      ],
      "wind_direction_10m_dominant": [
-      200,
+      199,
       214,
       198
      ]
@@ -4833,13 +4833,13 @@
    "nom": "Megève",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 1.2,
-     "weather_code": 3,
-     "wind_speed_10m": 4.0,
-     "wind_direction_10m": 207,
-     "wind_gusts_10m": 7.9
+     "temperature_2m": 0.8,
+     "weather_code": 1,
+     "wind_speed_10m": 5.3,
+     "wind_direction_10m": 208,
+     "wind_gusts_10m": 10.4
     },
     "daily": {
      "time": [
@@ -4858,7 +4858,7 @@
       -2.5
      ],
      "temperature_2m_max": [
-      3.5,
+      3.6,
       0.9,
       2.2
      ],
@@ -4988,13 +4988,13 @@
    "nom": "Les Menuires",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -1.4,
-     "weather_code": 73,
-     "wind_speed_10m": 1.8,
-     "wind_direction_10m": 307,
-     "wind_gusts_10m": 10.4
+     "temperature_2m": -2.0,
+     "weather_code": 71,
+     "wind_speed_10m": 2.6,
+     "wind_direction_10m": 304,
+     "wind_gusts_10m": 13.0
     },
     "daily": {
      "time": [
@@ -5008,7 +5008,7 @@
       73
      ],
      "temperature_2m_min": [
-      -4.1,
+      -4.0,
       -8.7,
       -7.9
      ],
@@ -5033,7 +5033,7 @@
       15.1
      ],
      "wind_direction_10m_dominant": [
-      87,
+      79,
       299,
       44
      ]
@@ -5143,13 +5143,13 @@
    "nom": "Méribel",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.8,
-     "weather_code": 71,
-     "wind_speed_10m": 5.5,
-     "wind_direction_10m": 101,
-     "wind_gusts_10m": 2.9
+     "temperature_2m": -1.1,
+     "weather_code": 1,
+     "wind_speed_10m": 5.2,
+     "wind_direction_10m": 106,
+     "wind_gusts_10m": 0.7
     },
     "daily": {
      "time": [
@@ -5188,7 +5188,7 @@
       14.8
      ],
      "wind_direction_10m_dominant": [
-      54,
+      57,
       11,
       289
      ]
@@ -5298,13 +5298,13 @@
    "nom": "Montgenèvre",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.8,
+     "temperature_2m": -0.6,
      "weather_code": 73,
-     "wind_speed_10m": 10.1,
-     "wind_direction_10m": 274,
-     "wind_gusts_10m": 28.1
+     "wind_speed_10m": 6.8,
+     "wind_direction_10m": 267,
+     "wind_gusts_10m": 17.6
     },
     "daily": {
      "time": [
@@ -5328,12 +5328,12 @@
       -0.3
      ],
      "snowfall_sum": [
-      5.39,
+      5.32,
       0.0,
       1.31
      ],
      "wind_speed_10m_max": [
-      13.8,
+      14.1,
       9.2,
       5.6
      ],
@@ -5343,7 +5343,7 @@
       23.0
      ],
      "wind_direction_10m_dominant": [
-      269,
+      268,
       248,
       351
      ]
@@ -5457,13 +5457,13 @@
    "nom": "Morzine",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 1.4,
-     "weather_code": 3,
-     "wind_speed_10m": 8.8,
-     "wind_direction_10m": 171,
-     "wind_gusts_10m": 27.0
+     "temperature_2m": 1.2,
+     "weather_code": 1,
+     "wind_speed_10m": 7.6,
+     "wind_direction_10m": 180,
+     "wind_gusts_10m": 24.5
     },
     "daily": {
      "time": [
@@ -5482,7 +5482,7 @@
       -2.6
      ],
      "temperature_2m_max": [
-      4.8,
+      5.0,
       2.1,
       1.7
      ],
@@ -5502,7 +5502,7 @@
       21.6
      ],
      "wind_direction_10m_dominant": [
-      165,
+      167,
       175,
       233
      ]
@@ -5612,13 +5612,13 @@
    "nom": "Notre-Dame-de-Bellecombe",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.8,
-     "weather_code": 1,
-     "wind_speed_10m": 8.5,
-     "wind_direction_10m": 168,
-     "wind_gusts_10m": 21.6
+     "temperature_2m": -2.1,
+     "weather_code": 0,
+     "wind_speed_10m": 5.6,
+     "wind_direction_10m": 195,
+     "wind_gusts_10m": 10.4
     },
     "daily": {
      "time": [
@@ -5637,7 +5637,7 @@
       -4.8
      ],
      "temperature_2m_max": [
-      1.4,
+      1.5,
       -0.9,
       -1.3
      ],
@@ -5767,13 +5767,13 @@
    "nom": "Orcières Merlette 1850",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.0,
-     "weather_code": 71,
-     "wind_speed_10m": 2.3,
-     "wind_direction_10m": 309,
-     "wind_gusts_10m": 7.6
+     "temperature_2m": -0.4,
+     "weather_code": 2,
+     "wind_speed_10m": 4.4,
+     "wind_direction_10m": 279,
+     "wind_gusts_10m": 11.5
     },
     "daily": {
      "time": [
@@ -5792,7 +5792,7 @@
       -4.4
      ],
      "temperature_2m_max": [
-      0.9,
+      1.0,
       1.1,
       0.7
      ],
@@ -5812,7 +5812,7 @@
       50.0
      ],
      "wind_direction_10m_dominant": [
-      294,
+      295,
       100,
       51
      ]
@@ -5923,13 +5923,13 @@
    "nom": "Pralognan-la-Vanoise",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 1.2,
-     "weather_code": 61,
+     "temperature_2m": 1.4,
+     "weather_code": 53,
      "wind_speed_10m": 2.9,
      "wind_direction_10m": 263,
-     "wind_gusts_10m": 6.5
+     "wind_gusts_10m": 5.4
     },
     "daily": {
      "time": [
@@ -5953,12 +5953,12 @@
       0.8
      ],
      "snowfall_sum": [
-      6.37,
+      6.3,
       3.64,
       1.84
      ],
      "wind_speed_10m_max": [
-      5.8,
+      5.4,
       5.0,
       4.8
      ],
@@ -5968,7 +5968,7 @@
       15.1
      ],
      "wind_direction_10m_dominant": [
-      319,
+      308,
       62,
       310
      ]
@@ -5977,7 +5977,7 @@
      [
       [
        61,
-       2,
+       1,
        3.1
       ],
       [
@@ -6078,13 +6078,13 @@
    "nom": "Pra Loup",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.1,
-     "weather_code": 51,
-     "wind_speed_10m": 1.5,
-     "wind_direction_10m": 45,
-     "wind_gusts_10m": 7.9
+     "temperature_2m": -0.3,
+     "weather_code": 71,
+     "wind_speed_10m": 0.8,
+     "wind_direction_10m": 117,
+     "wind_gusts_10m": 6.1
     },
     "daily": {
      "time": [
@@ -6108,7 +6108,7 @@
       1.6
      ],
      "snowfall_sum": [
-      1.33,
+      0.91,
       0.14,
       0.61
      ],
@@ -6133,7 +6133,7 @@
       [
        51,
        0,
-       0.7
+       0.3
       ],
       [
        3,
@@ -6230,13 +6230,13 @@
    "nom": "Praz-sur-Arly",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 0.7,
-     "weather_code": 3,
+     "temperature_2m": -0.2,
+     "weather_code": 1,
      "wind_speed_10m": 5.7,
-     "wind_direction_10m": 252,
-     "wind_gusts_10m": 12.2
+     "wind_direction_10m": 198,
+     "wind_gusts_10m": 10.4
     },
     "daily": {
      "time": [
@@ -6275,7 +6275,7 @@
       22.7
      ],
      "wind_direction_10m_dominant": [
-      248,
+      249,
       238,
       303
      ]
@@ -6385,13 +6385,13 @@
    "nom": "Puy-Saint-Vincent",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.3,
+     "temperature_2m": -0.5,
      "weather_code": 73,
-     "wind_speed_10m": 2.9,
-     "wind_direction_10m": 360,
-     "wind_gusts_10m": 9.0
+     "wind_speed_10m": 2.1,
+     "wind_direction_10m": 31,
+     "wind_gusts_10m": 16.6
     },
     "daily": {
      "time": [
@@ -6415,7 +6415,7 @@
       2.1
      ],
      "snowfall_sum": [
-      1.09,
+      1.02,
       0.0,
       0.95
      ],
@@ -6430,7 +6430,7 @@
       19.8
      ],
      "wind_direction_10m_dominant": [
-      14,
+      5,
       207,
       323
      ]
@@ -6445,7 +6445,7 @@
       [
        73,
        2,
-       0.3
+       0.2
       ],
       [
        3,
@@ -6541,13 +6541,13 @@
    "nom": "Risoul 1850",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 0.0,
-     "weather_code": 71,
-     "wind_speed_10m": 2.8,
-     "wind_direction_10m": 320,
-     "wind_gusts_10m": 10.8
+     "temperature_2m": -0.1,
+     "weather_code": 73,
+     "wind_speed_10m": 1.5,
+     "wind_direction_10m": 104,
+     "wind_gusts_10m": 9.7
     },
     "daily": {
      "time": [
@@ -6571,7 +6571,7 @@
       2.1
      ],
      "snowfall_sum": [
-      1.47,
+      1.54,
       0.07,
       0.39
      ],
@@ -6586,7 +6586,7 @@
       34.6
      ],
      "wind_direction_10m_dominant": [
-      62,
+      63,
       206,
       44
      ]
@@ -6596,7 +6596,7 @@
       [
        71,
        0,
-       0.6
+       0.7
       ],
       [
        0,
@@ -6700,13 +6700,13 @@
    "nom": "Samoëns",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 0.7,
-     "weather_code": 3,
-     "wind_speed_10m": 4.9,
-     "wind_direction_10m": 197,
-     "wind_gusts_10m": 7.9
+     "temperature_2m": 0.5,
+     "weather_code": 2,
+     "wind_speed_10m": 3.0,
+     "wind_direction_10m": 166,
+     "wind_gusts_10m": 7.6
     },
     "daily": {
      "time": [
@@ -6745,7 +6745,7 @@
       10.8
      ],
      "wind_direction_10m_dominant": [
-      219,
+      228,
       144,
       258
      ]
@@ -6855,13 +6855,13 @@
    "nom": "La Schlucht",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
      "temperature_2m": 0.5,
      "weather_code": 0,
-     "wind_speed_10m": 7.0,
-     "wind_direction_10m": 235,
-     "wind_gusts_10m": 25.2
+     "wind_speed_10m": 8.7,
+     "wind_direction_10m": 240,
+     "wind_gusts_10m": 25.6
     },
     "daily": {
      "time": [
@@ -6875,12 +6875,12 @@
       73
      ],
      "temperature_2m_min": [
-      0.4,
+      0.3,
       -0.6,
       -2.1
      ],
      "temperature_2m_max": [
-      2.8,
+      2.9,
       1.0,
       0.2
      ],
@@ -6895,12 +6895,12 @@
       12.3
      ],
      "wind_gusts_10m_max": [
-      35.9,
+      35.4,
       38.5,
       44.3
      ],
      "wind_direction_10m_dominant": [
-      231,
+      232,
       269,
       261
      ]
@@ -6980,13 +6980,13 @@
    "nom": "Les 7 Laux",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -4.3,
-     "weather_code": 3,
-     "wind_speed_10m": 14.9,
-     "wind_direction_10m": 188,
-     "wind_gusts_10m": 25.6
+     "temperature_2m": -4.8,
+     "weather_code": 1,
+     "wind_speed_10m": 9.2,
+     "wind_direction_10m": 206,
+     "wind_gusts_10m": 17.6
     },
     "daily": {
      "time": [
@@ -7000,7 +7000,7 @@
       75
      ],
      "temperature_2m_min": [
-      -5.4,
+      -5.2,
       -7.0,
       -5.2
      ],
@@ -7025,7 +7025,7 @@
       28.8
      ],
      "wind_direction_10m_dominant": [
-      230,
+      228,
       287,
       322
      ]
@@ -7135,13 +7135,13 @@
    "nom": "Serre Chevalier",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.9,
+     "temperature_2m": -0.8,
      "weather_code": 51,
-     "wind_speed_10m": 2.5,
-     "wind_direction_10m": 262,
-     "wind_gusts_10m": 9.0
+     "wind_speed_10m": 4.9,
+     "wind_direction_10m": 253,
+     "wind_gusts_10m": 6.5
     },
     "daily": {
      "time": [
@@ -7165,7 +7165,7 @@
       0.8
      ],
      "snowfall_sum": [
-      1.54,
+      1.47,
       0.0,
       1.66
      ],
@@ -7180,7 +7180,7 @@
       17.6
      ],
      "wind_direction_10m_dominant": [
-      132,
+      131,
       295,
       339
      ]
@@ -7190,7 +7190,7 @@
       [
        71,
        -1,
-       0.3
+       0.2
       ],
       [
        3,
@@ -7291,13 +7291,13 @@
    "nom": "Saint-François-Longchamp",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -4.1,
+     "temperature_2m": -5.6,
      "weather_code": 0,
-     "wind_speed_10m": 7.4,
-     "wind_direction_10m": 209,
-     "wind_gusts_10m": 19.1
+     "wind_speed_10m": 1.1,
+     "wind_direction_10m": 360,
+     "wind_gusts_10m": 2.9
     },
     "daily": {
      "time": [
@@ -7316,7 +7316,7 @@
       -6.5
      ],
      "temperature_2m_max": [
-      -1.6,
+      -1.5,
       -2.4,
       -1.9
      ],
@@ -7446,13 +7446,13 @@
    "nom": "Saint-Gervais Mont-Blanc",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 0.6,
-     "weather_code": 3,
-     "wind_speed_10m": 5.4,
-     "wind_direction_10m": 172,
-     "wind_gusts_10m": 6.8
+     "temperature_2m": 0.1,
+     "weather_code": 1,
+     "wind_speed_10m": 9.1,
+     "wind_direction_10m": 198,
+     "wind_gusts_10m": 9.7
     },
     "daily": {
      "time": [
@@ -7471,7 +7471,7 @@
       -2.8
      ],
      "temperature_2m_max": [
-      3.3,
+      3.4,
       0.7,
       1.4
      ],
@@ -7481,7 +7481,7 @@
       0.54
      ],
      "wind_speed_10m_max": [
-      10.6,
+      10.4,
       4.4,
       5.0
      ],
@@ -7491,7 +7491,7 @@
       12.2
      ],
      "wind_direction_10m_dominant": [
-      191,
+      194,
       181,
       193
      ]
@@ -7601,13 +7601,13 @@
    "nom": "Saint-Martin-de-Belleville",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 0.4,
-     "weather_code": 3,
-     "wind_speed_10m": 1.4,
-     "wind_direction_10m": 90,
-     "wind_gusts_10m": 12.2
+     "temperature_2m": -0.2,
+     "weather_code": 1,
+     "wind_speed_10m": 1.1,
+     "wind_direction_10m": 252,
+     "wind_gusts_10m": 2.5
     },
     "daily": {
      "time": [
@@ -7626,7 +7626,7 @@
       -3.1
      ],
      "temperature_2m_max": [
-      3.5,
+      3.6,
       0.1,
       -0.3
      ],
@@ -7646,7 +7646,7 @@
       15.8
      ],
      "wind_direction_10m_dominant": [
-      341,
+      347,
       88,
       39
      ]
@@ -7756,13 +7756,13 @@
    "nom": "SuperDévoluy",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -8.9,
+     "temperature_2m": -10.5,
      "weather_code": 1,
-     "wind_speed_10m": 6.5,
-     "wind_direction_10m": 270,
-     "wind_gusts_10m": 24.8
+     "wind_speed_10m": 1.8,
+     "wind_direction_10m": 349,
+     "wind_gusts_10m": 13.0
     },
     "daily": {
      "time": [
@@ -7786,7 +7786,7 @@
       -5.8
      ],
      "snowfall_sum": [
-      11.04,
+      10.92,
       3.01,
       4.25
      ],
@@ -7816,7 +7816,7 @@
       [
        73,
        -6,
-       2.5
+       2.4
       ],
       [
        73,
@@ -7915,13 +7915,13 @@
    "nom": "Les Sybelles",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -3.5,
+     "temperature_2m": -3.2,
      "weather_code": 0,
-     "wind_speed_10m": 9.5,
-     "wind_direction_10m": 25,
-     "wind_gusts_10m": 7.6
+     "wind_speed_10m": 4.6,
+     "wind_direction_10m": 342,
+     "wind_gusts_10m": 1.8
     },
     "daily": {
      "time": [
@@ -7935,12 +7935,12 @@
       73
      ],
      "temperature_2m_min": [
-      -3.5,
+      -3.3,
       -7.2,
       -5.7
      ],
      "temperature_2m_max": [
-      0.5,
+      0.6,
       -2.2,
       -2.2
      ],
@@ -7950,7 +7950,7 @@
       6.21
      ],
      "wind_speed_10m_max": [
-      9.6,
+      10.5,
       4.3,
       5.8
      ],
@@ -7960,7 +7960,7 @@
       17.3
      ],
      "wind_direction_10m_dominant": [
-      336,
+      329,
       178,
       356
      ]
@@ -7974,7 +7974,7 @@
       ],
       [
        3,
-       0,
+       1,
        0.1
       ],
       [
@@ -8070,13 +8070,13 @@
    "nom": "Tignes",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -4.3,
-     "weather_code": 75,
-     "wind_speed_10m": 3.4,
-     "wind_direction_10m": 238,
-     "wind_gusts_10m": 10.4
+     "temperature_2m": -4.8,
+     "weather_code": 73,
+     "wind_speed_10m": 8.9,
+     "wind_direction_10m": 230,
+     "wind_gusts_10m": 5.0
     },
     "daily": {
      "time": [
@@ -8100,7 +8100,7 @@
       -3.4
      ],
      "snowfall_sum": [
-      8.61,
+      8.75,
       4.06,
       1.75
      ],
@@ -8115,7 +8115,7 @@
       12.6
      ],
      "wind_direction_10m_dominant": [
-      203,
+      208,
       19,
       346
      ]
@@ -8125,7 +8125,7 @@
       [
        73,
        -4,
-       3.6
+       3.8
       ],
       [
        3,
@@ -8225,13 +8225,13 @@
    "nom": "Valberg",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.4,
+     "temperature_2m": -0.7,
      "weather_code": 3,
-     "wind_speed_10m": 2.5,
-     "wind_direction_10m": 188,
-     "wind_gusts_10m": 13.0
+     "wind_speed_10m": 1.1,
+     "wind_direction_10m": 252,
+     "wind_gusts_10m": 8.3
     },
     "daily": {
      "time": [
@@ -8377,13 +8377,13 @@
    "nom": "Val Cenis",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
      "temperature_2m": -0.9,
-     "weather_code": 73,
-     "wind_speed_10m": 3.6,
-     "wind_direction_10m": 360,
-     "wind_gusts_10m": 7.2
+     "weather_code": 71,
+     "wind_speed_10m": 2.1,
+     "wind_direction_10m": 121,
+     "wind_gusts_10m": 11.2
     },
     "daily": {
      "time": [
@@ -8402,7 +8402,7 @@
       -5.8
      ],
      "temperature_2m_max": [
-      1.0,
+      1.1,
       -2.2,
       -1.4
      ],
@@ -8417,12 +8417,12 @@
       14.4
      ],
      "wind_gusts_10m_max": [
-      13.0,
+      13.7,
       20.5,
       28.8
      ],
      "wind_direction_10m_dominant": [
-      44,
+      48,
       51,
       148
      ]
@@ -8531,13 +8531,13 @@
    "nom": "Val d'Allos",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -1.8,
+     "temperature_2m": -2.1,
      "weather_code": 73,
-     "wind_speed_10m": 9.7,
-     "wind_direction_10m": 138,
-     "wind_gusts_10m": 18.4
+     "wind_speed_10m": 9.2,
+     "wind_direction_10m": 129,
+     "wind_gusts_10m": 20.5
     },
     "daily": {
      "time": [
@@ -8561,7 +8561,7 @@
       -2.0
      ],
      "snowfall_sum": [
-      2.24,
+      2.28,
       0.14,
       1.73
      ],
@@ -8576,7 +8576,7 @@
       36.4
      ],
      "wind_direction_10m_dominant": [
-      159,
+      157,
       351,
       36
      ]
@@ -8586,12 +8586,12 @@
       [
        73,
        -2,
-       1.1
+       1.2
       ],
       [
        71,
        -1,
-       0.8
+       0.7
       ],
       [
        71,
@@ -8683,13 +8683,13 @@
    "nom": "Val d'Isère",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
      "temperature_2m": -3.2,
      "weather_code": 73,
-     "wind_speed_10m": 4.8,
-     "wind_direction_10m": 347,
-     "wind_gusts_10m": 14.0
+     "wind_speed_10m": 4.7,
+     "wind_direction_10m": 351,
+     "wind_gusts_10m": 11.9
     },
     "daily": {
      "time": [
@@ -8713,7 +8713,7 @@
       -2.9
      ],
      "snowfall_sum": [
-      4.31,
+      4.15,
       3.36,
       0.89
      ],
@@ -8738,7 +8738,7 @@
       [
        73,
        -3,
-       1.2
+       1.1
       ],
       [
        3,
@@ -8838,13 +8838,13 @@
    "nom": "Valloire",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -0.2,
-     "weather_code": 53,
-     "wind_speed_10m": 3.6,
-     "wind_direction_10m": 307,
-     "wind_gusts_10m": 8.3
+     "temperature_2m": -1.3,
+     "weather_code": 1,
+     "wind_speed_10m": 4.8,
+     "wind_direction_10m": 207,
+     "wind_gusts_10m": 4.7
     },
     "daily": {
      "time": [
@@ -8883,7 +8883,7 @@
       19.1
      ],
      "wind_direction_10m_dominant": [
-      356,
+      355,
       55,
       293
      ]
@@ -8993,13 +8993,13 @@
    "nom": "Valmeinier",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": 0.1,
-     "weather_code": 73,
-     "wind_speed_10m": 3.8,
-     "wind_direction_10m": 163,
-     "wind_gusts_10m": 5.4
+     "temperature_2m": -0.8,
+     "weather_code": 51,
+     "wind_speed_10m": 4.7,
+     "wind_direction_10m": 171,
+     "wind_gusts_10m": 3.2
     },
     "daily": {
      "time": [
@@ -9013,7 +9013,7 @@
       73
      ],
      "temperature_2m_min": [
-      -1.4,
+      -1.2,
       -5.7,
       -4.5
      ],
@@ -9038,7 +9038,7 @@
       18.4
      ],
      "wind_direction_10m_dominant": [
-      185,
+      175,
       14,
       249
      ]
@@ -9148,13 +9148,13 @@
    "nom": "Val Thorens",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -4.3,
-     "weather_code": 73,
-     "wind_speed_10m": 7.7,
-     "wind_direction_10m": 298,
-     "wind_gusts_10m": 14.0
+     "temperature_2m": -4.7,
+     "weather_code": 71,
+     "wind_speed_10m": 5.6,
+     "wind_direction_10m": 15,
+     "wind_gusts_10m": 8.3
     },
     "daily": {
      "time": [
@@ -9168,7 +9168,7 @@
       73
      ],
      "temperature_2m_min": [
-      -7.5,
+      -7.2,
       -12.5,
       -11.4
      ],
@@ -9193,7 +9193,7 @@
       17.3
      ],
      "wind_direction_10m_dominant": [
-      326,
+      329,
       289,
       42
      ]
@@ -9303,13 +9303,13 @@
    "nom": "Vars",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
-     "temperature_2m": -3.0,
+     "temperature_2m": -3.7,
      "weather_code": 71,
-     "wind_speed_10m": 4.3,
-     "wind_direction_10m": 114,
-     "wind_gusts_10m": 17.3
+     "wind_speed_10m": 4.9,
+     "wind_direction_10m": 126,
+     "wind_gusts_10m": 7.6
     },
     "daily": {
      "time": [
@@ -9333,7 +9333,7 @@
       -2.0
      ],
      "snowfall_sum": [
-      3.5,
+      3.43,
       0.77,
       0.72
      ],
@@ -9348,7 +9348,7 @@
       26.3
      ],
      "wind_direction_10m_dominant": [
-      157,
+      151,
       14,
       81
      ]
@@ -9358,7 +9358,7 @@
       [
        73,
        -3,
-       0.4
+       0.3
       ],
       [
        0,
@@ -9462,13 +9462,13 @@
    "nom": "Villard-de-Lans",
    "prevision": {
     "current": {
-     "time": "2026-12-20T08:00",
+     "time": "2026-12-20T08:45",
      "interval": 900,
      "temperature_2m": 0.8,
      "weather_code": 0,
-     "wind_speed_10m": 2.1,
-     "wind_direction_10m": 239,
-     "wind_gusts_10m": 5.8
+     "wind_speed_10m": 2.3,
+     "wind_direction_10m": 231,
+     "wind_gusts_10m": 8.6
     },
     "daily": {
      "time": [
@@ -9487,7 +9487,7 @@
       -1.0
      ],
      "temperature_2m_max": [
-      3.9,
+      4.0,
       0.7,
       0.7
      ],
@@ -9497,7 +9497,7 @@
       1.77
      ],
      "wind_speed_10m_max": [
-      11.5,
+      11.8,
       8.0,
       10.8
      ],
@@ -9507,7 +9507,7 @@
       35.3
      ],
      "wind_direction_10m_dominant": [
-      203,
+      202,
       31,
       356
      ]
