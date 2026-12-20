@@ -196,6 +196,7 @@ massifs = []
 if KEYS:
     try:
         gj = json.loads(get(f"{BASE}/DPBRA/v1/liste-massifs"))
+        json.dump(gj, open("data/massifs.geojson", "w"), ensure_ascii=False, separators=(",", ":"))   # contours officiels des massifs (contrôle des stations)
         for f in gj.get("features", []):
             g = f.get("geometry", {}); pr = f.get("properties", {})
             polys = g.get("coordinates", []) if g.get("type") == "MultiPolygon" else [g.get("coordinates", [])]
