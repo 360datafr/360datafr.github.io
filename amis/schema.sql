@@ -2,6 +2,8 @@
 -- À coller dans Supabase > SQL Editor, une seule fois.
 -- Principe : on ne voit la position que de ses amis acceptés, et seulement pendant la durée de partage choisie.
 -- Les numéros de téléphone sont au format Supabase : chiffres sans « + » (ex. 33612345678).
+-- Deux façons de se connecter : gratuite (connexion anonyme + lien d'invitation, le numéro sert seulement à être appelé)
+-- ou par code SMS (numéro vérifié, invitation par numéro possible). Les deux marchent avec ce même fichier.
 
 -- ---------- profils
 create table public.profils (
@@ -54,9 +56,9 @@ create policy "mon profil et ceux de mes amis" on public.profils for select
          or exists (select 1 from public.demandes d where d.de = profils.id and d.statut = 'attente'
                     and d.vers_tel = auth.jwt() ->> 'phone'));
 create policy "je crée mon profil" on public.profils for insert
-  with check (id = auth.uid() and tel = auth.jwt() ->> 'phone');
+  with check (id = auth.uid() and (coalesce(auth.jwt() ->> 'phone', '') = '' or tel = auth.jwt() ->> 'phone'));
 create policy "je modifie mon profil" on public.profils for update
-  using (id = auth.uid()) with check (id = auth.uid() and tel = auth.jwt() ->> 'phone');
+  using (id = auth.uid()) with check (id = auth.uid() and (coalesce(auth.jwt() ->> 'phone', '') = '' or tel = auth.jwt() ->> 'phone'));
 
 create policy "mes demandes, envoyées ou reçues" on public.demandes for select
   using (de = auth.uid() or vers = auth.uid() or vers_tel = auth.jwt() ->> 'phone');
@@ -98,6 +100,44 @@ begin
   if not found then raise exception 'demande introuvable'; end if;
 end $$;
 
+-- ---------- invitations par lien (gratuit, sans SMS) : un lien valable 7 jours, qu'on peut envoyer à tout un groupe
+create table public.invitations (
+  code text primary key default replace(gen_random_uuid()::text, '-', ''),
+  de uuid not null references auth.users on delete cascade,
+  cree_le timestamptz not null default now()
+);
+alter table public.invitations enable row level security;   -- aucune lecture directe : on passe par les fonctions
+
+create or replace function public.creer_invitation() returns text
+language plpgsql security definer set search_path = public as $$
+declare c text;
+begin
+  if auth.uid() is null then raise exception 'connexion requise'; end if;
+  if (select count(*) from invitations where de = auth.uid() and cree_le > now() - interval '1 day') >= 20 then
+    raise exception 'trop d''invitations aujourd''hui';
+  end if;
+  insert into invitations (de) values (auth.uid()) returning code into c;
+  return c;
+end $$;
+
+-- ouvrir le lien d'un ami : on devient amis tout de suite (avoir le lien vaut accord de celui qui l'a envoyé)
+create or replace function public.rejoindre(code text) returns text
+language plpgsql security definer set search_path = public as $$
+declare qui uuid; mon_tel text;
+begin
+  if auth.uid() is null then raise exception 'connexion requise'; end if;
+  select de into qui from invitations i where i.code = rejoindre.code and i.cree_le > now() - interval '7 days';
+  if qui is null then raise exception 'lien d''invitation expiré ou inconnu'; end if;
+  if qui = auth.uid() then raise exception 'c''est ton propre lien : envoie-le à tes amis'; end if;
+  select tel into mon_tel from profils where id = auth.uid();
+  if mon_tel is null then raise exception 'crée d''abord ton profil'; end if;
+  if not sont_amis(auth.uid(), qui) then
+    delete from demandes where de = qui and vers_tel = mon_tel;
+    insert into demandes (de, vers_tel, vers, statut) values (qui, mon_tel, auth.uid(), 'acceptee');
+  end if;
+  return (select prenom from profils where id = qui);
+end $$;
+
 -- retirer un ami : supprime le lien dans les deux sens
 create or replace function public.retirer(ami uuid) returns void
 language sql security definer set search_path = public as $$
@@ -111,8 +151,8 @@ language sql security definer set search_path = public, auth as $$
   delete from auth.users where id = auth.uid();
 $$;
 
-revoke all on function public.inviter(text), public.accepter(bigint), public.retirer(uuid), public.supprimer_mon_compte() from public, anon;
-grant execute on function public.inviter(text), public.accepter(bigint), public.retirer(uuid), public.supprimer_mon_compte() to authenticated;
+revoke all on function public.inviter(text), public.accepter(bigint), public.retirer(uuid), public.supprimer_mon_compte(), public.creer_invitation(), public.rejoindre(text) from public, anon;
+grant execute on function public.inviter(text), public.accepter(bigint), public.retirer(uuid), public.supprimer_mon_compte(), public.creer_invitation(), public.rejoindre(text) to authenticated;
 revoke all on function public.sont_amis(uuid, uuid) from public, anon;
 grant execute on function public.sont_amis(uuid, uuid) to authenticated;
 
@@ -124,4 +164,5 @@ alter publication supabase_realtime add table public.positions;
 select cron.schedule('amis-menage', '17 * * * *', $$
   delete from public.positions where maj < now() - interval '24 hours' or partage_jusqua < now() - interval '1 hour';
   delete from public.demandes where statut = 'attente' and cree_le < now() - interval '30 days';
+  delete from public.invitations where cree_le < now() - interval '7 days';
 $$);

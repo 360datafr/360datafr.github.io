@@ -2,13 +2,15 @@
    Invisible pour le public tant qu'on ne l'active pas :
    - station.html?amis=demo : maquette, amis fictifs simulés dans le navigateur, rien n'est envoyé.
      Leurs numéros (06 39 98 …) sont réservés par l'ARCEP aux œuvres de fiction : ils ne sonnent chez personne.
-   - station.html?amis=1 : vraie version (compte par code SMS, base Supabase, voir amis/README.md).
+   - station.html?amis=1 : vraie version (base Supabase, voir amis/README.md) ; &inv=… : lien d'invitation d'un ami.
    - station.html?amis=off : retire la fonction de ce téléphone.
    Le réglage est gardé sur le téléphone. */
 (function () {
   "use strict";
-  // Adresse du projet Supabase et clé « anon public » (faites pour être publiques ; jamais la clé service_role)
-  const CFG = { url: "", key: "" };
+  // Adresse du projet Supabase et clé « anon public » (faites pour être publiques ; jamais la clé service_role).
+  // sms: false = gratuit : connexion anonyme (« Allow anonymous sign-ins » dans Supabase) et amis par lien d'invitation ;
+  // sms: true = connexion par code SMS (fournisseur SMS branché dans Supabase) et invitation par numéro en plus.
+  const CFG = { url: "", key: "", sms: false };
 
   const q = new URLSearchParams(location.search).get("amis");
   try { if (q == "off") localStorage.removeItem("amis"); else if (q) localStorage.setItem("amis", q); } catch (e) {}
@@ -16,6 +18,11 @@
   try { mode = mode || localStorage.getItem("amis"); } catch (e) {}
   const S = window.__st;
   if (!S || !window.L || (mode != "demo" && mode != "1")) return;
+  // lien d'invitation : gardé jusqu'à ce que le profil soit créé, puis retiré de l'adresse
+  const inv0 = new URLSearchParams(location.search).get("inv");
+  if (inv0 && /^[0-9a-f]{32}$/.test(inv0)) { try { localStorage.setItem("amis-inv", inv0); } catch (e) {} }
+  if (q || inv0) { const u = new URL(location.href); u.searchParams.delete("inv"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
+  let invite = null; try { invite = localStorage.getItem("amis-inv"); } catch (e) {}
   const DEMO_ON = mode == "demo";
 
   const map = S.map, $ = s => document.querySelector(s), esc = S.esc;
@@ -176,15 +183,25 @@
         if (finVue && !sharing()) { finVue = 0; effacer(); }
       },
       partage() { finVue = until; dernierEnvoi = 0; if (!sharing()) effacer(); else envoyer(); },
-      async code(d) { await brut("/auth/v1/otp", { method: "POST", body: { phone: "+" + d }, jeton: false }); },
-      async valider(d, code, prenom) {
-        garde(depuis(await brut("/auth/v1/verify", { method: "POST", body: { type: "sms", phone: "+" + d, token: code }, jeton: false })));
+      async anonyme(d, prenom) {
+        garde(depuis(await brut("/auth/v1/signup", { method: "POST", body: { data: {} }, jeton: false })));
+        ses.tel = d; garde(ses);
+        await this.profil(prenom);
+      },
+      async profil(prenom) {
         const ex = await api(`/rest/v1/profils?select=prenom,couleur&id=eq.${ses.uid}`);
         moi = ex[0] ? { prenom: ex[0].prenom, col: ex[0].couleur } : { prenom, col: COULEURS[Math.floor(Math.random() * COULEURS.length)] };
-        if (prenom && (!ex[0] || ex[0].prenom != prenom)) moi.prenom = prenom;
+        if (prenom) moi.prenom = prenom;
         await api("/rest/v1/profils", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { id: ses.uid, prenom: moi.prenom, couleur: moi.col, tel: ses.tel } });
         try { localStorage.setItem("amis-moi", JSON.stringify(moi)); } catch (e) {}
         await lire();
+      },
+      async lien() { return "https://360data.fr/station.html?amis=1&inv=" + (await rpc("creer_invitation", {})); },
+      async rejoindre(c) { const n = await rpc("rejoindre", { code: c }); await lire(); return n; },
+      async code(d) { await brut("/auth/v1/otp", { method: "POST", body: { phone: "+" + d }, jeton: false }); },
+      async valider(d, code, prenom) {
+        garde(depuis(await brut("/auth/v1/verify", { method: "POST", body: { type: "sms", phone: "+" + d, token: code }, jeton: false })));
+        await this.profil(prenom);
       },
       async deconnecter() { await effacer(); garde(null); moi = null; E.amis = []; E.recues = []; E.envoyees = []; try { localStorage.removeItem("amis-moi"); } catch (e) {} },
       async supprimer() { await rpc("supprimer_mon_compte", {}); garde(null); moi = null; E.amis = []; E.recues = []; E.envoyees = []; try { localStorage.removeItem("amis-moi"); } catch (e) {} },
@@ -304,6 +321,7 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
     else if (a == "add") ajout();
     else if (a == "annul") faire(() => B.annuler(id));
     else if (a == "code") demanderCode();
+    else if (a == "lien") partagerLien();
     else if (a == "valider") validerCode();
     else if (a == "retour") { login.etape = "tel"; sheet(); }
     else if (a == "deco") { if (confirm("Te déconnecter ? Ta position ne sera plus partagée.")) { until = 0; try { localStorage.removeItem("amis-until"); } catch (er) {} faire(() => B.deconnecter()); } }
@@ -311,7 +329,7 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
   };
   S2.addEventListener("keydown", e => {
     if (e.key != "Enter") return;
-    if (e.target.id == "amTel") ajout(); else if (e.target.id == "lgTel") demanderCode(); else if (e.target.id == "lgCode") validerCode();
+    if (e.target.id == "lgNom") $("#lgTel").focus(); else if (e.target.id == "amTel") ajout(); else if (e.target.id == "lgTel") demanderCode(); else if (e.target.id == "lgCode") validerCode();
   });
   addEventListener("keydown", e => { if (e.key == "Escape") S2.classList.remove("on"); });
 
@@ -328,10 +346,10 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
   // ---------- connexion par code SMS (vraie version)
   const login = { etape: "tel", d: "", prenom: "" };
   function demanderCode() {
+    if (!CFG.sms) { entrer(); return; }
     const prenom = ($("#lgNom").value || "").trim(), d = e164($("#lgTel").value, ($("#lgPays") || {}).value || pays);
     if (!prenom) { S.toast("Écris ton prénom : c'est ce que tes amis verront.", 3000); return; }
     if (!d) { S.toast("Ce numéro n'a pas l'air valable.", 3000); return; }
-    if (!$("#lgOk").checked) { S.toast("Coche la case pour accepter.", 3000); return; }
     login.prenom = prenom.slice(0, 30); login.d = d;
     faire(async () => { await B.code(d); login.etape = "code"; }, `Code envoyé par SMS au <b>${esc(joli(d))}</b>.`);
   }
@@ -340,15 +358,38 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
     if (c.length < 4) { S.toast("Écris le code reçu par SMS.", 3000); return; }
     faire(async () => { await B.valider(login.d, c, login.prenom); login.etape = "tel"; }, "Bienvenue ! Invite tes amis avec leur numéro.");
   }
+  // version gratuite : pas de code, le numéro sert seulement à être appelé par tes amis
+  function entrer() {
+    const prenom = ($("#lgNom").value || "").trim(), d = e164($("#lgTel").value, ($("#lgPays") || {}).value || pays);
+    if (!prenom) { S.toast("Écris ton prénom : c'est ce que tes amis verront.", 3000); return; }
+    if (!d) { S.toast("Ce numéro n'a pas l'air valable : tes amis s'en servent pour t'appeler.", 3500); return; }
+    login.prenom = prenom.slice(0, 30);
+    faire(async () => { await B.anonyme(d, login.prenom); await rejoindreInvite(); }, invite ? null : "Bienvenue ! Envoie ton lien d'invitation à tes amis.");
+  }
+  async function rejoindreInvite() {
+    if (!invite || !B.connecte() || B.demo) return;
+    const c = invite; invite = null; try { localStorage.removeItem("amis-inv"); } catch (e) {}
+    try { const n = await B.rejoindre(c); S.toast(`Toi et <b>${esc(n || "ton ami")}</b> êtes amis : vous vous voyez sur la carte quand vous partagez.`, 5000); }
+    catch (e) { S.toast(esc(e.message), 5000); }
+    draw(); sheet();
+  }
+  async function partagerLien() {
+    let url; try { url = await B.lien(); } catch (e) { S.toast(esc(e.message), 4000); return; }
+    const texte = "Retrouve-moi sur les pistes avec 360 data : ouvre ce lien pour qu'on se voie sur la carte.";
+    if (navigator.share) { try { await navigator.share({ title: "360 data · Mes amis", text: texte, url }); return; } catch (e) { if (e.name == "AbortError") return; } }
+    try { await navigator.clipboard.writeText(texte + " " + url); S.toast("Lien copié : colle-le dans un message à tes amis.", 4000); }
+    catch (e) { S.toast(`Envoie ce lien à tes amis :<br><small style="word-break:break-all">${esc(url)}</small>`, 15000); }
+  }
   function connexion() {
+    const bandeau = invite ? `<div class="amDemo" style="background:#d9f2e3;color:#0b4d2c">Un ami t'invite ! Crée ton profil pour le retrouver sur la carte.</div>` : "";
     if (login.etape == "code") return `<p class="amNote" style="margin-top:4px">Code envoyé au <b>${esc(joli(login.d))}</b>.</p>
 <div class="amAdd"><input id="lgCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code reçu par SMS" aria-label="Code reçu par SMS"><button data-a="valider">Valider</button></div>
 <button class="amBig" data-a="retour">Changer de numéro</button>`;
-    return `<p class="amNote" style="margin-top:4px">Pour voir tes amis sur les pistes et qu'ils te voient, crée ton compte avec ton numéro de portable. Tu recevras un code par SMS.</p>
-<div class="amAdd" style="margin:10px 0"><input id="lgNom" type="text" autocomplete="given-name" maxlength="30" placeholder="Ton prénom" aria-label="Ton prénom" value="${esc(login.prenom)}"></div>
+    return bandeau + `<p class="amNote" style="margin-top:4px">${CFG.sms ? "Pour voir tes amis sur les pistes et qu'ils te voient, crée ton compte avec ton numéro de portable. Tu recevras un code par SMS." : "Pour voir tes amis sur les pistes et qu'ils te voient, crée ton profil. Ton numéro sert à ce que tes amis puissent t'appeler d'un geste."}</p>
+<div class="amAdd" style="margin:10px 0"><input id="lgNom" type="text" autocomplete="given-name" enterkeyhint="next" maxlength="30" placeholder="Ton prénom" aria-label="Ton prénom" value="${esc(login.prenom)}"></div>
 <div class="amAdd">${paysSel("lgPays")}<input id="lgTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6 12 34 56 78" aria-label="Ton numéro de portable"></div>
-<label class="amOk"><input id="lgOk" type="checkbox"> J'accepte que 360 data garde mon numéro et mon prénom, et ma position seulement quand je choisis de la partager (effacée au bout de 24 h). Mes amis acceptés voient mon prénom, mon numéro et cette position. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></label>
-<button class="amBig" data-a="code" style="background:var(--acc);color:#fff;border:0">Recevoir le code par SMS</button>`;
+<p class="amOk">En continuant, tu acceptes que 360 data garde ton prénom et ton numéro, et ta position seulement quand tu choisis de la partager (effacée au bout de 24 h). Tes amis voient ton prénom, ton numéro et cette position. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p>
+<button class="amBig" data-a="code" style="background:var(--acc);color:#fff;border:0">${CFG.sms ? "Recevoir le code par SMS" : "C'est parti"}</button>`;
   }
 
   function fc(list) { return '<span class="fc">' + list.slice(0, 4).map(f => `<i style="background:${f.col}${vieux(f) ? ";filter:grayscale(.85);opacity:.7" : ""}">${esc(ini(f.nom))}</i>`).join("") + "</span>"; }
@@ -378,11 +419,13 @@ ${f.ll ? `<button data-a="voir" data-id="${f.id}">${ici ? "Voir" : "Y aller"}</b
     if (ail.length) h += `<h3>${ici.length ? "Ailleurs" : "Tes amis"}</h3>` + ail.map(row).join("");
     if (!E.amis.length) h += `<p class="amNote">Pas encore d'amis : invite-les avec leur numéro ci-dessous.</p>`;
     if (E.amis.some(f => f.ll)) h += `<button class="amBig" data-a="alpes">🗺️ Voir tous mes amis sur la carte des Alpes</button>`;
-    h += `<h3>Ajouter un ami</h3><div class="amAdd">${paysSel("amPays")}<input id="amTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6 12 34 56 78" aria-label="Numéro de portable de ton ami"><button data-a="add">Inviter</button></div>`;
+    h += `<h3>Ajouter des amis</h3>`;
+    if (!B.demo) h += `<button class="amBig" data-a="lien" style="background:var(--acc);color:#fff;border:0;margin-top:0">🔗 Envoyer mon lien d'invitation</button><p class="amNote" style="margin:6px 2px 10px">Envoie-le par SMS, WhatsApp ou dans ton groupe. Chaque ami qui l'ouvre devient ton ami. Valable 7 jours.</p>`;
+    if (B.demo || CFG.sms) h += `<div class="amAdd">${paysSel("amPays")}<input id="amTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6 12 34 56 78" aria-label="Numéro de portable de ton ami"><button data-a="add">Inviter</button></div>`;
     h += E.envoyees.map(x => `<div class="amR"><span class="av" style="background:#8a94a0">?</span><span class="tx"><b>${esc(x.tel)}</b><small>Invitation envoyée · en attente</small></span><button data-a="annul" data-id="${x.id}">Annuler</button></div>`).join("");
     if (E.amis.length) h += `<h3>Gérer</h3>` + E.amis.map(f => `<button class="amSm" data-a="retirer" data-id="${f.id}">Retirer ${esc(f.nom)}</button>`).join("");
     if (!B.demo) { const m = B.moi(); h += `<h3>Mon compte</h3><p class="amNote" style="margin:0 2px 6px">${m ? `Connecté en tant que <b>${esc(m.prenom)}</b>.` : ""}</p><button class="amSm" data-a="deco">Me déconnecter</button><button class="amSm" data-a="suppr">Supprimer mon compte</button>`; }
-    h += `<p class="amNote">Tous les pays : choisis l'indicatif, ou écris le numéro avec « + » (ex. +34 612 345 678). Ton ami doit accepter pour que vous vous voyiez. Si vous n'êtes pas amis, personne ne te voit. Les positions sont effacées au bout de 24 h. Le partage ne marche que quand 360 data est ouvert sur ton téléphone. 360 data n'est pas un service de secours : en urgence, utilise le bouton <b>Secours</b>.</p>`;
+    h += `<p class="amNote">Tous les pays : choisis l'indicatif, ou écris le numéro avec « + » (ex. +34 612 345 678). Ton ami doit accepter (ou ouvrir ton lien) pour que vous vous voyiez. Si vous n'êtes pas amis, personne ne te voit. Les positions sont effacées au bout de 24 h. Le partage ne marche que quand 360 data est ouvert sur ton téléphone. 360 data n'est pas un service de secours : en urgence, utilise le bouton <b>Secours</b>.</p>`;
     const tel = $("#amTel"), garde = tel && document.activeElement == tel ? tel.value : null;
     $("#amisB").innerHTML = h;
     if (garde != null) { $("#amTel").value = garde; }
@@ -510,5 +553,6 @@ ${f.ll ? `<button data-a="voir" data-id="${f.id}">${ici ? "Voir" : "Y aller"}</b
   // retour sur l'appli : on relit et on renvoie la position tout de suite
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { B.partage && sharing() && B.partage(); B.tick(0); } });
   B.tick(0); draw();
+  if (invite && !B.demo && !NON_BRANCHE) { if (B.connecte()) rejoindreInvite(); else { sheet(); S2.classList.add("on"); } }
   if (B.demo) S.toast("<b>Démo Amis</b> : touche <b>Amis</b> à droite. Dézoome pour voir tes amis des autres stations.", 6000);
 })();
