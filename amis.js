@@ -133,6 +133,7 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
 .amR a.c{background:#16a34a;border-color:#16a34a;color:#fff}.amR a.c svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
 .amR button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
 .amAdd{display:flex;gap:8px}.amAdd input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.amAdd select{flex:none;font:inherit;font-size:15px;color:var(--tx);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:0 6px}
 .amAdd button,.amBig{border:0;background:var(--acc);color:#fff;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;font-size:14.5px}
 .amBig{display:block;width:100%;margin:10px 0 0;background:var(--btn);color:var(--tx);border:1px solid var(--line)}
 .amNote{font-size:12.5px;color:var(--mut);margin:12px 2px 0;line-height:1.45}.amNote a{color:var(--tx)}
@@ -174,13 +175,24 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
   addEventListener("keydown", e => { if (e.key == "Escape") S2.classList.remove("on"); });
   const byId = id => DEMO.amis.find(f => f.id == id);
 
+  // indicatifs proposés ; un numéro écrit avec « + » ou « 00 » passe tel quel (tous les pays)
+  const PAYS = [["33", "🇫🇷 +33"], ["34", "🇪🇸 +34"], ["44", "🇬🇧 +44"], ["39", "🇮🇹 +39"], ["41", "🇨🇭 +41"], ["32", "🇧🇪 +32"], ["49", "🇩🇪 +49"], ["31", "🇳🇱 +31"], ["1", "🇺🇸 +1"]];
+  let pays = "33";
+  // numéro international en chiffres (format E.164 sans « + »), ou null s'il n'est pas valable
+  function e164(brut, ind) {
+    let v = String(brut || "").replace(/[\s.\-()\/]/g, "");
+    if (/^\+/.test(v)) v = v.slice(1); else if (/^00/.test(v)) v = v.slice(2); else v = ind + v.replace(/^0/, "");
+    return /^[1-9]\d{7,14}$/.test(v) ? v : null;
+  }
+  const joli = d => { const p = PAYS.find(([c]) => d.startsWith(c) && c != "1") || (d[0] == "1" ? ["1"] : [d.slice(0, 2)]); return "+" + p[0] + " " + d.slice(p[0].length).replace(/(\d{2,3})(?=(\d{2,3})+$)/g, "$1 "); };
   function ajout() {
-    const v = ($("#amTel").value || "").replace(/[\s.\-]/g, "").replace(/^\+33/, "0");
-    if (!/^0[67]\d{8}$/.test(v)) { S.toast("Écris un numéro de portable français, par exemple 06 12 34 56 78.", 3500); return; }
-    const tel = v.replace(/(\d\d)(?=\d)/g, "$1 ");
-    if (DEMO.envoyees.some(x => x.tel == tel) || DEMO.amis.some(x => x.tel == tel)) { S.toast("Déjà invité.", 2000); return; }
-    DEMO.envoyees.push({ id: "i" + Date.now(), tel });
-    S.toast(`Invitation envoyée au <b>${tel}</b>. Vous vous verrez quand il ou elle aura accepté.`, 4000);
+    pays = ($("#amPays") || {}).value || pays;
+    const d = e164($("#amTel").value, pays);
+    if (!d) { S.toast("Ce numéro n'a pas l'air valable. Choisis le pays, puis écris le numéro, par exemple 6 12 34 56 78.", 4000); return; }
+    const tel = joli(d);
+    if (DEMO.envoyees.some(x => x.d == d) || DEMO.amis.some(x => e164(x.tel, "33") == d)) { S.toast("Déjà invité.", 2000); return; }
+    DEMO.envoyees.push({ id: "i" + Date.now(), tel, d });
+    S.toast(`Invitation envoyée au <b>${esc(tel)}</b> par SMS. Vous vous verrez quand il ou elle aura accepté.`, 4000);
     sheet();
   }
 
@@ -208,10 +220,10 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
     if (ail.length) h += `<h3>Dans d'autres stations</h3>` + ail.map(row).join("");
     h += `<button class="amBig" data-a="alpes">🗺️ Voir tous mes amis sur la carte des Alpes</button>`;
     if (DEMO.recues.length) h += `<h3>Demandes reçues</h3>` + DEMO.recues.map(f => `<div class="amR"><span class="av" style="background:${f.col}">${esc(ini(f.nom))}</span><span class="tx"><b>${esc(f.nom)}</b><small>${esc(f.tel)} veut être ton ami</small></span><button class="ok" data-a="ok" data-id="${f.id}">Accepter</button><button data-a="non" data-id="${f.id}">Refuser</button></div>`).join("");
-    h += `<h3>Ajouter un ami</h3><div class="amAdd"><input id="amTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" aria-label="Numéro de portable de ton ami"><button data-a="add">Inviter</button></div>`;
+    h += `<h3>Ajouter un ami</h3><div class="amAdd"><select id="amPays" aria-label="Pays du numéro">${PAYS.map(([c, t]) => `<option value="${c}"${c == pays ? " selected" : ""}>${t}</option>`).join("")}</select><input id="amTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6 12 34 56 78" aria-label="Numéro de portable de ton ami"><button data-a="add">Inviter</button></div>`;
     h += DEMO.envoyees.map(x => `<div class="amR"><span class="av" style="background:#8a94a0">?</span><span class="tx"><b>${esc(x.tel)}</b><small>Invitation envoyée · en attente</small></span><button data-a="annul" data-id="${x.id}">Annuler</button></div>`).join("");
     if (DEMO.amis.length) h += `<h3>Gérer</h3>` + DEMO.amis.map(f => `<button data-a="retirer" data-id="${f.id}" style="margin:0 6px 6px 0;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:10px;padding:6px 10px;font:inherit;font-size:12.5px">Retirer ${esc(f.nom)}</button>`).join("");
-    h += `<p class="amNote">Ton ami doit accepter pour que vous vous voyiez. Si vous n'êtes pas amis, personne ne te voit. Les positions sont effacées au bout de 24 h. Le partage ne marche que quand 360 data est ouvert sur ton téléphone. 360 data n'est pas un service de secours : en urgence, utilise le bouton <b>Secours</b>.</p>`;
+    h += `<p class="amNote">Tous les pays : choisis l'indicatif, ou écris le numéro avec « + » (ex. +34 612 345 678). Ton ami doit accepter pour que vous vous voyiez. Si vous n'êtes pas amis, personne ne te voit. Les positions sont effacées au bout de 24 h. Le partage ne marche que quand 360 data est ouvert sur ton téléphone. 360 data n'est pas un service de secours : en urgence, utilise le bouton <b>Secours</b>.</p>`;
     $("#amisB").innerHTML = h;
     // bouton actif du choix de durée
     const segB = [...document.querySelectorAll(".amSeg button")];

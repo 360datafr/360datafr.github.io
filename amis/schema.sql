@@ -76,8 +76,9 @@ language plpgsql security definer set search_path = public as $$
 declare t text := regexp_replace(tel, '\D', '', 'g');
 begin
   if auth.uid() is null then raise exception 'connexion requise'; end if;
-  if t like '0%' then t := '33' || substr(t, 2); end if;
-  if t !~ '^\d{8,15}$' then raise exception 'numéro invalide'; end if;
+  -- tous les pays : l'appli envoie le numéro international complet (indicatif compris, ex. 34612345678)
+  if t like '00%' then t := substr(t, 3); end if;
+  if t !~ '^[1-9]\d{7,14}$' then raise exception 'numéro invalide : indicatif du pays requis'; end if;
   if t = auth.jwt() ->> 'phone' then raise exception 'c''est ton numéro'; end if;
   if (select count(*) from demandes where de = auth.uid() and cree_le > now() - interval '1 day') >= 20 then
     raise exception 'trop d''invitations aujourd''hui';

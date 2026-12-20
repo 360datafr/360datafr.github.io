@@ -22,7 +22,7 @@ Ce que la maquette montre :
 | Brique | Choix | Coût |
 |---|---|---|
 | Base, comptes, temps réel | Supabase, région UE (Paris ou Francfort) | gratuit pour commencer ; 25 $/mois en saison (un projet gratuit se met en pause après 7 jours sans visite) |
-| Code SMS de connexion | fournisseur branché sur Supabase (Twilio, Vonage, ou Brevo par le crochet « Send SMS ») | environ 5 à 9 centimes par code en France |
+| Code SMS de connexion | fournisseur branché sur Supabase (Twilio, Vonage, ou Brevo par le crochet « Send SMS ») | environ 5 à 9 centimes par code en France, variable selon le pays (numéros étrangers acceptés : Espagne, Royaume-Uni, etc.) |
 
 `schema.sql` crée tout : tables, règles d'accès (on ne lit la position que de ses amis acceptés, et pendant la durée choisie), invitations par numéro sans révéler qui a un compte, suppression du compte, ménage automatique (positions effacées après 24 h).
 
