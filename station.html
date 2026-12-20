@@ -768,7 +768,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 #wx.on{display:flex}
 @media (max-width:820px){body.wxon #locate,body.wxon #legBtn{bottom:calc(200px + env(safe-area-inset-bottom))}body.wxon #legend{bottom:calc(248px + env(safe-area-inset-bottom))}body.wxon .leaflet-bottom.leaflet-right{bottom:calc(168px + env(safe-area-inset-bottom))}}
 #wx .ic{font-size:22px;line-height:1}
-#wx .rk{margin-left:auto;font-weight:800;font-size:13px;border-radius:9px;padding:3px 8px;color:#111;white-space:nowrap}
+#wx .rk{margin-left:auto;font-weight:800;font-size:13px;border-radius:9px;padding:3px 8px;color:#111;white-space:nowrap}#wx .rk.av{font-size:14.5px;padding:4px 9px;border-radius:10px}
 #wxs{position:fixed;inset:0;z-index:2000;display:none;background:#000a;align-items:flex-end;justify-content:center}
 #wxs.on{display:flex}
 #wxb{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
@@ -1157,7 +1157,7 @@ function wxFor(id){const b=$("#wx");b.classList.remove("on");b.innerHTML="";docu
 function wxChip(){const b=$("#wx");if(!WX&&!BR)return;let h="";
  if(WX&&WX.current){const c=WX.current;h+=`<span class="ic">${WI(c.weather_code)}</span><span class="tx"><b>${Math.round(c.temperature_2m)}°</b>${ALT?` <small>à ${ALT} m</small>`:""}<small class="l2">vent ${o8(c.wind_direction_10m)} ${Math.round(c.wind_speed_10m)} km/h${c.time?" · "+c.time.slice(11,16):""}</small></span>`}
  const vj=VG&&VG.jours&&VG.jours.find(x=>x.couleur&&x.couleur!="verte");if(vj)h+=`<span class="rk" style="background:${VC[vj.couleur]};margin-left:auto">${vj.echeance=="J"?"Vigilance":"Demain"} ${vj.couleur}</span>`;
- const lv=BR&&+(BR.risquemaxi||BR.risque1||0);if(lv)h+=`<span class="rk" style="background:${RC[lv-1]};${lv>=4?"color:#fff":""}">Avalanche ${lv}/5</span>`;
+ const lv=BR&&+(BR.risquemaxi||BR.risque1||0);if(lv)h+=`<span class="rk av" style="background:${RC[lv-1]};${lv>=4?"color:#fff":""}">Avalanche ${lv}/5</span>`;
  if(h){b.innerHTML=h;b.classList.add("on");document.body.classList.add("wxon")}}
 function wxSheet(){let h="";const s=SBY[cur];
  if(WX&&WX.daily){const d=WX.daily;h+=`<div class="days">`+d.time.map((t,i)=>{const dt=new Date(t+"T12:00");const j=i==0?"Aujourd'hui":i==1?"Demain":dt.toLocaleDateString("fr-FR",{weekday:"long"});const sn=d.snowfall_sum[i];return `<div>${j}<b>${WI(d.weather_code[i])}</b>${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°<br><small>${sn>=0.5?"❄ "+Math.round(sn)+" cm · ":""}vent ${o8(d.wind_direction_10m_dominant[i])} ${Math.round(d.wind_gusts_10m_max[i])} km/h</small></div>`}).join("")+`</div>`;
