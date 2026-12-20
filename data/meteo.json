@@ -1,9 +1,9 @@
 {
- "maj": "2026-12-20T14:55+00:00",
+ "maj": "2026-12-20T15:46+00:00",
  "bera": {
   "massif": "Vanoise",
-  "date": "2026-12-19T16:00:00",
-  "validite": "2026-12-20T18:00:00",
+  "date": "2026-12-20T16:00:00",
+  "validite": "2026-12-21T18:00:00",
   "risque1": "2",
   "loc1": "<1900",
   "altitude": "1900",
@@ -14,65 +14,86 @@
    "N",
    "NE",
    "E",
-   "SE",
-   "S",
-   "SW",
    "W",
    "NW"
   ],
-  "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
-  "accidentel": "quelques nouvelles plaques dure et friables en formation",
-  "naturel": "rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit"
+  "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
+  "accidentel": "Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
+  "naturel": "Rares petites de fraiche dans les faces et couloirs les plus raides"
  },
- "vigilance": null,
- "erreurs": [
-  "vigilance : Remote end closed connection without response"
- ],
+ "vigilance": {
+  "departement": "73",
+  "jours": [
+   {
+    "echeance": "J",
+    "debut": "2026-12-20T15:00:00Z",
+    "couleur": "jaune",
+    "phenomenes": [
+     {
+      "phenomene": "avalanches",
+      "couleur": "jaune"
+     }
+    ]
+   },
+   {
+    "echeance": "J1",
+    "debut": "2026-12-20T23:00:00Z",
+    "couleur": "jaune",
+    "phenomenes": [
+     {
+      "phenomene": "avalanches",
+      "couleur": "jaune"
+     }
+    ]
+   }
+  ]
+ },
+ "erreurs": [],
  "observations": [
   {
    "station": "Montgellafrey",
    "alt": 1057,
    "km": 6,
-   "heure": "2026-12-20T14:00:00Z",
-   "temp": 5.3,
+   "heure": "2026-12-20T15:00:00Z",
+   "temp": 3.8,
    "vent_kmh": null,
    "rafale_kmh": null,
    "vent_dir": null,
    "neige_cm": null,
-   "pluie_1h_mm": 0.0
+   "pluie_1h_mm": 0.4
   },
   {
    "station": "St-Martin-de-Belleville",
    "alt": 1443,
    "km": 12,
-   "heure": "2026-12-20T14:00:00Z",
-   "temp": 2.9,
+   "heure": "2026-12-20T15:00:00Z",
+   "temp": 1.3,
    "vent_kmh": null,
    "rafale_kmh": null,
    "vent_dir": null,
-   "neige_cm": 10,
-   "pluie_1h_mm": 0.0
+   "neige_cm": 12,
+   "pluie_1h_mm": 0.1
   },
   {
    "station": "Val Thorens",
    "alt": 2277,
    "km": 22,
-   "heure": "2026-12-20T14:00:00Z",
-   "temp": -4.2,
+   "heure": "2026-12-20T15:00:00Z",
+   "temp": -5.0,
    "vent_kmh": null,
    "rafale_kmh": null,
    "vent_dir": null,
-   "neige_cm": 92,
-   "pluie_1h_mm": 0.2
+   "neige_cm": 91,
+   "pluie_1h_mm": 0.0
   },
   {
    "station": "La Masse",
    "alt": 2800,
    "km": 18,
-   "heure": "2026-12-20T14:00:00Z",
-   "temp": -7.7,
-   "vent_kmh": 18,
-   "rafale_kmh": 20,
+   "heure": "2026-12-20T15:00:00Z",
+   "temp": -8.0,
+   "vent_kmh": 22,
+   "rafale_kmh": 22,
    "vent_dir": "S",
    "neige_cm": null,
    "pluie_1h_mm": null
@@ -80,13 +101,13 @@
  ],
  "prevision": {
   "current": {
-   "time": "2026-12-20T15:45",
+   "time": "2026-12-20T16:45",
    "interval": 900,
    "temperature_2m": -3.4,
-   "weather_code": 73,
-   "wind_speed_10m": 14.7,
-   "wind_direction_10m": 208,
-   "wind_gusts_10m": 33.1
+   "weather_code": 75,
+   "wind_speed_10m": 10.1,
+   "wind_direction_10m": 215,
+   "wind_gusts_10m": 27.0
   },
   "daily": {
    "time": [
@@ -110,12 +131,12 @@
     -3.6
    ],
    "snowfall_sum": [
-    11.16,
+    10.83,
     9.87,
     6.49
    ],
    "wind_speed_10m_max": [
-    15.5,
+    17.2,
     6.9,
     11.5
    ],
@@ -125,7 +146,7 @@
     22.0
    ],
    "wind_direction_10m_dominant": [
-    210,
+    209,
     175,
     230
    ]
@@ -140,12 +161,12 @@
     [
      75,
      -3,
-     1.5
+     1.4
     ],
     [
      75,
      -6,
-     8.7
+     8.5
     ]
    ],
    [
@@ -189,13 +210,13 @@
    "nom": "L'Alpe d'Huez",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -2.4,
-     "weather_code": 75,
-     "wind_speed_10m": 5.3,
-     "wind_direction_10m": 332,
-     "wind_gusts_10m": 10.4
+     "temperature_2m": -2.5,
+     "weather_code": 73,
+     "wind_speed_10m": 8.5,
+     "wind_direction_10m": 348,
+     "wind_gusts_10m": 15.1
     },
     "daily": {
      "time": [
@@ -219,7 +240,7 @@
       -1.7
      ],
      "snowfall_sum": [
-      9.5,
+      9.01,
       5.88,
       3.97
      ],
@@ -234,7 +255,7 @@
       27.0
      ],
      "wind_direction_10m_dominant": [
-      13,
+      16,
       341,
       41
      ]
@@ -254,7 +275,7 @@
       [
        73,
        -5,
-       4.7
+       4.2
       ]
      ],
      [
@@ -297,22 +318,19 @@
    "massif": "Grandes Rousses",
    "bera": {
     "massif": "Grandes-Rousses",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
-    "altitude": "1800",
+    "altitude": "2000",
     "risque2": "3",
     "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Cumuls parfois importants de neige fraiche. Des avalanches devenant nombreuses et parfois de grande taille. Déclenchements skieurs : Surtout en altitude avec le vent fort qui accompagne les chutes de neige.",
+    "resume": "Départs spontanés : Cumuls parfois importants de neige fraiche sur 48h. Des départs de grande taille possibles en altitude. Déclenchements skieurs : De nombreuses nouvelles plaques à vent.",
     "code": "12"
    },
    "vigilance": {
@@ -345,13 +363,13 @@
    "nom": "Arêches-Beaufort",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.4,
-     "weather_code": 71,
-     "wind_speed_10m": 3.5,
-     "wind_direction_10m": 24,
-     "wind_gusts_10m": 12.6
+     "temperature_2m": 0.8,
+     "weather_code": 73,
+     "wind_speed_10m": 0.8,
+     "wind_direction_10m": 27,
+     "wind_gusts_10m": 5.8
     },
     "daily": {
      "time": [
@@ -365,7 +383,7 @@
       73
      ],
      "temperature_2m_min": [
-      -0.9,
+      -1.1,
       -2.6,
       -1.9
      ],
@@ -375,7 +393,7 @@
       1.0
      ],
      "snowfall_sum": [
-      7.12,
+      6.91,
       6.16,
       1.21
      ],
@@ -390,7 +408,7 @@
       15.1
      ],
      "wind_direction_10m_dominant": [
-      68,
+      72,
       44,
       3
      ]
@@ -410,7 +428,7 @@
       [
        73,
        -1,
-       4.8
+       4.6
       ]
      ],
      [
@@ -453,7 +471,7 @@
    "massif": "Beaufortain",
    "bera": {
     "massif": "Beaufortain",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -462,13 +480,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "5"
    },
    "vigilance": {
@@ -501,12 +516,12 @@
    "nom": "Auron",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.5,
+     "temperature_2m": 1.0,
      "weather_code": 3,
-     "wind_speed_10m": 7.8,
-     "wind_direction_10m": 146,
+     "wind_speed_10m": 7.1,
+     "wind_direction_10m": 120,
      "wind_gusts_10m": 11.9
     },
     "daily": {
@@ -521,7 +536,7 @@
       73
      ],
      "temperature_2m_min": [
-      -1.4,
+      -1.5,
       -2.5,
       -2.9
      ],
@@ -531,7 +546,7 @@
       0.4
      ],
      "snowfall_sum": [
-      0.77,
+      0.35,
       0.0,
       2.82
      ],
@@ -546,7 +561,7 @@
       53.6
      ],
      "wind_direction_10m_dominant": [
-      128,
+      124,
       308,
       16
      ]
@@ -561,12 +576,12 @@
       [
        3,
        3,
-       0.6
+       0.2
       ],
       [
        3,
        -1,
-       0.2
+       0.1
       ]
      ],
      [
@@ -654,13 +669,13 @@
    "nom": "Aussois",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.5,
+     "temperature_2m": -0.7,
      "weather_code": 3,
-     "wind_speed_10m": 9.0,
-     "wind_direction_10m": 254,
-     "wind_gusts_10m": 22.0
+     "wind_speed_10m": 8.9,
+     "wind_direction_10m": 256,
+     "wind_gusts_10m": 26.6
     },
     "daily": {
      "time": [
@@ -674,7 +689,7 @@
       73
      ],
      "temperature_2m_min": [
-      -3.1,
+      -3.2,
       -3.8,
       -3.3
      ],
@@ -689,17 +704,17 @@
       1.54
      ],
      "wind_speed_10m_max": [
-      11.0,
+      10.9,
       12.1,
       5.2
      ],
      "wind_gusts_10m_max": [
-      25.6,
+      22.0,
       29.5,
       13.3
      ],
      "wind_direction_10m_dominant": [
-      278,
+      279,
       226,
       3
      ]
@@ -762,21 +777,18 @@
    "massif": "Haute-Maurienne",
    "bera": {
     "massif": "Haute-Maurienne",
-    "date": "2026-12-19T16:00:00",
-    "risque1": "3",
-    "risque2": "2",
+    "date": "2026-12-20T16:00:00",
+    "risque1": "2",
+    "risque2": "3",
     "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares pendant l'épisode de vent et les chutes de neige Déclenchements skieurs : Nombreuse nouvelles plaques surtout secteur sud du massif",
+    "resume": "Départs spontanés : rares pendant l'épisode de vent et les chutes de neige Déclenchements skieurs : Nombreuses nouvelles plaques plus volumineuses partie ouest du massif",
     "code": "11"
    },
    "vigilance": {
@@ -809,13 +821,13 @@
    "nom": "Avoriaz",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -1.7,
-     "weather_code": 3,
-     "wind_speed_10m": 13.2,
-     "wind_direction_10m": 215,
-     "wind_gusts_10m": 20.9
+     "temperature_2m": -2.3,
+     "weather_code": 75,
+     "wind_speed_10m": 12.0,
+     "wind_direction_10m": 229,
+     "wind_gusts_10m": 19.4
     },
     "daily": {
      "time": [
@@ -829,7 +841,7 @@
       73
      ],
      "temperature_2m_min": [
-      -3.5,
+      -3.8,
       -6.3,
       -5.6
      ],
@@ -839,7 +851,7 @@
       -2.7
      ],
      "snowfall_sum": [
-      10.17,
+      9.42,
       8.26,
       6.23
      ],
@@ -874,7 +886,7 @@
       [
        73,
        -4,
-       6.5
+       5.7
       ]
      ],
      [
@@ -917,7 +929,7 @@
    "massif": "Chablais",
    "bera": {
     "massif": "Chablais",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -926,13 +938,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "1"
    },
    "vigilance": {
@@ -965,13 +973,13 @@
    "nom": "Bonneval-sur-Arc",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -5.0,
+     "temperature_2m": -4.0,
      "weather_code": 3,
-     "wind_speed_10m": 5.5,
-     "wind_direction_10m": 328,
-     "wind_gusts_10m": 18.4
+     "wind_speed_10m": 3.3,
+     "wind_direction_10m": 276,
+     "wind_gusts_10m": 16.2
     },
     "daily": {
      "time": [
@@ -985,7 +993,7 @@
       73
      ],
      "temperature_2m_min": [
-      -8.0,
+      -8.1,
       -11.6,
       -11.4
      ],
@@ -995,7 +1003,7 @@
       -3.9
      ],
      "snowfall_sum": [
-      2.8,
+      2.87,
       0.77,
       1.24
      ],
@@ -1005,12 +1013,12 @@
       6.9
      ],
      "wind_gusts_10m_max": [
-      19.1,
+      18.7,
       27.4,
       14.4
      ],
      "wind_direction_10m_dominant": [
-      230,
+      220,
       175,
       124
      ]
@@ -1030,7 +1038,7 @@
       [
        73,
        -8,
-       0.9
+       1.0
       ]
      ],
      [
@@ -1073,21 +1081,18 @@
    "massif": "Haute-Maurienne",
    "bera": {
     "massif": "Haute-Maurienne",
-    "date": "2026-12-19T16:00:00",
-    "risque1": "3",
-    "risque2": "2",
+    "date": "2026-12-20T16:00:00",
+    "risque1": "2",
+    "risque2": "3",
     "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares pendant l'épisode de vent et les chutes de neige Déclenchements skieurs : Nombreuse nouvelles plaques surtout secteur sud du massif",
+    "resume": "Départs spontanés : rares pendant l'épisode de vent et les chutes de neige Déclenchements skieurs : Nombreuses nouvelles plaques plus volumineuses partie ouest du massif",
     "code": "11"
    },
    "vigilance": {
@@ -1120,13 +1125,13 @@
    "nom": "La Bresse-Hohneck",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 2.5,
+     "temperature_2m": 2.1,
      "weather_code": 51,
-     "wind_speed_10m": 9.5,
-     "wind_direction_10m": 209,
-     "wind_gusts_10m": 23.8
+     "wind_speed_10m": 9.7,
+     "wind_direction_10m": 211,
+     "wind_gusts_10m": 29.9
     },
     "daily": {
      "time": [
@@ -1150,7 +1155,7 @@
       1.2
      ],
      "snowfall_sum": [
-      0.04,
+      0.02,
       0.49,
       1.8
      ],
@@ -1165,7 +1170,7 @@
       35.6
      ],
      "wind_direction_10m_dominant": [
-      210,
+      211,
       235,
       224
      ]
@@ -1245,13 +1250,13 @@
    "nom": "Les Carroz d'Arâches",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 2.5,
-     "weather_code": 3,
-     "wind_speed_10m": 6.1,
-     "wind_direction_10m": 270,
-     "wind_gusts_10m": 13.3
+     "temperature_2m": 1.9,
+     "weather_code": 53,
+     "wind_speed_10m": 10.6,
+     "wind_direction_10m": 204,
+     "wind_gusts_10m": 12.2
     },
     "daily": {
      "time": [
@@ -1275,7 +1280,7 @@
       1.5
      ],
      "snowfall_sum": [
-      0.77,
+      0.67,
       0.0,
       0.0
      ],
@@ -1290,7 +1295,7 @@
       24.5
      ],
      "wind_direction_10m_dominant": [
-      185,
+      186,
       179,
       245
      ]
@@ -1305,12 +1310,12 @@
       [
        0,
        5,
-       0.2
+       0.1
       ],
       [
        53,
        0,
-       0
+       0.0
       ]
      ],
      [
@@ -1353,7 +1358,7 @@
    "massif": "Chablais",
    "bera": {
     "massif": "Chablais",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -1362,13 +1367,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "1"
    },
    "vigilance": {
@@ -1401,13 +1402,13 @@
    "nom": "Chamonix-Mont-Blanc",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 2.3,
-     "weather_code": 3,
-     "wind_speed_10m": 3.1,
-     "wind_direction_10m": 291,
-     "wind_gusts_10m": 5.4
+     "temperature_2m": 0.6,
+     "weather_code": 51,
+     "wind_speed_10m": 1.9,
+     "wind_direction_10m": 248,
+     "wind_gusts_10m": 7.2
     },
     "daily": {
      "time": [
@@ -1421,7 +1422,7 @@
       71
      ],
      "temperature_2m_min": [
-      -0.0,
+      -0.1,
       -2.7,
       -3.1
      ],
@@ -1431,12 +1432,12 @@
       2.1
      ],
      "snowfall_sum": [
-      2.98,
+      2.89,
       1.26,
       0.21
      ],
      "wind_speed_10m_max": [
-      4.3,
+      4.5,
       3.8,
       4.0
      ],
@@ -1446,7 +1447,7 @@
       14.8
      ],
      "wind_direction_10m_dominant": [
-      323,
+      318,
       297,
       325
      ]
@@ -1466,7 +1467,7 @@
       [
        73,
        0,
-       1.7
+       1.6
       ]
      ],
      [
@@ -1509,7 +1510,7 @@
    "massif": "Mont-Blanc",
    "bera": {
     "massif": "Mont-Blanc",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -1518,13 +1519,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "3"
    },
    "vigilance": {
@@ -1557,13 +1554,13 @@
    "nom": "Chamrousse",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
      "temperature_2m": -1.5,
      "weather_code": 3,
-     "wind_speed_10m": 9.4,
-     "wind_direction_10m": 230,
-     "wind_gusts_10m": 25.6
+     "wind_speed_10m": 5.1,
+     "wind_direction_10m": 231,
+     "wind_gusts_10m": 13.3
     },
     "daily": {
      "time": [
@@ -1587,7 +1584,7 @@
       -0.7
      ],
      "snowfall_sum": [
-      6.28,
+      6.25,
       12.18,
       5.55
      ],
@@ -1602,7 +1599,7 @@
       28.1
      ],
      "wind_direction_10m_dominant": [
-      214,
+      210,
       352,
       346
      ]
@@ -1622,7 +1619,7 @@
       [
        73,
        -3,
-       7.3
+       7.2
       ]
      ],
      [
@@ -1665,22 +1662,19 @@
    "massif": "Belledonne",
    "bera": {
     "massif": "Belledonne",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
-    "altitude": "1800",
+    "altitude": "2000",
     "risque2": "3",
     "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Cumuls parfois importants de neige fraiche. Des avalanches devenant nombreuses et parfois de grande taille. Déclenchements skieurs : Surtout en altitude avec le vent fort qui accompagne les chutes de neige.",
+    "resume": "Départs spontanés : Cumuls parfois importants de neige fraiche sur 48h. Des départs de grande taille possibles en altitude. Déclenchements skieurs : De nombreuses nouvelles plaques à vent.",
     "code": "8"
    },
    "vigilance": {
@@ -1713,13 +1707,13 @@
    "nom": "Châtel",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 3.0,
-     "weather_code": 3,
-     "wind_speed_10m": 3.9,
-     "wind_direction_10m": 158,
-     "wind_gusts_10m": 4.3
+     "temperature_2m": 1.2,
+     "weather_code": 71,
+     "wind_speed_10m": 3.7,
+     "wind_direction_10m": 349,
+     "wind_gusts_10m": 10.1
     },
     "daily": {
      "time": [
@@ -1733,7 +1727,7 @@
       73
      ],
      "temperature_2m_min": [
-      -0.9,
+      -1.0,
       -3.1,
       -3.0
      ],
@@ -1743,7 +1737,7 @@
       1.2
      ],
      "snowfall_sum": [
-      1.73,
+      1.33,
       5.67,
       0.59
      ],
@@ -1758,7 +1752,7 @@
       18.4
      ],
      "wind_direction_10m_dominant": [
-      171,
+      166,
       35,
       43
      ]
@@ -1778,7 +1772,7 @@
       [
        73,
        -1,
-       3.0
+       2.6
       ]
      ],
      [
@@ -1821,7 +1815,7 @@
    "massif": "Chablais",
    "bera": {
     "massif": "Chablais",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -1830,13 +1824,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "1"
    },
    "vigilance": {
@@ -1869,13 +1859,13 @@
    "nom": "Combloux",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 3.1,
-     "weather_code": 53,
-     "wind_speed_10m": 11.2,
-     "wind_direction_10m": 201,
-     "wind_gusts_10m": 36.7
+     "temperature_2m": 2.1,
+     "weather_code": 71,
+     "wind_speed_10m": 7.4,
+     "wind_direction_10m": 223,
+     "wind_gusts_10m": 31.3
     },
     "daily": {
      "time": [
@@ -1899,12 +1889,12 @@
       3.2
      ],
      "snowfall_sum": [
-      0.21,
+      0.19,
       0.07,
       0.3
      ],
      "wind_speed_10m_max": [
-      10.4,
+      11.0,
       15.0,
       21.1
      ],
@@ -1914,7 +1904,7 @@
       45.4
      ],
      "wind_direction_10m_dominant": [
-      204,
+      206,
       185,
       197
      ]
@@ -1977,7 +1967,7 @@
    "massif": "Mont-Blanc",
    "bera": {
     "massif": "Mont-Blanc",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -1986,13 +1976,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "3"
    },
    "vigilance": {
@@ -2025,13 +2011,13 @@
    "nom": "Les Contamines-Montjoie",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 0.2,
-     "weather_code": 3,
-     "wind_speed_10m": 8.6,
-     "wind_direction_10m": 202,
-     "wind_gusts_10m": 23.0
+     "temperature_2m": -0.5,
+     "weather_code": 73,
+     "wind_speed_10m": 6.6,
+     "wind_direction_10m": 189,
+     "wind_gusts_10m": 16.6
     },
     "daily": {
      "time": [
@@ -2045,7 +2031,7 @@
       73
      ],
      "temperature_2m_min": [
-      -2.1,
+      -2.5,
       -5.8,
       -5.2
      ],
@@ -2055,12 +2041,12 @@
       -0.3
      ],
      "snowfall_sum": [
-      4.32,
+      4.29,
       2.94,
       3.43
      ],
      "wind_speed_10m_max": [
-      8.2,
+      8.4,
       6.5,
       9.5
      ],
@@ -2070,7 +2056,7 @@
       30.2
      ],
      "wind_direction_10m_dominant": [
-      200,
+      198,
       189,
       283
      ]
@@ -2085,12 +2071,12 @@
       [
        0,
        2,
-       0.5
+       0.6
       ],
       [
        73,
        -3,
-       3.6
+       3.5
       ]
      ],
      [
@@ -2133,7 +2119,7 @@
    "massif": "Mont-Blanc",
    "bera": {
     "massif": "Mont-Blanc",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -2142,13 +2128,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "3"
    },
    "vigilance": {
@@ -2181,13 +2163,13 @@
    "nom": "Courchevel",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -0.5,
-     "weather_code": 3,
-     "wind_speed_10m": 4.0,
-     "wind_direction_10m": 27,
-     "wind_gusts_10m": 7.9
+     "temperature_2m": -1.3,
+     "weather_code": 71,
+     "wind_speed_10m": 5.1,
+     "wind_direction_10m": 45,
+     "wind_gusts_10m": 14.0
     },
     "daily": {
      "time": [
@@ -2211,12 +2193,12 @@
       -2.1
      ],
      "snowfall_sum": [
-      7.0,
+      7.3,
       4.13,
       2.56
      ],
      "wind_speed_10m_max": [
-      7.4,
+      7.6,
       6.6,
       5.3
      ],
@@ -2226,7 +2208,7 @@
       14.8
      ],
      "wind_direction_10m_dominant": [
-      46,
+      47,
       318,
       260
      ]
@@ -2241,12 +2223,12 @@
       [
        3,
        0,
-       0
+       0.2
       ],
       [
        73,
        -4,
-       3.2
+       3.3
       ]
      ],
      [
@@ -2289,7 +2271,7 @@
    "massif": "Vanoise",
    "bera": {
     "massif": "Vanoise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -2298,13 +2280,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "10"
    },
    "vigilance": {
@@ -2337,13 +2316,13 @@
    "nom": "Crest-Voland",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.2,
+     "temperature_2m": 0.8,
      "weather_code": 73,
-     "wind_speed_10m": 14.4,
-     "wind_direction_10m": 212,
-     "wind_gusts_10m": 39.6
+     "wind_speed_10m": 12.2,
+     "wind_direction_10m": 208,
+     "wind_gusts_10m": 36.0
     },
     "daily": {
      "time": [
@@ -2367,7 +2346,7 @@
       1.7
      ],
      "snowfall_sum": [
-      3.61,
+      3.43,
       7.14,
       2.99
      ],
@@ -2382,7 +2361,7 @@
       22.7
      ],
      "wind_direction_10m_dominant": [
-      193,
+      191,
       212,
       217
      ]
@@ -2397,12 +2376,12 @@
       [
        73,
        3,
-       0.2
+       0.1
       ],
       [
        73,
        -1,
-       5.6
+       5.5
       ]
      ],
      [
@@ -2445,7 +2424,7 @@
    "massif": "Beaufortain",
    "bera": {
     "massif": "Beaufortain",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -2454,13 +2433,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "5"
    },
    "vigilance": {
@@ -2493,13 +2469,13 @@
    "nom": "Les 2 Alpes",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -1.2,
+     "temperature_2m": -1.4,
      "weather_code": 73,
-     "wind_speed_10m": 2.5,
-     "wind_direction_10m": 135,
-     "wind_gusts_10m": 8.6
+     "wind_speed_10m": 1.5,
+     "wind_direction_10m": 104,
+     "wind_gusts_10m": 6.8
     },
     "daily": {
      "time": [
@@ -2523,7 +2499,7 @@
       -0.9
      ],
      "snowfall_sum": [
-      4.5,
+      4.67,
       3.99,
       2.4
      ],
@@ -2538,7 +2514,7 @@
       18.7
      ],
      "wind_direction_10m_dominant": [
-      263,
+      268,
       234,
       321
      ]
@@ -2553,12 +2529,12 @@
       [
        73,
        1,
-       0.6
+       0.5
       ],
       [
        73,
        -4,
-       3.8
+       4.0
       ]
      ],
      [
@@ -2601,11 +2577,9 @@
    "massif": "Oisans",
    "bera": {
     "massif": "Oisans",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "3",
-    "altitude": "2000",
-    "risque2": "4",
-    "risquemaxi": "4",
+    "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
@@ -2616,7 +2590,7 @@
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Cumuls importants de neige fraiche sur la partie sud du massif. Des avalanches devenant nombreuses et volumineuses. Déclenchements skieurs : Surtout en altitude avec le vent fort qui accompagne les chutes de neige.",
+    "resume": "Départs spontanés : Cumuls importants de neige récente en particulier sur la partie sud du massif. Des départs potentiellement de grandes tailles possibles. Déclenchements skieurs : Surtout en altitude avec le vent fort qui a accompagné les chutes de neige, présence de nombreuses plaques à vent.",
     "code": "15"
    },
    "vigilance": {
@@ -2649,13 +2623,13 @@
    "nom": "Flaine",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -1.1,
-     "weather_code": 3,
-     "wind_speed_10m": 14.7,
-     "wind_direction_10m": 202,
-     "wind_gusts_10m": 36.4
+     "temperature_2m": -1.0,
+     "weather_code": 73,
+     "wind_speed_10m": 13.9,
+     "wind_direction_10m": 205,
+     "wind_gusts_10m": 27.7
     },
     "daily": {
      "time": [
@@ -2669,7 +2643,7 @@
       73
      ],
      "temperature_2m_min": [
-      -1.9,
+      -2.4,
       -4.8,
       -4.4
      ],
@@ -2679,7 +2653,7 @@
       -0.8
      ],
      "snowfall_sum": [
-      7.63,
+      7.39,
       4.55,
       5.15
      ],
@@ -2694,7 +2668,7 @@
       33.5
      ],
      "wind_direction_10m_dominant": [
-      201,
+      200,
       208,
       218
      ]
@@ -2709,12 +2683,12 @@
       [
        0,
        0,
-       1.0
+       0.8
       ],
       [
        73,
        -2,
-       3.3
+       3.2
       ]
      ],
      [
@@ -2757,7 +2731,7 @@
    "massif": "Chablais",
    "bera": {
     "massif": "Chablais",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -2766,13 +2740,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "1"
    },
    "vigilance": {
@@ -2805,13 +2775,13 @@
    "nom": "Flumet",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 2.1,
-     "weather_code": 55,
-     "wind_speed_10m": 9.5,
-     "wind_direction_10m": 217,
-     "wind_gusts_10m": 34.9
+     "temperature_2m": 1.5,
+     "weather_code": 63,
+     "wind_speed_10m": 8.2,
+     "wind_direction_10m": 229,
+     "wind_gusts_10m": 36.4
     },
     "daily": {
      "time": [
@@ -2835,12 +2805,12 @@
       2.3
      ],
      "snowfall_sum": [
-      5.92,
+      5.99,
       6.02,
       2.5
      ],
      "wind_speed_10m_max": [
-      11.6,
+      11.8,
       7.2,
       9.9
      ],
@@ -2850,7 +2820,7 @@
       25.2
      ],
      "wind_direction_10m_dominant": [
-      238,
+      237,
       228,
       232
      ]
@@ -2870,7 +2840,7 @@
       [
        73,
        0,
-       4.6
+       4.7
       ]
      ],
      [
@@ -2913,7 +2883,7 @@
    "massif": "Beaufortain",
    "bera": {
     "massif": "Beaufortain",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -2922,13 +2892,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "5"
    },
    "vigilance": {
@@ -2961,13 +2928,13 @@
    "nom": "Le Grand-Bornand",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -0.7,
-     "weather_code": 73,
-     "wind_speed_10m": 8.8,
-     "wind_direction_10m": 189,
-     "wind_gusts_10m": 21.2
+     "temperature_2m": -1.0,
+     "weather_code": 75,
+     "wind_speed_10m": 6.1,
+     "wind_direction_10m": 183,
+     "wind_gusts_10m": 13.0
     },
     "daily": {
      "time": [
@@ -2991,12 +2958,12 @@
       -0.7
      ],
      "snowfall_sum": [
-      9.85,
+      9.38,
       10.5,
       8.26
      ],
      "wind_speed_10m_max": [
-      8.2,
+      8.3,
       5.4,
       7.6
      ],
@@ -3006,7 +2973,7 @@
       22.0
      ],
      "wind_direction_10m_dominant": [
-      196,
+      197,
       154,
       9
      ]
@@ -3021,12 +2988,12 @@
       [
        75,
        1,
-       2.0
+       1.8
       ],
       [
        73,
        -2,
-       6.3
+       6.0
       ]
      ],
      [
@@ -3069,7 +3036,7 @@
    "massif": "Aravis",
    "bera": {
     "massif": "Aravis",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -3078,13 +3045,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "2"
    },
    "vigilance": {
@@ -3117,13 +3080,13 @@
    "nom": "Isola 2000",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
      "temperature_2m": -2.6,
-     "weather_code": 0,
-     "wind_speed_10m": 18.0,
-     "wind_direction_10m": 217,
-     "wind_gusts_10m": 29.9
+     "weather_code": 73,
+     "wind_speed_10m": 14.0,
+     "wind_direction_10m": 226,
+     "wind_gusts_10m": 25.2
     },
     "daily": {
      "time": [
@@ -3147,7 +3110,7 @@
       -4.7
      ],
      "snowfall_sum": [
-      4.83,
+      4.76,
       0.0,
       6.89
      ],
@@ -3162,7 +3125,7 @@
       47.9
      ],
      "wind_direction_10m_dominant": [
-      217,
+      216,
       13,
       49
      ]
@@ -3177,7 +3140,7 @@
       [
        1,
        -2,
-       0.6
+       0.5
       ],
       [
        3,
@@ -3270,13 +3233,13 @@
    "nom": "La Clusaz",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 0.8,
-     "weather_code": 71,
-     "wind_speed_10m": 3.7,
-     "wind_direction_10m": 331,
-     "wind_gusts_10m": 18.0
+     "temperature_2m": 0.6,
+     "weather_code": 73,
+     "wind_speed_10m": 2.4,
+     "wind_direction_10m": 333,
+     "wind_gusts_10m": 14.8
     },
     "daily": {
      "time": [
@@ -3300,7 +3263,7 @@
       1.5
      ],
      "snowfall_sum": [
-      6.91,
+      6.63,
       7.21,
       4.74
      ],
@@ -3330,12 +3293,12 @@
       [
        73,
        4,
-       1.0
+       0.9
       ],
       [
        73,
        -1,
-       5.7
+       5.6
       ]
      ],
      [
@@ -3378,7 +3341,7 @@
    "massif": "Aravis",
    "bera": {
     "massif": "Aravis",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -3387,13 +3350,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "2"
    },
    "vigilance": {
@@ -3426,13 +3385,13 @@
    "nom": "La Grave-La Meije",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -4.1,
-     "weather_code": 75,
-     "wind_speed_10m": 7.0,
-     "wind_direction_10m": 21,
-     "wind_gusts_10m": 13.0
+     "temperature_2m": -4.3,
+     "weather_code": 73,
+     "wind_speed_10m": 4.8,
+     "wind_direction_10m": 13,
+     "wind_gusts_10m": 9.0
     },
     "daily": {
      "time": [
@@ -3456,7 +3415,7 @@
       -4.3
      ],
      "snowfall_sum": [
-      11.03,
+      11.08,
       0.42,
       3.76
      ],
@@ -3471,7 +3430,7 @@
       29.5
      ],
      "wind_direction_10m_dominant": [
-      32,
+      34,
       239,
       39
      ]
@@ -3534,11 +3493,9 @@
    "massif": "Oisans",
    "bera": {
     "massif": "Oisans",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "3",
-    "altitude": "2000",
-    "risque2": "4",
-    "risquemaxi": "4",
+    "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
@@ -3549,7 +3506,7 @@
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Cumuls importants de neige fraiche sur la partie sud du massif. Des avalanches devenant nombreuses et volumineuses. Déclenchements skieurs : Surtout en altitude avec le vent fort qui accompagne les chutes de neige.",
+    "resume": "Départs spontanés : Cumuls importants de neige récente en particulier sur la partie sud du massif. Des départs potentiellement de grandes tailles possibles. Déclenchements skieurs : Surtout en altitude avec le vent fort qui a accompagné les chutes de neige, présence de nombreuses plaques à vent.",
     "code": "15"
    },
    "vigilance": {
@@ -3572,6 +3529,10 @@
        {
         "phenomene": "avalanches",
         "couleur": "jaune"
+       },
+       {
+        "phenomene": "neige-verglas",
+        "couleur": "jaune"
        }
       ]
      }
@@ -3582,13 +3543,13 @@
    "nom": "La Plagne",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -2.3,
-     "weather_code": 3,
-     "wind_speed_10m": 5.5,
-     "wind_direction_10m": 281,
-     "wind_gusts_10m": 14.0
+     "temperature_2m": -2.7,
+     "weather_code": 71,
+     "wind_speed_10m": 7.1,
+     "wind_direction_10m": 240,
+     "wind_gusts_10m": 21.6
     },
     "daily": {
      "time": [
@@ -3602,7 +3563,7 @@
       73
      ],
      "temperature_2m_min": [
-      -5.3,
+      -5.5,
       -9.4,
       -8.9
      ],
@@ -3612,22 +3573,22 @@
       -2.9
      ],
      "snowfall_sum": [
-      6.83,
+      6.84,
       3.01,
       4.5
      ],
      "wind_speed_10m_max": [
-      8.0,
+      8.3,
       7.6,
       4.7
      ],
      "wind_gusts_10m_max": [
-      19.1,
+      21.2,
       22.0,
       12.6
      ],
      "wind_direction_10m_dominant": [
-      246,
+      247,
       256,
       197
      ]
@@ -3642,7 +3603,7 @@
       [
        3,
        -2,
-       0.2
+       0.3
       ],
       [
        71,
@@ -3690,7 +3651,7 @@
    "massif": "Vanoise",
    "bera": {
     "massif": "Vanoise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -3699,13 +3660,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "10"
    },
    "vigilance": {
@@ -3738,13 +3696,13 @@
    "nom": "La Rosière",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -0.8,
-     "weather_code": 3,
-     "wind_speed_10m": 6.5,
-     "wind_direction_10m": 236,
-     "wind_gusts_10m": 13.7
+     "temperature_2m": -2.9,
+     "weather_code": 73,
+     "wind_speed_10m": 8.2,
+     "wind_direction_10m": 229,
+     "wind_gusts_10m": 31.0
     },
     "daily": {
      "time": [
@@ -3768,22 +3726,22 @@
       -0.9
      ],
      "snowfall_sum": [
-      8.79,
+      8.45,
       6.79,
       1.12
      ],
      "wind_speed_10m_max": [
-      7.7,
+      8.0,
       6.7,
       9.1
      ],
      "wind_gusts_10m_max": [
-      24.1,
+      17.6,
       16.2,
       20.9
      ],
      "wind_direction_10m_dominant": [
-      232,
+      230,
       294,
       3
      ]
@@ -3798,12 +3756,12 @@
       [
        1,
        0,
-       0.1
+       0.3
       ],
       [
        73,
        -4,
-       6.5
+       6.0
       ]
      ],
      [
@@ -3846,7 +3804,7 @@
    "massif": "Haute-Tarentaise",
    "bera": {
     "massif": "Haute-Tarentaise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -3855,13 +3813,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "6"
    },
    "vigilance": {
@@ -3894,13 +3849,13 @@
    "nom": "Les Arcs",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -4.4,
-     "weather_code": 3,
-     "wind_speed_10m": 7.3,
-     "wind_direction_10m": 250,
-     "wind_gusts_10m": 16.9
+     "temperature_2m": -5.5,
+     "weather_code": 71,
+     "wind_speed_10m": 9.7,
+     "wind_direction_10m": 239,
+     "wind_gusts_10m": 23.0
     },
     "daily": {
      "time": [
@@ -3924,12 +3879,12 @@
       -5.7
      ],
      "snowfall_sum": [
-      9.73,
+      9.85,
       4.27,
       2.47
      ],
      "wind_speed_10m_max": [
-      8.6,
+      10.7,
       6.9,
       5.2
      ],
@@ -3939,7 +3894,7 @@
       11.9
      ],
      "wind_direction_10m_dominant": [
-      242,
+      238,
       248,
       57
      ]
@@ -3954,12 +3909,12 @@
       [
        3,
        -3,
-       0.2
+       0.4
       ],
       [
        73,
        -7,
-       5.8
+       5.7
       ]
      ],
      [
@@ -4002,7 +3957,7 @@
    "massif": "Haute-Tarentaise",
    "bera": {
     "massif": "Haute-Tarentaise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -4011,13 +3966,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "6"
    },
    "vigilance": {
@@ -4050,13 +4002,13 @@
    "nom": "Les Gets",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.7,
-     "weather_code": 3,
-     "wind_speed_10m": 8.6,
-     "wind_direction_10m": 237,
-     "wind_gusts_10m": 26.6
+     "temperature_2m": 0.7,
+     "weather_code": 73,
+     "wind_speed_10m": 9.7,
+     "wind_direction_10m": 228,
+     "wind_gusts_10m": 30.2
     },
     "daily": {
      "time": [
@@ -4080,7 +4032,7 @@
       0.9
      ],
      "snowfall_sum": [
-      9.15,
+      8.65,
       6.44,
       5.46
      ],
@@ -4110,12 +4062,12 @@
       [
        3,
        4,
-       1.0
+       0.8
       ],
       [
        73,
        -1,
-       6.7
+       6.3
       ]
      ],
      [
@@ -4158,7 +4110,7 @@
    "massif": "Chablais",
    "bera": {
     "massif": "Chablais",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -4167,13 +4119,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "1"
    },
    "vigilance": {
@@ -4206,13 +4154,13 @@
    "nom": "Les Houches",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -0.3,
-     "weather_code": 3,
-     "wind_speed_10m": 2.4,
-     "wind_direction_10m": 63,
-     "wind_gusts_10m": 7.6
+     "temperature_2m": -1.1,
+     "weather_code": 71,
+     "wind_speed_10m": 6.3,
+     "wind_direction_10m": 257,
+     "wind_gusts_10m": 20.5
     },
     "daily": {
      "time": [
@@ -4226,7 +4174,7 @@
       73
      ],
      "temperature_2m_min": [
-      -2.8,
+      -3.0,
       -5.2,
       -4.8
      ],
@@ -4236,12 +4184,12 @@
       -1.0
      ],
      "snowfall_sum": [
-      6.72,
+      6.69,
       3.5,
       3.26
      ],
      "wind_speed_10m_max": [
-      9.8,
+      9.9,
       5.1,
       6.0
      ],
@@ -4251,7 +4199,7 @@
       13.7
      ],
      "wind_direction_10m_dominant": [
-      256,
+      255,
       241,
       358
      ]
@@ -4266,12 +4214,12 @@
       [
        0,
        0,
-       0.2
+       0.4
       ],
       [
        73,
        -3,
-       2.9
+       2.6
       ]
      ],
      [
@@ -4314,7 +4262,7 @@
    "massif": "Mont-Blanc",
    "bera": {
     "massif": "Mont-Blanc",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -4323,13 +4271,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "3"
    },
    "vigilance": {
@@ -4362,13 +4306,13 @@
    "nom": "Les Orres",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 0.6,
+     "temperature_2m": -0.4,
      "weather_code": 73,
-     "wind_speed_10m": 3.2,
-     "wind_direction_10m": 63,
-     "wind_gusts_10m": 9.7
+     "wind_speed_10m": 5.8,
+     "wind_direction_10m": 94,
+     "wind_gusts_10m": 16.2
     },
     "daily": {
      "time": [
@@ -4392,7 +4336,7 @@
       1.6
      ],
      "snowfall_sum": [
-      3.57,
+      3.36,
       0.0,
       1.24
      ],
@@ -4407,7 +4351,7 @@
       38.9
      ],
      "wind_direction_10m_dominant": [
-      65,
+      68,
       147,
       43
      ]
@@ -4422,12 +4366,12 @@
       [
        73,
        2,
-       1.0
+       1.1
       ],
       [
        3,
        -4,
-       0.3
+       0
       ]
      ],
      [
@@ -4470,9 +4414,9 @@
    "massif": "Embrunais-Parpaillon",
    "bera": {
     "massif": "Embrunais Parpaillon",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
-    "altitude": "2000",
+    "altitude": "1900",
     "risque2": "3",
     "risquemaxi": "3",
     "pentes": [
@@ -4485,7 +4429,7 @@
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : avalanches de plaque, plus nombreuses en altitude, faciles à déclencher",
+    "resume": "Départs spontanés : quelques départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : structures de plaque, plus nombreuses en altitude, faciles à déclencher",
     "code": "20"
    },
    "vigilance": {
@@ -4508,6 +4452,10 @@
        {
         "phenomene": "avalanches",
         "couleur": "jaune"
+       },
+       {
+        "phenomene": "neige-verglas",
+        "couleur": "jaune"
        }
       ]
      }
@@ -4518,13 +4466,13 @@
    "nom": "Les Saisies",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -0.8,
-     "weather_code": 73,
-     "wind_speed_10m": 14.2,
-     "wind_direction_10m": 210,
-     "wind_gusts_10m": 29.9
+     "temperature_2m": -1.1,
+     "weather_code": 75,
+     "wind_speed_10m": 13.3,
+     "wind_direction_10m": 229,
+     "wind_gusts_10m": 31.0
     },
     "daily": {
      "time": [
@@ -4548,7 +4496,7 @@
       -1.0
      ],
      "snowfall_sum": [
-      12.79,
+      12.27,
       7.35,
       5.34
      ],
@@ -4563,7 +4511,7 @@
       22.3
      ],
      "wind_direction_10m_dominant": [
-      224,
+      225,
       237,
       215
      ]
@@ -4583,7 +4531,7 @@
       [
        73,
        -3,
-       8.9
+       8.4
       ]
      ],
      [
@@ -4626,7 +4574,7 @@
    "massif": "Beaufortain",
    "bera": {
     "massif": "Beaufortain",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -4635,13 +4583,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "5"
    },
    "vigilance": {
@@ -4674,13 +4619,13 @@
    "nom": "Manigod",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -1.3,
-     "weather_code": 73,
-     "wind_speed_10m": 7.8,
-     "wind_direction_10m": 248,
-     "wind_gusts_10m": 25.6
+     "temperature_2m": -1.6,
+     "weather_code": 75,
+     "wind_speed_10m": 9.7,
+     "wind_direction_10m": 211,
+     "wind_gusts_10m": 32.4
     },
     "daily": {
      "time": [
@@ -4704,12 +4649,12 @@
       -1.7
      ],
      "snowfall_sum": [
-      15.42,
+      14.77,
       10.71,
       6.55
      ],
      "wind_speed_10m_max": [
-      13.7,
+      16.3,
       10.2,
       17.1
      ],
@@ -4734,12 +4679,12 @@
       [
        75,
        -1,
-       2.6
+       2.5
       ],
       [
        75,
        -3,
-       10.0
+       9.4
       ]
      ],
      [
@@ -4782,7 +4727,7 @@
    "massif": "Aravis",
    "bera": {
     "massif": "Aravis",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -4791,13 +4736,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "2"
    },
    "vigilance": {
@@ -4830,13 +4771,13 @@
    "nom": "Megève",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.8,
-     "weather_code": 71,
-     "wind_speed_10m": 7.1,
-     "wind_direction_10m": 210,
-     "wind_gusts_10m": 20.2
+     "temperature_2m": 0.9,
+     "weather_code": 73,
+     "wind_speed_10m": 6.4,
+     "wind_direction_10m": 218,
+     "wind_gusts_10m": 16.6
     },
     "daily": {
      "time": [
@@ -4860,7 +4801,7 @@
       1.8
      ],
      "snowfall_sum": [
-      6.37,
+      5.95,
       2.94,
       2.1
      ],
@@ -4875,7 +4816,7 @@
       27.4
      ],
      "wind_direction_10m_dominant": [
-      212,
+      214,
       208,
       238
      ]
@@ -4895,7 +4836,7 @@
       [
        73,
        -1,
-       3.9
+       3.6
       ]
      ],
      [
@@ -4938,7 +4879,7 @@
    "massif": "Mont-Blanc",
    "bera": {
     "massif": "Mont-Blanc",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -4947,13 +4888,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "3"
    },
    "vigilance": {
@@ -4986,13 +4923,13 @@
    "nom": "Les Menuires",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -0.6,
-     "weather_code": 3,
-     "wind_speed_10m": 4.8,
-     "wind_direction_10m": 117,
-     "wind_gusts_10m": 18.4
+     "temperature_2m": -1.5,
+     "weather_code": 71,
+     "wind_speed_10m": 4.7,
+     "wind_direction_10m": 58,
+     "wind_gusts_10m": 15.8
     },
     "daily": {
      "time": [
@@ -5006,7 +4943,7 @@
       73
      ],
      "temperature_2m_min": [
-      -6.2,
+      -6.0,
       -8.9,
       -8.5
      ],
@@ -5016,7 +4953,7 @@
       -2.4
      ],
      "snowfall_sum": [
-      6.23,
+      6.39,
       4.83,
       3.43
      ],
@@ -5026,12 +4963,12 @@
       6.2
      ],
      "wind_gusts_10m_max": [
-      20.2,
+      18.7,
       15.8,
       15.8
      ],
      "wind_direction_10m_dominant": [
-      47,
+      36,
       292,
       37
      ]
@@ -5046,7 +4983,7 @@
       [
        3,
        0,
-       0.3
+       0.4
       ],
       [
        73,
@@ -5094,7 +5031,7 @@
    "massif": "Vanoise",
    "bera": {
     "massif": "Vanoise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -5103,13 +5040,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "10"
    },
    "vigilance": {
@@ -5142,12 +5076,12 @@
    "nom": "Méribel",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 0.4,
+     "temperature_2m": -0.7,
      "weather_code": 3,
-     "wind_speed_10m": 5.1,
-     "wind_direction_10m": 352,
+     "wind_speed_10m": 5.8,
+     "wind_direction_10m": 150,
      "wind_gusts_10m": 12.6
     },
     "daily": {
@@ -5162,7 +5096,7 @@
       73
      ],
      "temperature_2m_min": [
-      -3.7,
+      -3.9,
       -6.5,
       -5.8
      ],
@@ -5172,7 +5106,7 @@
       -0.9
      ],
      "snowfall_sum": [
-      5.95,
+      6.09,
       3.29,
       2.4
      ],
@@ -5187,7 +5121,7 @@
       14.8
      ],
      "wind_direction_10m_dominant": [
-      73,
+      71,
       4,
       299
      ]
@@ -5202,7 +5136,7 @@
       [
        3,
        0,
-       0
+       0.1
       ],
       [
        73,
@@ -5250,7 +5184,7 @@
    "massif": "Vanoise",
    "bera": {
     "massif": "Vanoise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -5259,13 +5193,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "10"
    },
    "vigilance": {
@@ -5298,13 +5229,13 @@
    "nom": "Montgenèvre",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -0.9,
-     "weather_code": 3,
+     "temperature_2m": -1.6,
+     "weather_code": 71,
      "wind_speed_10m": 10.8,
      "wind_direction_10m": 266,
-     "wind_gusts_10m": 28.8
+     "wind_gusts_10m": 26.6
     },
     "daily": {
      "time": [
@@ -5328,7 +5259,7 @@
       -0.9
      ],
      "snowfall_sum": [
-      6.16,
+      5.81,
       0.07,
       1.17
      ],
@@ -5343,7 +5274,7 @@
       24.1
      ],
      "wind_direction_10m_dominant": [
-      266,
+      265,
       246,
       2
      ]
@@ -5362,8 +5293,8 @@
       ],
       [
        71,
-       -3,
-       1.0
+       -4,
+       0.6
       ]
      ],
      [
@@ -5406,10 +5337,8 @@
    "massif": "Thabor",
    "bera": {
     "massif": "Thabor",
-    "date": "2026-12-19T16:00:00",
-    "risque1": "2",
-    "altitude": "1800",
-    "risque2": "3",
+    "date": "2026-12-20T16:00:00",
+    "risque1": "3",
     "risquemaxi": "3",
     "pentes": [
      "N",
@@ -5421,7 +5350,7 @@
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : avalanches de plaque, plus nombreuses en altitude, faciles à déclencher",
+    "resume": "Départs spontanés : quelques départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : nombreuses structures de plaque, faciles à déclencher",
     "code": "13"
    },
    "vigilance": {
@@ -5444,6 +5373,10 @@
        {
         "phenomene": "avalanches",
         "couleur": "jaune"
+       },
+       {
+        "phenomene": "neige-verglas",
+        "couleur": "jaune"
        }
       ]
      }
@@ -5454,13 +5387,13 @@
    "nom": "Morzine",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 3.4,
-     "weather_code": 3,
-     "wind_speed_10m": 3.6,
-     "wind_direction_10m": 217,
-     "wind_gusts_10m": 15.1
+     "temperature_2m": 1.6,
+     "weather_code": 71,
+     "wind_speed_10m": 2.3,
+     "wind_direction_10m": 162,
+     "wind_gusts_10m": 6.5
     },
     "daily": {
      "time": [
@@ -5474,7 +5407,7 @@
       73
      ],
      "temperature_2m_min": [
-      -0.0,
+      -0.1,
       -3.2,
       -3.2
      ],
@@ -5484,7 +5417,7 @@
       1.5
      ],
      "snowfall_sum": [
-      1.24,
+      1.14,
       2.52,
       1.45
      ],
@@ -5499,7 +5432,7 @@
       18.0
      ],
      "wind_direction_10m_dominant": [
-      170,
+      171,
       94,
       341
      ]
@@ -5519,7 +5452,7 @@
       [
        71,
        0,
-       1.7
+       1.6
       ]
      ],
      [
@@ -5562,7 +5495,7 @@
    "massif": "Chablais",
    "bera": {
     "massif": "Chablais",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -5571,13 +5504,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "1"
    },
    "vigilance": {
@@ -5610,13 +5539,13 @@
    "nom": "Notre-Dame-de-Bellecombe",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -0.5,
+     "temperature_2m": -0.9,
      "weather_code": 75,
-     "wind_speed_10m": 9.5,
-     "wind_direction_10m": 189,
-     "wind_gusts_10m": 23.4
+     "wind_speed_10m": 8.0,
+     "wind_direction_10m": 198,
+     "wind_gusts_10m": 24.5
     },
     "daily": {
      "time": [
@@ -5640,7 +5569,7 @@
       -1.3
      ],
      "snowfall_sum": [
-      10.38,
+      9.71,
       4.62,
       6.0
      ],
@@ -5655,7 +5584,7 @@
       24.1
      ],
      "wind_direction_10m_dominant": [
-      187,
+      186,
       209,
       230
      ]
@@ -5670,12 +5599,12 @@
       [
        75,
        1,
-       2.0
+       1.8
       ],
       [
        73,
        -3,
-       6.5
+       5.9
       ]
      ],
      [
@@ -5718,7 +5647,7 @@
    "massif": "Beaufortain",
    "bera": {
     "massif": "Beaufortain",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -5727,13 +5656,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "5"
    },
    "vigilance": {
@@ -5766,13 +5692,13 @@
    "nom": "Orcières Merlette 1850",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -0.7,
-     "weather_code": 75,
-     "wind_speed_10m": 9.6,
-     "wind_direction_10m": 304,
-     "wind_gusts_10m": 7.9
+     "temperature_2m": -0.9,
+     "weather_code": 73,
+     "wind_speed_10m": 3.1,
+     "wind_direction_10m": 306,
+     "wind_gusts_10m": 6.8
     },
     "daily": {
      "time": [
@@ -5786,7 +5712,7 @@
       73
      ],
      "temperature_2m_min": [
-      -2.4,
+      -2.6,
       -4.4,
       -3.9
      ],
@@ -5796,7 +5722,7 @@
       0.5
      ],
      "snowfall_sum": [
-      3.92,
+      4.13,
       0.0,
       1.24
      ],
@@ -5811,7 +5737,7 @@
       54.0
      ],
      "wind_direction_10m_dominant": [
-      320,
+      318,
       84,
       54
      ]
@@ -5831,7 +5757,7 @@
       [
        3,
        -3,
-       0.1
+       0.3
       ]
      ],
      [
@@ -5874,19 +5800,22 @@
    "massif": "Champsaur",
    "bera": {
     "massif": "Champsaur",
-    "date": "2026-12-19T16:00:00",
-    "risque1": "3",
-    "altitude": "2000",
-    "risque2": "4",
-    "risquemaxi": "4",
+    "date": "2026-12-20T16:00:00",
+    "risque1": "2",
+    "altitude": "1800",
+    "risque2": "3",
+    "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
      "E",
+     "SE",
+     "S",
+     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : avalanches de plaque, nombreuses en altitude, faciles à déclencher",
+    "resume": "Départs spontanés : quelques départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : structures de plaque, plus nombreuses en altitude, faciles à déclencher",
     "code": "19"
    },
    "vigilance": {
@@ -5909,6 +5838,10 @@
        {
         "phenomene": "avalanches",
         "couleur": "jaune"
+       },
+       {
+        "phenomene": "neige-verglas",
+        "couleur": "jaune"
        }
       ]
      }
@@ -5919,13 +5852,13 @@
    "nom": "Pralognan-la-Vanoise",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 3.3,
-     "weather_code": 3,
-     "wind_speed_10m": 3.1,
-     "wind_direction_10m": 339,
-     "wind_gusts_10m": 11.9
+     "temperature_2m": 0.9,
+     "weather_code": 51,
+     "wind_speed_10m": 2.6,
+     "wind_direction_10m": 16,
+     "wind_gusts_10m": 12.2
     },
     "daily": {
      "time": [
@@ -5949,7 +5882,7 @@
       0.9
      ],
      "snowfall_sum": [
-      7.32,
+      7.07,
       3.78,
       1.26
      ],
@@ -5964,7 +5897,7 @@
       14.0
      ],
      "wind_direction_10m_dominant": [
-      293,
+      283,
       49,
       309
      ]
@@ -5979,12 +5912,12 @@
       [
        3,
        4,
-       0.3
+       0.7
       ],
       [
        73,
        -1,
-       3.1
+       2.5
       ]
      ],
      [
@@ -6027,7 +5960,7 @@
    "massif": "Vanoise",
    "bera": {
     "massif": "Vanoise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -6036,13 +5969,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "10"
    },
    "vigilance": {
@@ -6075,13 +6005,13 @@
    "nom": "Pra Loup",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -0.1,
+     "temperature_2m": -0.5,
      "weather_code": 73,
-     "wind_speed_10m": 2.1,
-     "wind_direction_10m": 329,
-     "wind_gusts_10m": 11.2
+     "wind_speed_10m": 4.3,
+     "wind_direction_10m": 294,
+     "wind_gusts_10m": 17.6
     },
     "daily": {
      "time": [
@@ -6115,7 +6045,7 @@
       9.7
      ],
      "wind_gusts_10m_max": [
-      22.7,
+      21.8,
       25.2,
       34.6
      ],
@@ -6228,13 +6158,13 @@
    "nom": "Praz-sur-Arly",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.7,
-     "weather_code": 71,
-     "wind_speed_10m": 5.9,
-     "wind_direction_10m": 281,
-     "wind_gusts_10m": 23.8
+     "temperature_2m": 1.0,
+     "weather_code": 73,
+     "wind_speed_10m": 6.8,
+     "wind_direction_10m": 273,
+     "wind_gusts_10m": 25.2
     },
     "daily": {
      "time": [
@@ -6258,12 +6188,12 @@
       1.9
      ],
      "snowfall_sum": [
-      7.05,
+      6.84,
       4.55,
       2.87
      ],
      "wind_speed_10m_max": [
-      9.4,
+      9.9,
       7.3,
       10.1
      ],
@@ -6273,7 +6203,7 @@
       23.8
      ],
      "wind_direction_10m_dominant": [
-      264,
+      261,
       236,
       266
      ]
@@ -6288,12 +6218,12 @@
       [
        73,
        3,
-       0.6
+       0.5
       ],
       [
        73,
        -1,
-       4.7
+       4.6
       ]
      ],
      [
@@ -6336,7 +6266,7 @@
    "massif": "Beaufortain",
    "bera": {
     "massif": "Beaufortain",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -6345,13 +6275,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "5"
    },
    "vigilance": {
@@ -6384,13 +6311,13 @@
    "nom": "Puy-Saint-Vincent",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.0,
+     "temperature_2m": -0.1,
      "weather_code": 73,
-     "wind_speed_10m": 3.1,
-     "wind_direction_10m": 291,
-     "wind_gusts_10m": 3.2
+     "wind_speed_10m": 1.8,
+     "wind_direction_10m": 360,
+     "wind_gusts_10m": 10.1
     },
     "daily": {
      "time": [
@@ -6414,7 +6341,7 @@
       1.2
      ],
      "snowfall_sum": [
-      2.45,
+      1.98,
       0.0,
       1.03
      ],
@@ -6429,7 +6356,7 @@
       22.0
      ],
      "wind_direction_10m_dominant": [
-      9,
+      11,
       209,
       298
      ]
@@ -6444,12 +6371,12 @@
       [
        73,
        2,
-       0.7
+       0.4
       ],
       [
        73,
        -2,
-       0.9
+       0.8
       ]
      ],
      [
@@ -6492,19 +6419,20 @@
    "massif": "Pelvoux",
    "bera": {
     "massif": "Pelvoux",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "3",
-    "altitude": "2000",
-    "risque2": "4",
-    "risquemaxi": "4",
+    "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
      "E",
+     "SE",
+     "S",
+     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : avalanches de plaque, nombreuses en altitude, faciles à déclencher",
+    "resume": "Départs spontanés : quelques départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : nombreuses structures de plaque, faciles à déclencher",
     "code": "16"
    },
    "vigilance": {
@@ -6527,6 +6455,10 @@
        {
         "phenomene": "avalanches",
         "couleur": "jaune"
+       },
+       {
+        "phenomene": "neige-verglas",
+        "couleur": "jaune"
        }
       ]
      }
@@ -6537,13 +6469,13 @@
    "nom": "Risoul 1850",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 0.5,
-     "weather_code": 3,
-     "wind_speed_10m": 3.2,
-     "wind_direction_10m": 27,
-     "wind_gusts_10m": 14.8
+     "temperature_2m": -0.2,
+     "weather_code": 73,
+     "wind_speed_10m": 2.9,
+     "wind_direction_10m": 83,
+     "wind_gusts_10m": 15.8
     },
     "daily": {
      "time": [
@@ -6567,7 +6499,7 @@
       1.2
      ],
      "snowfall_sum": [
-      2.03,
+      1.68,
       0.07,
       0.14
      ],
@@ -6582,7 +6514,7 @@
       38.2
      ],
      "wind_direction_10m_dominant": [
-      42,
+      53,
       213,
       42
      ]
@@ -6597,12 +6529,12 @@
       [
        73,
        1,
-       0.4
+       0.3
       ],
       [
        73,
        -3,
-       0.5
+       0.2
       ]
      ],
      [
@@ -6645,9 +6577,9 @@
    "massif": "Embrunais-Parpaillon",
    "bera": {
     "massif": "Embrunais Parpaillon",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
-    "altitude": "2000",
+    "altitude": "1900",
     "risque2": "3",
     "risquemaxi": "3",
     "pentes": [
@@ -6660,7 +6592,7 @@
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : avalanches de plaque, plus nombreuses en altitude, faciles à déclencher",
+    "resume": "Départs spontanés : quelques départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : structures de plaque, plus nombreuses en altitude, faciles à déclencher",
     "code": "20"
    },
    "vigilance": {
@@ -6683,6 +6615,10 @@
        {
         "phenomene": "avalanches",
         "couleur": "jaune"
+       },
+       {
+        "phenomene": "neige-verglas",
+        "couleur": "jaune"
        }
       ]
      }
@@ -6693,13 +6629,13 @@
    "nom": "Samoëns",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.0,
-     "weather_code": 3,
-     "wind_speed_10m": 2.7,
-     "wind_direction_10m": 293,
-     "wind_gusts_10m": 5.4
+     "temperature_2m": 0.3,
+     "weather_code": 71,
+     "wind_speed_10m": 1.4,
+     "wind_direction_10m": 270,
+     "wind_gusts_10m": 8.6
     },
     "daily": {
      "time": [
@@ -6723,7 +6659,7 @@
       0.1
      ],
      "snowfall_sum": [
-      2.91,
+      2.82,
       3.5,
       2.26
      ],
@@ -6738,7 +6674,7 @@
       12.6
      ],
      "wind_direction_10m_dominant": [
-      233,
+      234,
       141,
       198
      ]
@@ -6758,7 +6694,7 @@
       [
        73,
        -2,
-       2.6
+       2.5
       ]
      ],
      [
@@ -6801,7 +6737,7 @@
    "massif": "Chablais",
    "bera": {
     "massif": "Chablais",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -6810,13 +6746,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "1"
    },
    "vigilance": {
@@ -6849,13 +6781,13 @@
    "nom": "La Schlucht",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.7,
+     "temperature_2m": 1.3,
      "weather_code": 51,
-     "wind_speed_10m": 1.4,
-     "wind_direction_10m": 270,
-     "wind_gusts_10m": 9.7
+     "wind_speed_10m": 3.5,
+     "wind_direction_10m": 246,
+     "wind_gusts_10m": 25.6
     },
     "daily": {
      "time": [
@@ -6974,13 +6906,13 @@
    "nom": "Les 7 Laux",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -2.3,
+     "temperature_2m": -2.2,
      "weather_code": 73,
-     "wind_speed_10m": 18.4,
-     "wind_direction_10m": 228,
-     "wind_gusts_10m": 42.5
+     "wind_speed_10m": 12.7,
+     "wind_direction_10m": 235,
+     "wind_gusts_10m": 25.2
     },
     "daily": {
      "time": [
@@ -7004,7 +6936,7 @@
       -2.0
      ],
      "snowfall_sum": [
-      12.88,
+      12.22,
       10.64,
       7.21
      ],
@@ -7034,12 +6966,12 @@
       [
        73,
        -2,
-       2.4
+       2.3
       ],
       [
        73,
        -4,
-       9.5
+       8.9
       ]
      ],
      [
@@ -7082,22 +7014,19 @@
    "massif": "Belledonne",
    "bera": {
     "massif": "Belledonne",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
-    "altitude": "1800",
+    "altitude": "2000",
     "risque2": "3",
     "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Cumuls parfois importants de neige fraiche. Des avalanches devenant nombreuses et parfois de grande taille. Déclenchements skieurs : Surtout en altitude avec le vent fort qui accompagne les chutes de neige.",
+    "resume": "Départs spontanés : Cumuls parfois importants de neige fraiche sur 48h. Des départs de grande taille possibles en altitude. Déclenchements skieurs : De nombreuses nouvelles plaques à vent.",
     "code": "8"
    },
    "vigilance": {
@@ -7130,13 +7059,13 @@
    "nom": "Serre Chevalier",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 0.0,
-     "weather_code": 3,
-     "wind_speed_10m": 0.8,
-     "wind_direction_10m": 153,
-     "wind_gusts_10m": 4.0
+     "temperature_2m": -1.2,
+     "weather_code": 73,
+     "wind_speed_10m": 3.4,
+     "wind_direction_10m": 302,
+     "wind_gusts_10m": 10.8
     },
     "daily": {
      "time": [
@@ -7150,7 +7079,7 @@
       73
      ],
      "temperature_2m_min": [
-      -3.3,
+      -3.5,
       -5.1,
       -4.8
      ],
@@ -7160,7 +7089,7 @@
       0.0
      ],
      "snowfall_sum": [
-      2.1,
+      1.68,
       0.14,
       1.66
      ],
@@ -7175,7 +7104,7 @@
       20.5
      ],
      "wind_direction_10m_dominant": [
-      131,
+      129,
       296,
       320
      ]
@@ -7190,12 +7119,12 @@
       [
        3,
        0,
-       0.3
+       0.1
       ],
       [
        73,
-       -3,
-       0.8
+       -4,
+       0.6
       ]
      ],
      [
@@ -7238,19 +7167,20 @@
    "massif": "Pelvoux",
    "bera": {
     "massif": "Pelvoux",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "3",
-    "altitude": "2000",
-    "risque2": "4",
-    "risquemaxi": "4",
+    "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
      "E",
+     "SE",
+     "S",
+     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : avalanches de plaque, nombreuses en altitude, faciles à déclencher",
+    "resume": "Départs spontanés : quelques départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : nombreuses structures de plaque, faciles à déclencher",
     "code": "16"
    },
    "vigilance": {
@@ -7273,6 +7203,10 @@
        {
         "phenomene": "avalanches",
         "couleur": "jaune"
+       },
+       {
+        "phenomene": "neige-verglas",
+        "couleur": "jaune"
        }
       ]
      }
@@ -7283,13 +7217,13 @@
    "nom": "Saint-François-Longchamp",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -2.6,
+     "temperature_2m": -2.7,
      "weather_code": 73,
-     "wind_speed_10m": 10.7,
-     "wind_direction_10m": 230,
-     "wind_gusts_10m": 29.2
+     "wind_speed_10m": 11.6,
+     "wind_direction_10m": 216,
+     "wind_gusts_10m": 30.6
     },
     "daily": {
      "time": [
@@ -7303,7 +7237,7 @@
       73
      ],
      "temperature_2m_min": [
-      -5.6,
+      -5.8,
       -8.0,
       -7.2
      ],
@@ -7313,12 +7247,12 @@
       -2.0
      ],
      "snowfall_sum": [
-      7.79,
+      7.63,
       6.65,
       6.28
      ],
      "wind_speed_10m_max": [
-      12.5,
+      13.6,
       7.1,
       9.9
      ],
@@ -7348,7 +7282,7 @@
       [
        73,
        -6,
-       6.1
+       6.0
       ]
      ],
      [
@@ -7391,7 +7325,7 @@
    "massif": "Vanoise",
    "bera": {
     "massif": "Vanoise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -7400,13 +7334,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "10"
    },
    "vigilance": {
@@ -7439,13 +7370,13 @@
    "nom": "Saint-Gervais Mont-Blanc",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.9,
+     "temperature_2m": 0.5,
      "weather_code": 73,
-     "wind_speed_10m": 11.7,
-     "wind_direction_10m": 189,
-     "wind_gusts_10m": 18.7
+     "wind_speed_10m": 1.8,
+     "wind_direction_10m": 143,
+     "wind_gusts_10m": 10.8
     },
     "daily": {
      "time": [
@@ -7459,7 +7390,7 @@
       71
      ],
      "temperature_2m_min": [
-      -0.6,
+      -0.7,
       -2.6,
       -2.9
      ],
@@ -7469,7 +7400,7 @@
       1.0
      ],
      "snowfall_sum": [
-      3.88,
+      3.57,
       0.84,
       0.74
      ],
@@ -7504,7 +7435,7 @@
       [
        71,
        -1,
-       2.0
+       1.7
       ]
      ],
      [
@@ -7547,7 +7478,7 @@
    "massif": "Mont-Blanc",
    "bera": {
     "massif": "Mont-Blanc",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1800",
     "risque2": "3",
@@ -7556,13 +7487,9 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
+    "resume": "Départs spontanés : Rares départs sous les plus fortes averses. Déclenchements skieurs : Plaques à vent dans la neige récente.",
     "code": "3"
    },
    "vigilance": {
@@ -7595,13 +7522,13 @@
    "nom": "Saint-Martin-de-Belleville",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 2.3,
+     "temperature_2m": 1.0,
      "weather_code": 3,
-     "wind_speed_10m": 4.0,
-     "wind_direction_10m": 297,
-     "wind_gusts_10m": 12.6
+     "wind_speed_10m": 5.1,
+     "wind_direction_10m": 98,
+     "wind_gusts_10m": 14.0
     },
     "daily": {
      "time": [
@@ -7625,7 +7552,7 @@
       -0.4
      ],
      "snowfall_sum": [
-      2.38,
+      2.42,
       1.12,
       2.49
      ],
@@ -7640,7 +7567,7 @@
       15.5
      ],
      "wind_direction_10m_dominant": [
-      356,
+      358,
       137,
       27
      ]
@@ -7660,7 +7587,7 @@
       [
        73,
        -2,
-       1.8
+       1.9
       ]
      ],
      [
@@ -7703,7 +7630,7 @@
    "massif": "Vanoise",
    "bera": {
     "massif": "Vanoise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -7712,13 +7639,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "10"
    },
    "vigilance": {
@@ -7751,13 +7675,13 @@
    "nom": "SuperDévoluy",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -6.2,
-     "weather_code": 73,
-     "wind_speed_10m": 14.8,
-     "wind_direction_10m": 264,
-     "wind_gusts_10m": 32.4
+     "temperature_2m": -7.0,
+     "weather_code": 2,
+     "wind_speed_10m": 14.3,
+     "wind_direction_10m": 319,
+     "wind_gusts_10m": 34.2
     },
     "daily": {
      "time": [
@@ -7781,7 +7705,7 @@
       -6.0
      ],
      "snowfall_sum": [
-      11.53,
+      11.2,
       2.73,
       5.6
      ],
@@ -7796,7 +7720,7 @@
       46.4
      ],
      "wind_direction_10m_dominant": [
-      274,
+      275,
       360,
       348
      ]
@@ -7811,12 +7735,12 @@
       [
        75,
        -6,
-       2.2
+       2.1
       ],
       [
        71,
        -9,
-       2.8
+       2.5
       ]
      ],
      [
@@ -7859,7 +7783,7 @@
    "massif": "Dévoluy",
    "bera": {
     "massif": "Devoluy",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "2000",
     "risque2": "3",
@@ -7874,7 +7798,7 @@
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : avalanches de plaque, plus nombreuses en altitude, faciles à déclencher",
+    "resume": "Départs spontanés : quelques départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : structures de plaque, plus nombreuses en altitude, faciles à déclencher",
     "code": "18"
    },
    "vigilance": {
@@ -7897,6 +7821,10 @@
        {
         "phenomene": "avalanches",
         "couleur": "jaune"
+       },
+       {
+        "phenomene": "neige-verglas",
+        "couleur": "jaune"
        }
       ]
      }
@@ -7907,13 +7835,13 @@
    "nom": "Les Sybelles",
    "prevision": {
     "current": {
-     "time": "2026-12-20T15:45",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -1.2,
-     "weather_code": 71,
-     "wind_speed_10m": 4.0,
-     "wind_direction_10m": 207,
-     "wind_gusts_10m": 13.7
+     "temperature_2m": -1.9,
+     "weather_code": 3,
+     "wind_speed_10m": 0.8,
+     "wind_direction_10m": 297,
+     "wind_gusts_10m": 7.9
     },
     "daily": {
      "time": [
@@ -7927,7 +7855,7 @@
       73
      ],
      "temperature_2m_min": [
-      -4.1,
+      -4.2,
       -7.3,
       -6.3
      ],
@@ -7937,7 +7865,7 @@
       -2.3
      ],
      "snowfall_sum": [
-      3.66,
+      3.69,
       4.48,
       4.52
      ],
@@ -7952,7 +7880,7 @@
       22.3
      ],
      "wind_direction_10m_dominant": [
-      322,
+      330,
       162,
       330
      ]
@@ -8015,7 +7943,7 @@
    "massif": "Maurienne",
    "bera": {
     "massif": "Maurienne",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -8024,13 +7952,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "9"
    },
    "vigilance": {
@@ -8063,13 +7988,13 @@
    "nom": "Tignes",
    "prevision": {
     "current": {
-     "time": "2026-12-20T16:00",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -3.7,
-     "weather_code": 3,
-     "wind_speed_10m": 2.9,
-     "wind_direction_10m": 263,
-     "wind_gusts_10m": 7.9
+     "temperature_2m": -3.4,
+     "weather_code": 73,
+     "wind_speed_10m": 4.6,
+     "wind_direction_10m": 315,
+     "wind_gusts_10m": 7.6
     },
     "daily": {
      "time": [
@@ -8093,7 +8018,7 @@
       -3.3
      ],
      "snowfall_sum": [
-      8.65,
+      9.0,
       4.06,
       0.75
      ],
@@ -8108,7 +8033,7 @@
       12.2
      ],
      "wind_direction_10m_dominant": [
-      228,
+      229,
       25,
       328
      ]
@@ -8123,12 +8048,12 @@
       [
        3,
        -3,
-       0.4
+       0.6
       ],
       [
        73,
        -8,
-       3.8
+       3.9
       ]
      ],
      [
@@ -8171,7 +8096,7 @@
    "massif": "Haute-Tarentaise",
    "bera": {
     "massif": "Haute-Tarentaise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -8180,13 +8105,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "6"
    },
    "vigilance": {
@@ -8219,13 +8141,13 @@
    "nom": "Valberg",
    "prevision": {
     "current": {
-     "time": "2026-12-20T16:00",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 0.8,
-     "weather_code": 3,
-     "wind_speed_10m": 5.1,
-     "wind_direction_10m": 231,
-     "wind_gusts_10m": 11.2
+     "temperature_2m": -0.4,
+     "weather_code": 73,
+     "wind_speed_10m": 10.1,
+     "wind_direction_10m": 243,
+     "wind_gusts_10m": 21.6
     },
     "daily": {
      "time": [
@@ -8249,7 +8171,7 @@
       0.5
      ],
      "snowfall_sum": [
-      0.35,
+      0.21,
       0.0,
       2.73
      ],
@@ -8279,7 +8201,7 @@
       [
        3,
        2,
-       0.3
+       0.2
       ],
       [
        3,
@@ -8372,13 +8294,13 @@
    "nom": "Val Cenis",
    "prevision": {
     "current": {
-     "time": "2026-12-20T16:00",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 0.4,
+     "temperature_2m": -1.0,
      "weather_code": 3,
-     "wind_speed_10m": 3.1,
-     "wind_direction_10m": 339,
-     "wind_gusts_10m": 8.6
+     "wind_speed_10m": 4.0,
+     "wind_direction_10m": 27,
+     "wind_gusts_10m": 10.8
     },
     "daily": {
      "time": [
@@ -8417,7 +8339,7 @@
       29.9
      ],
      "wind_direction_10m_dominant": [
-      35,
+      38,
       56,
       159
      ]
@@ -8480,21 +8402,18 @@
    "massif": "Haute-Maurienne",
    "bera": {
     "massif": "Haute-Maurienne",
-    "date": "2026-12-19T16:00:00",
-    "risque1": "3",
-    "risque2": "2",
+    "date": "2026-12-20T16:00:00",
+    "risque1": "2",
+    "risque2": "3",
     "risquemaxi": "3",
     "pentes": [
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares pendant l'épisode de vent et les chutes de neige Déclenchements skieurs : Nombreuse nouvelles plaques surtout secteur sud du massif",
+    "resume": "Départs spontanés : rares pendant l'épisode de vent et les chutes de neige Déclenchements skieurs : Nombreuses nouvelles plaques plus volumineuses partie ouest du massif",
     "code": "11"
    },
    "vigilance": {
@@ -8527,13 +8446,13 @@
    "nom": "Val d'Allos",
    "prevision": {
     "current": {
-     "time": "2026-12-20T16:00",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -2.4,
-     "weather_code": 73,
-     "wind_speed_10m": 6.4,
-     "wind_direction_10m": 128,
-     "wind_gusts_10m": 15.5
+     "temperature_2m": -2.5,
+     "weather_code": 75,
+     "wind_speed_10m": 3.8,
+     "wind_direction_10m": 287,
+     "wind_gusts_10m": 9.0
     },
     "daily": {
      "time": [
@@ -8557,7 +8476,7 @@
       -2.1
      ],
      "snowfall_sum": [
-      3.08,
+      3.36,
       0.35,
       2.54
      ],
@@ -8572,7 +8491,7 @@
       40.3
      ],
      "wind_direction_10m_dominant": [
-      161,
+      165,
       351,
       39
      ]
@@ -8587,7 +8506,7 @@
       [
        75,
        0,
-       1.5
+       1.8
       ],
       [
        73,
@@ -8680,13 +8599,13 @@
    "nom": "Val d'Isère",
    "prevision": {
     "current": {
-     "time": "2026-12-20T16:00",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -2.2,
+     "temperature_2m": -2.8,
      "weather_code": 71,
-     "wind_speed_10m": 3.2,
-     "wind_direction_10m": 333,
-     "wind_gusts_10m": 7.2
+     "wind_speed_10m": 4.3,
+     "wind_direction_10m": 355,
+     "wind_gusts_10m": 9.7
     },
     "daily": {
      "time": [
@@ -8700,7 +8619,7 @@
       71
      ],
      "temperature_2m_min": [
-      -6.7,
+      -6.8,
       -11.3,
       -10.9
      ],
@@ -8710,7 +8629,7 @@
       -3.2
      ],
      "snowfall_sum": [
-      3.8,
+      4.45,
       3.08,
       0.58
      ],
@@ -8725,7 +8644,7 @@
       14.8
      ],
      "wind_direction_10m_dominant": [
-      349,
+      352,
       332,
       96
      ]
@@ -8740,12 +8659,12 @@
       [
        71,
        -2,
-       0.2
+       0.3
       ],
       [
        73,
        -7,
-       2.7
+       3.3
       ]
      ],
      [
@@ -8788,7 +8707,7 @@
    "massif": "Haute-Tarentaise",
    "bera": {
     "massif": "Haute-Tarentaise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -8797,13 +8716,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "6"
    },
    "vigilance": {
@@ -8836,13 +8752,13 @@
    "nom": "Valloire",
    "prevision": {
     "current": {
-     "time": "2026-12-20T16:00",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 1.9,
+     "temperature_2m": 0.2,
      "weather_code": 3,
-     "wind_speed_10m": 2.1,
-     "wind_direction_10m": 329,
-     "wind_gusts_10m": 14.8
+     "wind_speed_10m": 3.1,
+     "wind_direction_10m": 324,
+     "wind_gusts_10m": 14.4
     },
     "daily": {
      "time": [
@@ -8866,12 +8782,12 @@
       -0.2
      ],
      "snowfall_sum": [
-      7.98,
+      8.66,
       3.85,
       3.38
      ],
      "wind_speed_10m_max": [
-      5.5,
+      7.2,
       8.4,
       4.9
      ],
@@ -8881,7 +8797,7 @@
       17.6
      ],
      "wind_direction_10m_dominant": [
-      290,
+      304,
       58,
       291
      ]
@@ -8896,12 +8812,12 @@
       [
        3,
        3,
-       0
+       0.3
       ],
       [
        75,
        -2,
-       4.3
+       4.7
       ]
      ],
      [
@@ -8944,7 +8860,7 @@
    "massif": "Maurienne",
    "bera": {
     "massif": "Maurienne",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -8953,13 +8869,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "9"
    },
    "vigilance": {
@@ -8992,13 +8905,13 @@
    "nom": "Valmeinier",
    "prevision": {
     "current": {
-     "time": "2026-12-20T16:00",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 0.8,
-     "weather_code": 3,
-     "wind_speed_10m": 5.6,
-     "wind_direction_10m": 255,
-     "wind_gusts_10m": 14.8
+     "temperature_2m": 0.3,
+     "weather_code": 71,
+     "wind_speed_10m": 5.7,
+     "wind_direction_10m": 215,
+     "wind_gusts_10m": 9.4
     },
     "daily": {
      "time": [
@@ -9012,7 +8925,7 @@
       73
      ],
      "temperature_2m_min": [
-      -1.7,
+      -1.8,
       -5.9,
       -4.9
      ],
@@ -9022,12 +8935,12 @@
       0.6
      ],
      "snowfall_sum": [
-      7.56,
+      7.91,
       2.24,
       3.01
      ],
      "wind_speed_10m_max": [
-      6.8,
+      8.5,
       8.4,
       4.7
      ],
@@ -9052,12 +8965,12 @@
       [
        3,
        2,
-       0.1
+       0.4
       ],
       [
        73,
        -2,
-       3.0
+       3.1
       ]
      ],
      [
@@ -9100,7 +9013,7 @@
    "massif": "Maurienne",
    "bera": {
     "massif": "Maurienne",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -9109,13 +9022,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "9"
    },
    "vigilance": {
@@ -9148,13 +9058,13 @@
    "nom": "Val Thorens",
    "prevision": {
     "current": {
-     "time": "2026-12-20T16:00",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -5.2,
-     "weather_code": 71,
-     "wind_speed_10m": 5.4,
-     "wind_direction_10m": 274,
-     "wind_gusts_10m": 9.0
+     "temperature_2m": -5.1,
+     "weather_code": 73,
+     "wind_speed_10m": 8.7,
+     "wind_direction_10m": 263,
+     "wind_gusts_10m": 16.6
     },
     "daily": {
      "time": [
@@ -9168,7 +9078,7 @@
       73
      ],
      "temperature_2m_min": [
-      -7.2,
+      -7.4,
       -12.7,
       -11.8
      ],
@@ -9178,7 +9088,7 @@
       -5.6
      ],
      "snowfall_sum": [
-      10.1,
+      9.85,
       8.75,
       2.92
      ],
@@ -9193,7 +9103,7 @@
       16.2
      ],
      "wind_direction_10m_dominant": [
-      326,
+      329,
       288,
       89
      ]
@@ -9208,12 +9118,12 @@
       [
        73,
        -5,
-       0.7
+       0.6
       ],
       [
        73,
        -7,
-       5.7
+       5.5
       ]
      ],
      [
@@ -9256,7 +9166,7 @@
    "massif": "Vanoise",
    "bera": {
     "massif": "Vanoise",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "altitude": "1900",
     "risque2": "3",
@@ -9265,13 +9175,10 @@
      "N",
      "NE",
      "E",
-     "SE",
-     "S",
-     "SW",
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "resume": "Départs spontanés : Rares petites de fraiche dans les faces et couloirs les plus raides Déclenchements skieurs : Nombreuses plaques poudreuses au dessus de 1900m, avec le facteur aggravant des couches fragiles persistantes activables dans quelques pentes d'un large secteur Nord.",
     "code": "10"
    },
    "vigilance": {
@@ -9304,13 +9211,13 @@
    "nom": "Vars",
    "prevision": {
     "current": {
-     "time": "2026-12-20T16:00",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": -2.8,
-     "weather_code": 71,
-     "wind_speed_10m": 4.3,
-     "wind_direction_10m": 95,
-     "wind_gusts_10m": 9.0
+     "temperature_2m": -3.2,
+     "weather_code": 75,
+     "wind_speed_10m": 7.4,
+     "wind_direction_10m": 313,
+     "wind_gusts_10m": 7.9
     },
     "daily": {
      "time": [
@@ -9334,7 +9241,7 @@
       -2.8
      ],
      "snowfall_sum": [
-      3.62,
+      3.52,
       0.28,
       1.03
      ],
@@ -9349,7 +9256,7 @@
       28.1
      ],
      "wind_direction_10m_dominant": [
-      144,
+      138,
       14,
       95
      ]
@@ -9364,12 +9271,12 @@
       [
        71,
        -2,
-       0.9
+       1.1
       ],
       [
        71,
        -7,
-       1.0
+       0.7
       ]
      ],
      [
@@ -9412,9 +9319,9 @@
    "massif": "Embrunais-Parpaillon",
    "bera": {
     "massif": "Embrunais Parpaillon",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
-    "altitude": "2000",
+    "altitude": "1900",
     "risque2": "3",
     "risquemaxi": "3",
     "pentes": [
@@ -9427,7 +9334,7 @@
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : avalanches de plaque, plus nombreuses en altitude, faciles à déclencher",
+    "resume": "Départs spontanés : quelques départs ponctuels ou en plaque en neige sèche Déclenchements skieurs : structures de plaque, plus nombreuses en altitude, faciles à déclencher",
     "code": "20"
    },
    "vigilance": {
@@ -9450,6 +9357,10 @@
        {
         "phenomene": "avalanches",
         "couleur": "jaune"
+       },
+       {
+        "phenomene": "neige-verglas",
+        "couleur": "jaune"
        }
       ]
      }
@@ -9460,13 +9371,13 @@
    "nom": "Villard-de-Lans",
    "prevision": {
     "current": {
-     "time": "2026-12-20T16:00",
+     "time": "2026-12-20T16:45",
      "interval": 900,
-     "temperature_2m": 2.5,
+     "temperature_2m": 1.7,
      "weather_code": 51,
-     "wind_speed_10m": 7.8,
-     "wind_direction_10m": 193,
-     "wind_gusts_10m": 22.3
+     "wind_speed_10m": 6.9,
+     "wind_direction_10m": 189,
+     "wind_gusts_10m": 15.1
     },
     "daily": {
      "time": [
@@ -9490,7 +9401,7 @@
       0.3
      ],
      "snowfall_sum": [
-      0.84,
+      0.96,
       11.13,
       1.84
      ],
@@ -9505,7 +9416,7 @@
       34.6
      ],
      "wind_direction_10m_dominant": [
-      198,
+      199,
       35,
       0
      ]
@@ -9525,7 +9436,7 @@
       [
        71,
        -1,
-       3.3
+       3.4
       ]
      ],
      [
@@ -9568,7 +9479,7 @@
    "massif": "Vercors",
    "bera": {
     "massif": "Vercors",
-    "date": "2026-12-19T16:00:00",
+    "date": "2026-12-20T16:00:00",
     "risque1": "2",
     "risquemaxi": "2",
     "pentes": [
@@ -9578,7 +9489,7 @@
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : De nombreux départs de petites tailles possibles, rarement moyennes dans les secteurs froids d'altitude. Déclenchements skieurs : Formation de nouvelles plaques à vent",
+    "resume": "Départs spontanés : Nombreux départs de petites tailles possibles, rarement moyennes dans les secteurs froids d'altitude. Déclenchements skieurs : Formation de nouvelles plaques à vent",
     "code": "14"
    },
    "vigilance": {
