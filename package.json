@@ -1,0 +1,15 @@
+{
+  "name": "360data-site",
+  "private": true,
+  "description": "Préparation de la version publiée de 360data.fr (voir outils/publier.mjs)",
+  "type": "module",
+  "scripts": {
+    "publier": "node outils/publier.mjs"
+  },
+  "devDependencies": {
+    "clean-css": "5.3.3",
+    "html-minifier-terser": "7.2.0",
+    "javascript-obfuscator": "4.2.2",
+    "terser": "5.51.4"
+  }
+}
