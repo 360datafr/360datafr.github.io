@@ -194,7 +194,7 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
   function row(f) {
     const ici = f.st == S.cur;
     return `<div class="amR"><span class="av${vieux(f) ? " old" : ""}" style="background:${f.col}">${esc(ini(f.nom))}</span>
-<span class="tx"><b>${esc(f.nom)}</b><small>${esc(ou(f))}</small><small>${vu(f.t)}</small></span>
+<span class="tx"><b>${esc(f.nom)}</b><small>${esc(ici ? ou(f).replace(STN(f.st) + " · ", "") : ou(f))}</small><small>${vu(f.t)}</small></span>
 <button data-a="voir" data-id="${f.id}">${ici ? "Voir" : "Y aller"}</button><a class="c" href="tel:${telH(f.tel)}" aria-label="Appeler ${esc(f.nom)}">${PH}Appeler</a></div>`;
   }
   function sheet() {
