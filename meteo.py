@@ -220,6 +220,8 @@ try:
     AVANT = json.load(open("data/meteo.json")).get("stations", {})   # passage précédent : repli si une source ne répond pas
 except Exception:
     AVANT = {}
+# massif imposé quand les remontées sont à cheval sur deux massifs (vérifié à la main)
+CATM = {"lagrave": "Oisans"}   # téléphérique des glaciers de la Meije ; les petits téléskis du Chazelet sont côté Grandes Rousses
 for f in sorted(os.listdir("data/stations")) if os.path.isdir("data/stations") else []:
     if not f.endswith(".json") or f == "rapport.json": continue
     st = json.load(open(f"data/stations/{f}")); sid = st["id"]; la, lo = st["centre"]; o = {"nom": st["nom"]}
@@ -235,7 +237,19 @@ for f in sorted(os.listdir("data/stations")) if os.path.isdir("data/stations") e
         o["erreur_prevision"] = str(e)[:80]; time.sleep(4 * (essai + 1))
     if "prevision" not in o and AVANT.get(sid, {}).get("prevision"):
         o["prevision"] = AVANT[sid]["prevision"]; o["prevision_ancienne"] = True
-    m = next(((c, n) for c, n, polys in massifs for poly in polys if poly and in_poly((lo, la), poly[0])), None)
+    # massif du bulletin : celui où se trouvent la plupart des remontées (le centre du cadre peut tomber chez le voisin),
+    # sauf massif imposé dans CATM
+    def massif_de(pla, plo): return next(((c, n) for c, n, polys in massifs for poly in polys if poly and in_poly((plo, pla), poly[0])), None)
+    force = CATM.get(sid)
+    if force: m = next(((c, n) for c, n, polys in massifs if n == force), None)
+    else:
+        vote = {}
+        for rem in st.get("remontees", []):
+            pts = rem[-1]
+            for pt in pts[::max(1, len(pts) // 4)]:
+                mm = massif_de(pt[0], pt[1])
+                if mm: vote[mm] = vote.get(mm, 0) + 1
+        m = max(vote, key=vote.get) if vote else massif_de(la, lo)
     if m:
         o["massif"] = m[1]
         if m[0] not in bra_cache:
