@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-20T14:19+00:00",
+ "maj": "2026-12-20T14:24+00:00",
  "bera": {
   "massif": "Vanoise",
   "date": "2026-12-19T16:00:00",
@@ -6357,12 +6357,12 @@
     ],
     "altitude": 1217.0
    },
-   "massif": "Mont-Blanc",
+   "massif": "Beaufortain",
    "bera": {
-    "massif": "Mont-Blanc",
+    "massif": "Beaufortain",
     "date": "2026-12-19T16:00:00",
     "risque1": "2",
-    "altitude": "1800",
+    "altitude": "1900",
     "risque2": "3",
     "risquemaxi": "3",
     "pentes": [
@@ -6375,8 +6375,8 @@
      "W",
      "NW"
     ],
-    "resume": "Départs spontanés : Pendant les chutes de neige, principialement pendant la nuit de samedi à dimanche. Déclenchements skieurs : Nombreuses plaques à vent dans la neige fraiche.",
-    "code": "3"
+    "resume": "Départs spontanés : rares dans les pentes raides qui chargent avec le vent et surtout pendant les chutes de la nuit Déclenchements skieurs : quelques nouvelles plaques dure et friables en formation",
+    "code": "5"
    },
    "vigilance": {
     "departement": "74",
