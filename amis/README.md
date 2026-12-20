@@ -17,7 +17,13 @@ Ce que la maquette montre :
 5. la fiche **Mes amis** : partage de ma position (Non, 1 h, 3 h, ce soir), liste des amis, demandes reçues, inviter un numéro, retirer un ami ;
 6. dans **Secours**, sous les numéros des secours : « Ou appeler un ami ».
 
-## La vraie version
+## La vraie version (déjà codée dans amis.js)
+
+- `station.html?amis=1` : connexion par code SMS (prénom + numéro, tous pays), invitations par numéro (avec un bouton pour prévenir l'ami par SMS depuis son propre téléphone), acceptation, positions des amis relues toutes les 15 s, ma position envoyée toutes les 30 s pendant le partage, déconnexion et suppression du compte.
+- Tant que `CFG` (en haut de `amis.js`) est vide, la fiche affiche « pas encore branchée ».
+- La page autorise `https://*.supabase.co` dans sa Content-Security-Policy.
+
+### Mise en place
 
 | Brique | Choix | Coût |
 |---|---|---|

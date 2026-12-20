@@ -8,6 +8,7 @@ create table public.profils (
   id uuid primary key references auth.users on delete cascade,
   prenom text not null check (char_length(prenom) between 1 and 30),
   couleur text not null default '#1d6fe0' check (couleur ~ '^#[0-9a-fA-F]{6}$'),
+  tel text not null check (tel ~ '^\d{8,15}$'),   -- recopié du compte, pour que mes amis puissent m'appeler
   cree_le timestamptz not null default now()
 );
 
@@ -52,8 +53,10 @@ create policy "mon profil et ceux de mes amis" on public.profils for select
          -- le prénom de qui m'invite, pour que je sache qui accepter
          or exists (select 1 from public.demandes d where d.de = profils.id and d.statut = 'attente'
                     and d.vers_tel = auth.jwt() ->> 'phone'));
-create policy "je crée mon profil" on public.profils for insert with check (id = auth.uid());
-create policy "je modifie mon profil" on public.profils for update using (id = auth.uid());
+create policy "je crée mon profil" on public.profils for insert
+  with check (id = auth.uid() and tel = auth.jwt() ->> 'phone');
+create policy "je modifie mon profil" on public.profils for update
+  using (id = auth.uid()) with check (id = auth.uid() and tel = auth.jwt() ->> 'phone');
 
 create policy "mes demandes, envoyées ou reçues" on public.demandes for select
   using (de = auth.uid() or vers = auth.uid() or vers_tel = auth.jwt() ->> 'phone');

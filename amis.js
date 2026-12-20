@@ -1,72 +1,48 @@
-/* 360 data · Mes amis sur les pistes (MAQUETTE).
-   Invisible pour le public : s'active avec station.html?amis=demo (gardé sur le téléphone), se coupe avec ?amis=off.
-   Les amis sont fictifs et simulés dans le navigateur : rien n'est envoyé nulle part.
-   Leurs numéros (06 39 98 …) sont réservés par l'ARCEP aux œuvres de fiction : ils ne sonnent chez personne.
-   La vraie version remplacera l'objet DEMO par des appels à la base (voir amis/README.md). */
+/* 360 data · Mes amis sur les pistes.
+   Invisible pour le public tant qu'on ne l'active pas :
+   - station.html?amis=demo : maquette, amis fictifs simulés dans le navigateur, rien n'est envoyé.
+     Leurs numéros (06 39 98 …) sont réservés par l'ARCEP aux œuvres de fiction : ils ne sonnent chez personne.
+   - station.html?amis=1 : vraie version (compte par code SMS, base Supabase, voir amis/README.md).
+   - station.html?amis=off : retire la fonction de ce téléphone.
+   Le réglage est gardé sur le téléphone. */
 (function () {
   "use strict";
+  // Adresse du projet Supabase et clé « anon public » (faites pour être publiques ; jamais la clé service_role)
+  const CFG = { url: "", key: "" };
+
   const q = new URLSearchParams(location.search).get("amis");
   try { if (q == "off") localStorage.removeItem("amis"); else if (q) localStorage.setItem("amis", q); } catch (e) {}
   let mode = q && q != "off" ? q : null;
   try { mode = mode || localStorage.getItem("amis"); } catch (e) {}
   const S = window.__st;
-  if (mode != "demo" || !S || !window.L) return;
+  if (!S || !window.L || (mode != "demo" && mode != "1")) return;
+  const DEMO_ON = mode == "demo";
 
   const map = S.map, $ = s => document.querySelector(s), esc = S.esc;
   const MZ = 111320, MIN = 60e3;
-  const STN = id => (S.SBY[id] || {}).court || id;
+  const STN = id => id ? ((S.SBY[id] || {}).court || id) : "Ailleurs";
   const PH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>';
-  const telH = t => "+33" + t.replace(/\D/g, "").replace(/^0/, "");
+  const COULEURS = ["#e3263a", "#7c3aed", "#0e9f6e", "#f08a24", "#1d6fe0", "#db2777", "#0891b2", "#65a30d"];
+  const telH = f => "tel:+" + f.d;
+  const hh = t => new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 
-  // ---------- les données de la démo (dans la vraie version : la base, filtrée par les règles d'accès)
-  const now = Date.now();
-  const DEMO = {
-    amis: [
-      { id: "lea", nom: "Léa", tel: "06 39 98 00 01", col: "#e3263a", st: "sfl", vit: 9, t: now },
-      { id: "nico", nom: "Nico", tel: "06 39 98 00 02", col: "#7c3aed", st: "sfl", vit: 12, t: now },
-      { id: "ines", nom: "Inès", tel: "06 39 98 00 03", col: "#0e9f6e", st: "sfl", vit: 6, t: now },
-      { id: "hugo", nom: "Hugo", tel: "06 39 98 00 04", col: "#f08a24", st: "sfl", vit: 0, t: now - 14 * MIN },
-      { id: "tom", nom: "Tom", tel: "06 39 98 00 05", col: "#1d6fe0", st: "valthorens", vit: 10, t: now, ll: [45.2965, 6.5832] },
-      { id: "sarah", nom: "Sarah", tel: "06 39 98 00 06", col: "#db2777", st: "valthorens", vit: 7, t: now, ll: [45.2902, 6.5766] },
-      { id: "max", nom: "Max", tel: "06 39 98 00 08", col: "#0891b2", st: "lesarcs", vit: 0, t: now - 41 * MIN, ll: [45.5727, 6.8086] }
-    ],
-    recues: [{ id: "camille", nom: "Camille", tel: "06 39 98 00 07", col: "#65a30d", st: "sfl", vit: 8 }],
-    envoyees: []
-  };
-  const CENTRE = { sfl: [45.43, 6.40], valthorens: [45.29, 6.58], lesarcs: [45.57, 6.81] };
-  DEMO.amis.forEach(f => { if (!f.ll) f.ll = CENTRE[f.st].slice(); });
+  // ---------- numéros de tous les pays : indicatif proposé, ou numéro écrit avec « + » / « 00 »
+  const PAYS = [["33", "🇫🇷 +33"], ["34", "🇪🇸 +34"], ["44", "🇬🇧 +44"], ["39", "🇮🇹 +39"], ["41", "🇨🇭 +41"], ["32", "🇧🇪 +32"], ["49", "🇩🇪 +49"], ["31", "🇳🇱 +31"], ["1", "🇺🇸 +1"]];
+  let pays = "33";
+  // numéro international en chiffres (E.164 sans « + »), ou null s'il n'est pas valable
+  function e164(brut, ind) {
+    let v = String(brut || "").replace(/[\s.\-()\/]/g, "");
+    if (/^\+/.test(v)) v = v.slice(1); else if (/^00/.test(v)) v = v.slice(2); else v = ind + v.replace(/^0/, "");
+    return /^[1-9]\d{7,14}$/.test(v) ? v : null;
+  }
+  const joli = d => { const p = PAYS.find(([c]) => d.startsWith(c) && c != "1") || (d[0] == "1" ? ["1"] : [d.slice(0, 2)]); return "+" + p[0] + " " + d.slice(p[0].length).replace(/(\d{2,3})(?=(\d{2,3})+$)/g, "$1 "); };
+  const paysSel = id => `<select id="${id}" aria-label="Pays du numéro">${PAYS.map(([c, t]) => `<option value="${c}"${c == pays ? " selected" : ""}>${t}</option>`).join("")}</select>`;
 
-  // ---------- simulation : chaque ami descend (puis remonte) une piste de sa station
-  let seed = 7;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const mx = lat => MZ * Math.cos(lat * Math.PI / 180);
-  function len(p) { let d = 0; for (let i = 1; i < p.length; i++) d += Math.hypot((p[i][0] - p[i - 1][0]) * MZ, (p[i][1] - p[i - 1][1]) * mx(p[i][0])); return d; }
-  function at(p, d) {
-    for (let i = 1; i < p.length; i++) {
-      const s = Math.hypot((p[i][0] - p[i - 1][0]) * MZ, (p[i][1] - p[i - 1][1]) * mx(p[i][0]));
-      if (d <= s) { const k = s ? d / s : 0; return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * k, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * k]; }
-      d -= s;
-    }
-    return p[p.length - 1].slice();
-  }
-  function pistesLongues() { return (S.D.pistes || []).filter(p => p.name && !p.area && p.pts.length > 3 && len(p.pts) > 700); }
-  function place(f) {
-    const ps = pistesLongues(); if (!ps.length) return;
-    const p = ps[Math.floor(rnd() * ps.length)];
-    f.path = p.pts; f.L = len(p.pts); f.d = rnd() * f.L; f.dir = 1; f.on = S.cur; f.ll = at(f.path, f.d);
-  }
-  function step(dt) {
-    DEMO.amis.forEach(f => {
-      if (f.st == S.cur && f.on != S.cur && S.D.box) place(f);
-      if (f.vit && f.path && f.on == S.cur) {
-        f.d += f.dir * f.vit * dt;
-        if (f.d > f.L || f.d < 0) { f.dir *= -1; f.d = Math.max(0, Math.min(f.L, f.d)); }
-        f.ll = at(f.path, f.d); f.t = Date.now();
-      } else if (f.vit) f.t = Date.now();
-    });
-  }
+  // ---------- état affiché (le même pour la démo et la vraie version)
+  // ami : { id, nom, d (numéro en chiffres), tel (affiché), col, st (station ou null), ll ([lat, lon] ou null), t (heure de la position) }
+  const E = { amis: [], recues: [], envoyees: [] };
 
-  // ---------- partage de ma position (dans la vraie version : envoi à la base toutes les 30 s, effacé après 24 h)
+  // ---------- partage de ma position, limité dans le temps
   let until = 0, shareK = null; try { until = +localStorage.getItem("amis-until") || 0; } catch (e) {}
   const sharing = () => until > Date.now();
   function setShare(k) {
@@ -77,15 +53,157 @@
     else until = Date.now() + (+k) * 3600e3;
     try { localStorage.setItem("amis-until", String(until)); } catch (e) {}
     if (until && !S.last) $("#locate").click();
+    B.partage();
     S.toast(until ? `Tes amis te voient jusqu'à <b>${hh(until)}</b>. Le partage s'arrête tout seul.` : "Tu ne partages plus ta position.", 3500);
     draw(); sheet();
   }
-  const hh = t => new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+  // ========== la démo : amis fictifs qui descendent (puis remontent) une piste de leur station
+  function demo() {
+    const now = Date.now();
+    const f = (id, nom, n, col, st, vit, age, ll) => ({ id, nom, d: "3363998000" + n, tel: "06 39 98 00 0" + n, col, st, vit, t: now - age * MIN, ll: ll || null });
+    E.amis = [f("lea", "Léa", 1, "#e3263a", "sfl", 9, 0), f("nico", "Nico", 2, "#7c3aed", "sfl", 12, 0), f("ines", "Inès", 3, "#0e9f6e", "sfl", 6, 0),
+      f("hugo", "Hugo", 4, "#f08a24", "sfl", 0, 14), f("tom", "Tom", 5, "#1d6fe0", "valthorens", 10, 0, [45.2965, 6.5832]),
+      f("sarah", "Sarah", 6, "#db2777", "valthorens", 7, 0, [45.2902, 6.5766]), f("max", "Max", 8, "#0891b2", "lesarcs", 0, 41, [45.5727, 6.8086])];
+    E.recues = [f("camille", "Camille", 7, "#65a30d", "sfl", 8, 0)];
+    const CENTRE = { sfl: [45.43, 6.40] };
+    E.amis.forEach(a => { if (!a.ll) a.ll = CENTRE[a.st].slice(); });
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const mx = lat => MZ * Math.cos(lat * Math.PI / 180);
+    const seg = (p, i) => Math.hypot((p[i][0] - p[i - 1][0]) * MZ, (p[i][1] - p[i - 1][1]) * mx(p[i][0]));
+    const len = p => { let d = 0; for (let i = 1; i < p.length; i++) d += seg(p, i); return d; };
+    function at(p, d) {
+      for (let i = 1; i < p.length; i++) { const s = seg(p, i); if (d <= s) { const k = s ? d / s : 0; return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * k, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * k]; } d -= s; }
+      return p[p.length - 1].slice();
+    }
+    function place(a) {
+      const ps = (S.D.pistes || []).filter(p => p.name && !p.area && p.pts.length > 3 && len(p.pts) > 700); if (!ps.length) return;
+      const p = ps[Math.floor(rnd() * ps.length)];
+      a.path = p.pts; a.L = len(p.pts); a.dd = rnd() * a.L; a.dir = 1; a.on = S.cur; a.ll = at(a.path, a.dd);
+    }
+    return {
+      demo: true,
+      connecte: () => true,
+      pret: a => a.on == S.cur || a.st != S.cur,
+      tick(dt) {
+        E.amis.forEach(a => {
+          if (a.st == S.cur && a.on != S.cur && S.D.box) place(a);
+          if (a.vit && a.path && a.on == S.cur) {
+            a.dd += a.dir * a.vit * dt;
+            if (a.dd > a.L || a.dd < 0) { a.dir *= -1; a.dd = Math.max(0, Math.min(a.L, a.dd)); }
+            a.ll = at(a.path, a.dd); a.t = Date.now();
+          } else if (a.vit) a.t = Date.now();
+        });
+      },
+      partage() {},
+      async inviter(d) { E.envoyees.push({ id: "i" + Date.now(), tel: joli(d), d }); },
+      async accepter(id) { const i = E.recues.findIndex(x => x.id == id), a = E.recues.splice(i, 1)[0]; a.t = Date.now(); a.ll = CENTRE.sfl.slice(); E.amis.push(a); this.tick(0); },
+      async refuser(id) { E.recues = E.recues.filter(x => x.id != id); },
+      async annuler(id) { E.envoyees = E.envoyees.filter(x => x.id != id); },
+      async retirer(id) { E.amis = E.amis.filter(x => x.id != id); }
+    };
+  }
+
+  // ========== la vraie version : Supabase (connexion par code SMS, règles d'accès entre amis)
+  function reel() {
+    let ses = null; try { ses = JSON.parse(localStorage.getItem("amis-ses") || "null"); } catch (e) {}
+    const garde = s => { ses = s; try { s ? localStorage.setItem("amis-ses", JSON.stringify(s)) : localStorage.removeItem("amis-ses"); } catch (e) {} };
+    const depuis = r => ({ at: r.access_token, rt: r.refresh_token, exp: Date.now() + (r.expires_in || 3600) * 1000, uid: r.user.id, tel: String(r.user.phone || "").replace(/\D/g, "") });
+    async function brut(chemin, o) {
+      o = o || {};
+      const h = { apikey: CFG.key, "Content-Type": "application/json" };
+      if (o.jeton !== false && ses) h.Authorization = "Bearer " + ses.at;
+      if (o.prefer) h.Prefer = o.prefer;
+      const r = await fetch(CFG.url + chemin, { method: o.method || "GET", headers: h, body: o.body ? JSON.stringify(o.body) : undefined });
+      const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+      if (!r.ok) { const err = new Error((j && (j.msg || j.message || j.error_description || j.error)) || "Erreur " + r.status); err.status = r.status; throw err; }
+      return j;
+    }
+    async function api(chemin, o) {
+      if (ses && ses.exp - 60e3 < Date.now()) {
+        try { garde(depuis(await brut("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: ses.rt }, jeton: false }))); }
+        catch (e) { if (e.status == 400 || e.status == 401) { garde(null); sheet(); } throw e; }
+      }
+      return brut(chemin, o);
+    }
+    const rpc = (nom, body) => api("/rest/v1/rpc/" + nom, { method: "POST", body });
+    let moi = null, dernierEnvoi = 0, dernierLu = 0, lecture = false;
+    try { moi = JSON.parse(localStorage.getItem("amis-moi") || "null"); } catch (e) {}
+
+    async function lire() {
+      if (!ses || lecture) return; lecture = true; dernierLu = Date.now();
+      try {
+        const [dem, pos] = await Promise.all([api("/rest/v1/demandes?select=id,de,vers,vers_tel,statut"), api("/rest/v1/positions?select=*")]);
+        const amisIds = dem.filter(x => x.statut == "acceptee").map(x => x.de == ses.uid ? x.vers : x.de).filter(Boolean);
+        const recues = dem.filter(x => x.statut == "attente" && x.de != ses.uid && x.vers_tel == ses.tel);
+        const ids = [...new Set(amisIds.concat(recues.map(x => x.de)))];
+        const pr = ids.length ? await api(`/rest/v1/profils?select=id,prenom,couleur,tel&id=in.(${ids.join(",")})`) : [];
+        const P = {}; pr.forEach(p => P[p.id] = p);
+        const Q = {}; pos.forEach(p => Q[p.id] = p);
+        E.amis = [...new Set(amisIds)].filter(id => P[id]).map(id => {
+          const p = P[id], x = Q[id];
+          return { id, nom: p.prenom, d: p.tel, tel: joli(p.tel), col: p.couleur, st: x ? x.station : null, ll: x ? [x.lat, x.lon] : null, t: x ? Date.parse(x.maj) : 0 };
+        });
+        E.recues = recues.filter(x => P[x.de]).map(x => ({ id: x.id, nom: P[x.de].prenom, d: P[x.de].tel, tel: joli(P[x.de].tel), col: P[x.de].couleur }));
+        E.envoyees = dem.filter(x => x.statut == "attente" && x.de == ses.uid).map(x => ({ id: x.id, tel: joli(x.vers_tel), d: x.vers_tel }));
+        draw(); if (S2.classList.contains("on") && !S2.contains(document.activeElement)) sheet();
+      } catch (e) { if (e.status != 401) console.warn("amis", e.message); }
+      lecture = false;
+    }
+    async function envoyer() {
+      if (!ses) return;
+      if (!sharing()) return;
+      if (!S.last) return;
+      dernierEnvoi = Date.now();
+      const c = S.last.coords, ll = [c.latitude, c.longitude], dedans = S.D.box && S.nearest(ll).inside;
+      try {
+        await api("/rest/v1/positions", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal",
+          body: { id: ses.uid, lat: ll[0], lon: ll[1], precision_m: Math.round(c.accuracy), station: dedans ? S.cur : null, maj: new Date().toISOString(), partage_jusqua: new Date(Math.min(until, Date.now() + 23.9 * 3600e3)).toISOString() } });
+      } catch (e) { console.warn("amis", e.message); }
+    }
+    const effacer = () => ses && api("/rest/v1/positions?id=eq." + ses.uid, { method: "DELETE" }).catch(() => {});
+    let finVue = until;
+    return {
+      demo: false,
+      connecte: () => !!ses,
+      moi: () => moi,
+      pret: () => true,
+      tick() {
+        if (!ses) return;
+        if (Date.now() - dernierLu > 15e3) lire();
+        if (sharing() && Date.now() - dernierEnvoi > 30e3) envoyer();
+        if (finVue && !sharing()) { finVue = 0; effacer(); }
+      },
+      partage() { finVue = until; dernierEnvoi = 0; if (!sharing()) effacer(); else envoyer(); },
+      async code(d) { await brut("/auth/v1/otp", { method: "POST", body: { phone: "+" + d }, jeton: false }); },
+      async valider(d, code, prenom) {
+        garde(depuis(await brut("/auth/v1/verify", { method: "POST", body: { type: "sms", phone: "+" + d, token: code }, jeton: false })));
+        const ex = await api(`/rest/v1/profils?select=prenom,couleur&id=eq.${ses.uid}`);
+        moi = ex[0] ? { prenom: ex[0].prenom, col: ex[0].couleur } : { prenom, col: COULEURS[Math.floor(Math.random() * COULEURS.length)] };
+        if (prenom && (!ex[0] || ex[0].prenom != prenom)) moi.prenom = prenom;
+        await api("/rest/v1/profils", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { id: ses.uid, prenom: moi.prenom, couleur: moi.col, tel: ses.tel } });
+        try { localStorage.setItem("amis-moi", JSON.stringify(moi)); } catch (e) {}
+        await lire();
+      },
+      async deconnecter() { await effacer(); garde(null); moi = null; E.amis = []; E.recues = []; E.envoyees = []; try { localStorage.removeItem("amis-moi"); } catch (e) {} },
+      async supprimer() { await rpc("supprimer_mon_compte", {}); garde(null); moi = null; E.amis = []; E.recues = []; E.envoyees = []; try { localStorage.removeItem("amis-moi"); } catch (e) {} },
+      async inviter(d) { await rpc("inviter", { tel: d }); await lire(); },
+      async accepter(id) { await rpc("accepter", { demande: +id }); await lire(); },
+      async refuser(id) { await api("/rest/v1/demandes?id=eq." + (+id), { method: "DELETE" }); await lire(); },
+      async annuler(id) { await api("/rest/v1/demandes?id=eq." + (+id), { method: "DELETE" }); await lire(); },
+      async retirer(id) { await rpc("retirer", { ami: id }); await lire(); }
+    };
+  }
+
+  const B = DEMO_ON ? demo() : reel();
+  const NON_BRANCHE = !DEMO_ON && !CFG.url;
 
   // ---------- textes
-  function vu(t) { const m = Math.round((Date.now() - t) / MIN); return m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : `il y a ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`; }
-  const vieux = f => Date.now() - f.t > 10 * MIN;
+  function vu(t) { if (!t) return "ne partage pas sa position"; const m = Math.round((Date.now() - t) / MIN); return m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : `il y a ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`; }
+  const vieux = f => !f.t || Date.now() - f.t > 10 * MIN;
   function ou(f) {
+    if (!f.ll) return "position non partagée";
     if (f.st != S.cur || !S.D.box) return STN(f.st);
     const n = S.nearest(f.ll), bits = [];
     if (n.piste && n.pd < 250) bits.push("piste " + n.piste.name);
@@ -93,7 +211,8 @@
     else bits.push("hors des pistes connues");
     return STN(f.st) + " · " + bits.join("");
   }
-  const ini = n => n.slice(0, 1).toUpperCase();
+  const ini = n => String(n || "?").slice(0, 1).toUpperCase();
+  const visibles = () => E.amis.filter(f => f.ll && B.pret(f));
 
   // ---------- styles
   const css = document.createElement("style");
@@ -141,6 +260,10 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
 #amisTop.on{display:flex}#amisTop button{border:0;background:var(--acc);color:#fff;border-radius:14px;padding:6px 11px;font:inherit;font-weight:800}
 @media (max-width:560px){#amisTop{top:calc(104px + env(safe-area-inset-top))}}
 #sosAmis h4{font-size:13px;color:var(--mut);margin:14px 2px 4px;font-weight:600}
+.amOk{display:block;font-size:12.5px;color:var(--soft);line-height:1.45;margin:10px 2px 0}.amOk input{width:18px;height:18px;vertical-align:-4px;margin:0 6px 0 0}.amOk a{color:var(--tx)}
+.amSm{margin:0 6px 6px 0;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:10px;padding:6px 10px;font:inherit;font-size:12.5px}
+#amisBtn .nb{min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-style:normal;display:flex;align-items:center;justify-content:center;padding:0 4px}
+#toast a.tb{color:var(--tx)}
 @media (prefers-reduced-motion:reduce){.ami.live::before{animation:none}}`;
   document.head.appendChild(css);
 
@@ -156,6 +279,16 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
   top.id = "amisTop"; document.body.appendChild(top);
   const sosBox = document.createElement("div"); sosBox.id = "sosAmis";
   const shareRow = document.querySelector("#sh .share"); if (shareRow) shareRow.after(sosBox);
+  const byId = id => E.amis.find(f => f.id == id);
+
+  // une action à la fois ; une erreur de la base s'affiche en clair
+  let occupe = false;
+  async function faire(fn, ok, ms) {
+    if (occupe) return; occupe = true;
+    try { await fn(); if (ok) S.toast(ok, ms || 3500); }
+    catch (e) { S.toast(esc(e.message || "Pas de réseau. Réessaie dans un instant."), 5000); }
+    occupe = false; draw(); sheet();
+  }
 
   btn.onclick = () => { sheet(); S2.classList.add("on"); };
   S2.onclick = e => {
@@ -165,69 +298,95 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
     if (a == "share") setShare(b.dataset.v);
     else if (a == "voir") { S2.classList.remove("on"); voir(byId(id)); }
     else if (a == "alpes") { S2.classList.remove("on"); alpes(true); }
-    else if (a == "ok") { const i = DEMO.recues.findIndex(x => x.id == id), f = DEMO.recues.splice(i, 1)[0]; f.t = Date.now(); f.ll = CENTRE[f.st].slice(); DEMO.amis.push(f); S.toast(`<b>${esc(f.nom)}</b> et toi vous voyez maintenant sur la carte.`, 3000); step(0); draw(); sheet(); }
-    else if (a == "non") { DEMO.recues = DEMO.recues.filter(x => x.id != id); sheet(); }
-    else if (a == "retirer") { const f = byId(id); if (confirm(`Retirer ${f.nom} de tes amis ? Vous ne vous verrez plus.`)) { DEMO.amis = DEMO.amis.filter(x => x.id != id); draw(); sheet(); } }
+    else if (a == "ok") { const f = E.recues.find(x => x.id == id); faire(() => B.accepter(id), `<b>${esc(f ? f.nom : "")}</b> et toi vous voyez maintenant sur la carte.`); }
+    else if (a == "non") faire(() => B.refuser(id));
+    else if (a == "retirer") { const f = byId(id); if (f && confirm(`Retirer ${f.nom} de tes amis ? Vous ne vous verrez plus.`)) faire(() => B.retirer(id)); }
     else if (a == "add") ajout();
-    else if (a == "annul") { DEMO.envoyees = DEMO.envoyees.filter(x => x.id != id); sheet(); }
+    else if (a == "annul") faire(() => B.annuler(id));
+    else if (a == "code") demanderCode();
+    else if (a == "valider") validerCode();
+    else if (a == "retour") { login.etape = "tel"; sheet(); }
+    else if (a == "deco") { if (confirm("Te déconnecter ? Ta position ne sera plus partagée.")) { until = 0; try { localStorage.removeItem("amis-until"); } catch (er) {} faire(() => B.deconnecter()); } }
+    else if (a == "suppr") { if (confirm("Supprimer ton compte ? Ton numéro, tes amis et ta position seront effacés pour de bon.")) { until = 0; try { localStorage.removeItem("amis-until"); } catch (er) {} faire(() => B.supprimer(), "Ton compte est supprimé."); } }
   };
-  S2.addEventListener("keydown", e => { if (e.key == "Enter" && e.target.id == "amTel") ajout(); });
+  S2.addEventListener("keydown", e => {
+    if (e.key != "Enter") return;
+    if (e.target.id == "amTel") ajout(); else if (e.target.id == "lgTel") demanderCode(); else if (e.target.id == "lgCode") validerCode();
+  });
   addEventListener("keydown", e => { if (e.key == "Escape") S2.classList.remove("on"); });
-  const byId = id => DEMO.amis.find(f => f.id == id);
 
-  // indicatifs proposés ; un numéro écrit avec « + » ou « 00 » passe tel quel (tous les pays)
-  const PAYS = [["33", "🇫🇷 +33"], ["34", "🇪🇸 +34"], ["44", "🇬🇧 +44"], ["39", "🇮🇹 +39"], ["41", "🇨🇭 +41"], ["32", "🇧🇪 +32"], ["49", "🇩🇪 +49"], ["31", "🇳🇱 +31"], ["1", "🇺🇸 +1"]];
-  let pays = "33";
-  // numéro international en chiffres (format E.164 sans « + »), ou null s'il n'est pas valable
-  function e164(brut, ind) {
-    let v = String(brut || "").replace(/[\s.\-()\/]/g, "");
-    if (/^\+/.test(v)) v = v.slice(1); else if (/^00/.test(v)) v = v.slice(2); else v = ind + v.replace(/^0/, "");
-    return /^[1-9]\d{7,14}$/.test(v) ? v : null;
-  }
-  const joli = d => { const p = PAYS.find(([c]) => d.startsWith(c) && c != "1") || (d[0] == "1" ? ["1"] : [d.slice(0, 2)]); return "+" + p[0] + " " + d.slice(p[0].length).replace(/(\d{2,3})(?=(\d{2,3})+$)/g, "$1 "); };
   function ajout() {
     pays = ($("#amPays") || {}).value || pays;
     const d = e164($("#amTel").value, pays);
     if (!d) { S.toast("Ce numéro n'a pas l'air valable. Choisis le pays, puis écris le numéro, par exemple 6 12 34 56 78.", 4000); return; }
-    const tel = joli(d);
-    if (DEMO.envoyees.some(x => x.d == d) || DEMO.amis.some(x => e164(x.tel, "33") == d)) { S.toast("Déjà invité.", 2000); return; }
-    DEMO.envoyees.push({ id: "i" + Date.now(), tel, d });
-    S.toast(`Invitation envoyée au <b>${esc(tel)}</b> par SMS. Vous vous verrez quand il ou elle aura accepté.`, 4000);
-    sheet();
+    if (E.envoyees.some(x => x.d == d) || E.amis.some(x => x.d == d)) { S.toast("Déjà invité.", 2000); return; }
+    const sms = `sms:+${d}?&body=${encodeURIComponent("Je t'ai ajouté sur 360 data pour qu'on se retrouve sur les pistes. Ouvre ce lien et connecte-toi avec ton numéro : https://360data.fr/station.html?amis=1")}`;
+    faire(() => B.inviter(d), `Invitation enregistrée pour le <b>${esc(joli(d))}</b>. Vous vous verrez quand il ou elle aura accepté.` +
+      (B.demo ? "" : `<a class="tb" href="${sms}" style="text-decoration:none;display:block;text-align:center">✉️ Le prévenir par SMS</a>`), B.demo ? 4000 : 10000);
+  }
+
+  // ---------- connexion par code SMS (vraie version)
+  const login = { etape: "tel", d: "", prenom: "" };
+  function demanderCode() {
+    const prenom = ($("#lgNom").value || "").trim(), d = e164($("#lgTel").value, ($("#lgPays") || {}).value || pays);
+    if (!prenom) { S.toast("Écris ton prénom : c'est ce que tes amis verront.", 3000); return; }
+    if (!d) { S.toast("Ce numéro n'a pas l'air valable.", 3000); return; }
+    if (!$("#lgOk").checked) { S.toast("Coche la case pour accepter.", 3000); return; }
+    login.prenom = prenom.slice(0, 30); login.d = d;
+    faire(async () => { await B.code(d); login.etape = "code"; }, `Code envoyé par SMS au <b>${esc(joli(d))}</b>.`);
+  }
+  function validerCode() {
+    const c = ($("#lgCode").value || "").replace(/\D/g, "");
+    if (c.length < 4) { S.toast("Écris le code reçu par SMS.", 3000); return; }
+    faire(async () => { await B.valider(login.d, c, login.prenom); login.etape = "tel"; }, "Bienvenue ! Invite tes amis avec leur numéro.");
+  }
+  function connexion() {
+    if (login.etape == "code") return `<p class="amNote" style="margin-top:4px">Code envoyé au <b>${esc(joli(login.d))}</b>.</p>
+<div class="amAdd"><input id="lgCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code reçu par SMS" aria-label="Code reçu par SMS"><button data-a="valider">Valider</button></div>
+<button class="amBig" data-a="retour">Changer de numéro</button>`;
+    return `<p class="amNote" style="margin-top:4px">Pour voir tes amis sur les pistes et qu'ils te voient, crée ton compte avec ton numéro de portable. Tu recevras un code par SMS.</p>
+<div class="amAdd" style="margin:10px 0"><input id="lgNom" type="text" autocomplete="given-name" maxlength="30" placeholder="Ton prénom" aria-label="Ton prénom" value="${esc(login.prenom)}"></div>
+<div class="amAdd">${paysSel("lgPays")}<input id="lgTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6 12 34 56 78" aria-label="Ton numéro de portable"></div>
+<label class="amOk"><input id="lgOk" type="checkbox"> J'accepte que 360 data garde mon numéro et mon prénom, et ma position seulement quand je choisis de la partager (effacée au bout de 24 h). Mes amis acceptés voient mon prénom, mon numéro et cette position. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></label>
+<button class="amBig" data-a="code" style="background:var(--acc);color:#fff;border:0">Recevoir le code par SMS</button>`;
   }
 
   function fc(list) { return '<span class="fc">' + list.slice(0, 4).map(f => `<i style="background:${f.col}${vieux(f) ? ";filter:grayscale(.85);opacity:.7" : ""}">${esc(ini(f.nom))}</i>`).join("") + "</span>"; }
   function btnUi() {
-    const live = DEMO.amis.filter(f => !vieux(f));
-    btn.innerHTML = fc(DEMO.amis) + `Amis${live.length ? " · " + live.length : ""}` + (sharing() ? '<i class="sh" title="Tu partages ta position"></i>' : "");
+    const live = E.amis.filter(f => !vieux(f));
+    btn.innerHTML = (E.amis.length ? fc(E.amis) : "👥 ") + `Amis${live.length ? " · " + live.length : ""}` + (sharing() ? '<i class="sh" title="Tu partages ta position"></i>' : "") + (E.recues.length ? `<i class="nb">${E.recues.length}</i>` : "");
   }
 
   // ---------- la fiche « Mes amis »
   function row(f) {
-    const ici = f.st == S.cur;
+    const ici = f.ll && f.st == S.cur;
     return `<div class="amR"><span class="av${vieux(f) ? " old" : ""}" style="background:${f.col}">${esc(ini(f.nom))}</span>
-<span class="tx"><b>${esc(f.nom)}</b><small>${esc(ici ? ou(f).replace(STN(f.st) + " · ", "") : ou(f))}</small><small>${vu(f.t)}</small></span>
-<button data-a="voir" data-id="${f.id}">${ici ? "Voir" : "Y aller"}</button><a class="c" href="tel:${telH(f.tel)}" aria-label="Appeler ${esc(f.nom)}">${PH}Appeler</a></div>`;
+<span class="tx"><b>${esc(f.nom)}</b><small>${esc(ici ? ou(f).replace(STN(f.st) + " · ", "") : ou(f))}</small><small>${f.t ? vu(f.t) : esc(f.tel)}</small></span>
+${f.ll ? `<button data-a="voir" data-id="${f.id}">${ici ? "Voir" : "Y aller"}</button>` : ""}<a class="c" href="${telH(f)}" aria-label="Appeler ${esc(f.nom)}">${PH}Appeler</a></div>`;
   }
   function sheet() {
-    const ici = DEMO.amis.filter(f => f.st == S.cur), ail = DEMO.amis.filter(f => f.st != S.cur);
+    let h = `<h2><span>Mes amis</span><button data-x aria-label="Fermer">×</button></h2>`;
+    if (B.demo) h += `<div class="amDemo"><b>Démo</b> : ces amis sont fictifs et bougent tout seuls. Rien n'est envoyé. Leurs numéros n'appellent personne.</div>`;
+    if (NON_BRANCHE) { $("#amisB").innerHTML = h + `<p class="amNote">La fonction Amis n'est pas encore branchée. Reviens bientôt !</p>`; btnUi(); return; }
+    if (!B.connecte()) { $("#amisB").innerHTML = h + connexion(); btnUi(); return; }
+    const ici = E.amis.filter(f => f.ll && f.st == S.cur), ail = E.amis.filter(f => !(f.ll && f.st == S.cur));
     const seg = [["0", "Non"], ["1", "1 h"], ["3", "3 h"], ["soir", "Ce soir"]];
-    let h = `<h2><span>Mes amis</span><button data-x aria-label="Fermer">×</button></h2>
-<div class="amDemo"><b>Démo</b> : ces amis sont fictifs et bougent tout seuls. Rien n'est envoyé. Leurs numéros n'appellent personne.</div>
-<div class="amShare"><p>${sharing() ? `<b>Tes amis te voient</b> jusqu'à ${hh(until)}` : "<b>Tes amis ne te voient pas</b>"}<small>Seuls tes amis acceptés voient ta position, et seulement pendant la durée choisie.</small></p>
+    h += `<div class="amShare"><p>${sharing() ? `<b>Tes amis te voient</b> jusqu'à ${hh(until)}` : "<b>Tes amis ne te voient pas</b>"}<small>Seuls tes amis acceptés voient ta position, et seulement pendant la durée choisie, quand 360 data est ouvert.</small></p>
 <div class="amSeg">${seg.map(([v, t]) => `<button data-a="share" data-v="${v}">${t}</button>`).join("")}</div></div>`;
+    if (E.recues.length) h += `<h3>Demandes reçues</h3>` + E.recues.map(f => `<div class="amR"><span class="av" style="background:${f.col}">${esc(ini(f.nom))}</span><span class="tx"><b>${esc(f.nom)}</b><small>${esc(f.tel)}</small></span><button class="ok" data-a="ok" data-id="${f.id}">Accepter</button><button data-a="non" data-id="${f.id}">Refuser</button></div>`).join("");
     if (ici.length) h += `<h3>À ${esc(STN(S.cur))}</h3>` + ici.map(row).join("");
-    if (ail.length) h += `<h3>Dans d'autres stations</h3>` + ail.map(row).join("");
-    h += `<button class="amBig" data-a="alpes">🗺️ Voir tous mes amis sur la carte des Alpes</button>`;
-    if (DEMO.recues.length) h += `<h3>Demandes reçues</h3>` + DEMO.recues.map(f => `<div class="amR"><span class="av" style="background:${f.col}">${esc(ini(f.nom))}</span><span class="tx"><b>${esc(f.nom)}</b><small>${esc(f.tel)} veut être ton ami</small></span><button class="ok" data-a="ok" data-id="${f.id}">Accepter</button><button data-a="non" data-id="${f.id}">Refuser</button></div>`).join("");
-    h += `<h3>Ajouter un ami</h3><div class="amAdd"><select id="amPays" aria-label="Pays du numéro">${PAYS.map(([c, t]) => `<option value="${c}"${c == pays ? " selected" : ""}>${t}</option>`).join("")}</select><input id="amTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6 12 34 56 78" aria-label="Numéro de portable de ton ami"><button data-a="add">Inviter</button></div>`;
-    h += DEMO.envoyees.map(x => `<div class="amR"><span class="av" style="background:#8a94a0">?</span><span class="tx"><b>${esc(x.tel)}</b><small>Invitation envoyée · en attente</small></span><button data-a="annul" data-id="${x.id}">Annuler</button></div>`).join("");
-    if (DEMO.amis.length) h += `<h3>Gérer</h3>` + DEMO.amis.map(f => `<button data-a="retirer" data-id="${f.id}" style="margin:0 6px 6px 0;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:10px;padding:6px 10px;font:inherit;font-size:12.5px">Retirer ${esc(f.nom)}</button>`).join("");
+    if (ail.length) h += `<h3>${ici.length ? "Ailleurs" : "Tes amis"}</h3>` + ail.map(row).join("");
+    if (!E.amis.length) h += `<p class="amNote">Pas encore d'amis : invite-les avec leur numéro ci-dessous.</p>`;
+    if (E.amis.some(f => f.ll)) h += `<button class="amBig" data-a="alpes">🗺️ Voir tous mes amis sur la carte des Alpes</button>`;
+    h += `<h3>Ajouter un ami</h3><div class="amAdd">${paysSel("amPays")}<input id="amTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6 12 34 56 78" aria-label="Numéro de portable de ton ami"><button data-a="add">Inviter</button></div>`;
+    h += E.envoyees.map(x => `<div class="amR"><span class="av" style="background:#8a94a0">?</span><span class="tx"><b>${esc(x.tel)}</b><small>Invitation envoyée · en attente</small></span><button data-a="annul" data-id="${x.id}">Annuler</button></div>`).join("");
+    if (E.amis.length) h += `<h3>Gérer</h3>` + E.amis.map(f => `<button class="amSm" data-a="retirer" data-id="${f.id}">Retirer ${esc(f.nom)}</button>`).join("");
+    if (!B.demo) { const m = B.moi(); h += `<h3>Mon compte</h3><p class="amNote" style="margin:0 2px 6px">${m ? `Connecté en tant que <b>${esc(m.prenom)}</b>.` : ""}</p><button class="amSm" data-a="deco">Me déconnecter</button><button class="amSm" data-a="suppr">Supprimer mon compte</button>`; }
     h += `<p class="amNote">Tous les pays : choisis l'indicatif, ou écris le numéro avec « + » (ex. +34 612 345 678). Ton ami doit accepter pour que vous vous voyiez. Si vous n'êtes pas amis, personne ne te voit. Les positions sont effacées au bout de 24 h. Le partage ne marche que quand 360 data est ouvert sur ton téléphone. 360 data n'est pas un service de secours : en urgence, utilise le bouton <b>Secours</b>.</p>`;
+    const tel = $("#amTel"), garde = tel && document.activeElement == tel ? tel.value : null;
     $("#amisB").innerHTML = h;
-    // bouton actif du choix de durée
-    const segB = [...document.querySelectorAll(".amSeg button")];
-    segB.forEach(b => b.classList.toggle("on", b.dataset.v == "0" ? !sharing() : b.dataset.v == shareK));
+    if (garde != null) { $("#amTel").value = garde; }
+    document.querySelectorAll(".amSeg button").forEach(b => b.classList.toggle("on", b.dataset.v == "0" ? !sharing() : b.dataset.v == shareK));
     btnUi();
   }
 
@@ -237,23 +396,22 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
   const mk = {};
   let alpesOn = false;
   function popup(f) {
-    return `<div class="amiPop"><b>${esc(f.nom)}</b><small>${esc(ou(f))} · ${vu(f.t)}</small><a class="amiCall" href="tel:${telH(f.tel)}">${PH}Appeler ${esc(f.nom)}</a></div>`;
+    return `<div class="amiPop"><b>${esc(f.nom)}</b><small>${esc(ou(f))} · ${vu(f.t)}</small><a class="amiCall" href="${telH(f)}">${PH}Appeler ${esc(f.nom)}</a></div>`;
   }
   function draw() {
     btnUi();
     const z = map.getZoom();
     if (alpesOn) { drawAlpes(); return; }
-    const ici = DEMO.amis.filter(f => f.st == S.cur && f.on == S.cur);
+    const ici = visibles().filter(f => f.st == S.cur);
     const groupe = z <= 13 && ici.length > 1;
     // amis un par un (de près) ou regroupés (de loin)
     Object.keys(mk).forEach(k => { if (groupe || !ici.some(f => f.id == k)) { lay.removeLayer(mk[k]); delete mk[k]; } });
     if (groupe) {
       if (!mk._g) {
         mk._g = L.marker(ici[0].ll, { pane: "amisPane", keyboard: false }).addTo(lay);
-        mk._g.on("click", () => map.flyToBounds(L.latLngBounds(DEMO.amis.filter(f => f.st == S.cur).map(f => f.ll)).pad(0.3), { maxZoom: 16, duration: .8 }));
+        mk._g.on("click", () => map.flyToBounds(L.latLngBounds(visibles().filter(f => f.st == S.cur).map(f => f.ll)).pad(0.3), { maxZoom: 16, duration: .8 }));
       }
-      const b = L.latLngBounds(ici.map(f => f.ll));
-      mk._g.setLatLng(b.getCenter());
+      mk._g.setLatLng(L.latLngBounds(ici.map(f => f.ll)).getCenter());
       mk._g.setIcon(L.divIcon({ className: "", iconSize: [0, 0], html: `<span class="amiG">${fc(ici)}${ici.length} amis ici</span>` }));
       return;
     }
@@ -263,7 +421,7 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
       const html = `<div class="${cls}" style="--c:${f.col}" data-vu="${esc(vu(f.t))}">${esc(ini(f.nom))}<span>${esc(f.nom)}</span></div>`;
       if (!mk[f.id]) {
         mk[f.id] = L.marker(f.ll, { pane: "amisPane", icon: L.divIcon({ className: "", iconSize: [0, 0], html }), bubblingMouseEvents: false }).addTo(lay);
-        mk[f.id].bindPopup(() => popup(f), { autoPan: false }); mk[f.id]._h = html;
+        mk[f.id].bindPopup(() => popup(byId(f.id) || f), { autoPan: false }); mk[f.id]._h = html;
       } else {
         mk[f.id].setLatLng(f.ll);
         if (mk[f.id]._h != html) { mk[f.id].setIcon(L.divIcon({ className: "", iconSize: [0, 0], html })); mk[f.id]._h = html; }
@@ -273,14 +431,16 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
   }
 
   // ---------- vue des Alpes : une pastille par station où sont tes amis
+  let centres = {};
   function drawAlpes() {
     lay.clearLayers(); Object.keys(mk).forEach(k => delete mk[k]);
-    const par = {};
-    DEMO.amis.forEach(f => (par[f.st] = par[f.st] || []).push(f));
-    Object.keys(par).forEach(id => {
-      const fs = par[id], c = L.latLngBounds(fs.map(f => f.ll)).getCenter();
-      const m = L.marker(c, { zIndexOffset: 1200, icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<span class="amiSt">${fc(fs)}<span>${esc(STN(id))}<small>${fs.length > 2 ? fs.length + " amis" : fs.map(f => esc(f.nom)).join(", ")}</small></span></span>` }), pane: "amisPane" }).addTo(lay);
-      m.on("click", () => sortir(id));
+    const par = {}; centres = {};
+    visibles().forEach(f => { const k = f.st || "_" + f.id; (par[k] = par[k] || []).push(f); });
+    Object.keys(par).forEach(k => {
+      const fs = par[k], c = L.latLngBounds(fs.map(f => f.ll)).getCenter(), st = fs[0].st;
+      if (st) centres[st] = c;
+      const m = L.marker(c, { pane: "amisPane", icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<span class="amiSt">${fc(fs)}<span>${esc(STN(st))}<small>${fs.length > 2 ? fs.length + " amis" : fs.map(f => esc(f.nom)).join(", ")}</small></span></span>` }) }).addTo(lay);
+      if (st) m.on("click", () => sortir(st)); else m.bindPopup(() => popup(fs[0]));
     });
     if (S.last) {
       const ll = [S.last.coords.latitude, S.last.coords.longitude];
@@ -289,14 +449,15 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
   }
   function alpes(fit) {
     if (!alpesOn) {
-      alpesOn = true; map.setMaxBounds(null); map.setMinZoom(7);
+      alpesOn = true; map.setMaxBounds(null); map.setMinZoom(6);
       top.innerHTML = `Tous tes amis <button type="button">Revenir à ${esc(STN(S.cur))}</button>`;
       top.querySelector("button").onclick = () => sortir(S.cur);
       top.classList.add("on");
     }
     drawAlpes();
     if (fit) {
-      const pts = DEMO.amis.map(f => f.ll); if (S.last) pts.push([S.last.coords.latitude, S.last.coords.longitude]);
+      const pts = visibles().map(f => f.ll); if (S.last) pts.push([S.last.coords.latitude, S.last.coords.longitude]);
+      if (!pts.length) pts.push(map.getCenter());
       map.flyToBounds(L.latLngBounds(pts), { maxZoom: 8, duration: 1, paddingTopLeft: [90, 170], paddingBottomRight: [90, 340] });
     }
   }
@@ -307,11 +468,12 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
   const pose = () => { map.setMinZoom(9); calme = false; };
   function sortir(id) {
     quitterAlpes();
-    S.loadStation(id, { then: () => { pose(); step(0); draw(); } });
+    S.loadStation(id, { then: () => { pose(); B.tick(0); draw(); } });
   }
   function voir(f) {
-    if (!f) return;
-    const go = () => { pose(); step(0); draw(); map.flyTo(f.ll, 16, { duration: .8 }); setTimeout(() => mk[f.id] && mk[f.id].openPopup(), 900); };
+    if (!f || !f.ll) return;
+    if (!f.st) { alpes(false); map.flyTo(f.ll, 12, { duration: .8 }); return; }
+    const go = () => { pose(); B.tick(0); draw(); map.flyTo(f.ll, 16, { duration: .8 }); setTimeout(() => mk[f.id] && mk[f.id].openPopup(), 900); };
     const depuisAlpes = alpesOn;
     if (alpesOn) quitterAlpes();
     if (f.st != S.cur || depuisAlpes) S.loadStation(f.st, { then: go }); else go();
@@ -323,28 +485,30 @@ a.amiCall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:
     if (!alpesOn && map.getZoom() <= 9) alpes(true);
     else if (alpesOn && map.getZoom() >= 13) {
       // en zoomant sur une station depuis la vue des Alpes, on y revient
-      const c = map.getCenter(), id = Object.keys(CENTRE).find(k => map.getBounds().contains(CENTRE[k]) && L.latLng(CENTRE[k]).distanceTo(c) < 15000);
+      const c = map.getCenter(), id = Object.keys(centres).find(k => map.getBounds().contains(centres[k]) && centres[k].distanceTo(c) < 15000);
       if (id) sortir(id);
     } else draw();
   });
 
   // ---------- Secours : appeler un ami en plus des secours
   function sosFill() {
-    const fs = DEMO.amis.slice().sort((a, b) => (b.st == S.cur) - (a.st == S.cur) || b.t - a.t);
-    sosBox.innerHTML = fs.length ? `<h4>Ou appeler un ami :</h4>` + fs.map(f => `<div class="amR"><span class="av${vieux(f) ? " old" : ""}" style="background:${f.col}">${esc(ini(f.nom))}</span><span class="tx"><b>${esc(f.nom)}</b><small>${vu(f.t)} · ${esc(ou(f))}</small></span><a class="c" href="tel:${telH(f.tel)}">${PH}Appeler</a></div>`).join("") : "";
+    const fs = E.amis.slice().sort((a, b) => (b.st == S.cur) - (a.st == S.cur) || b.t - a.t);
+    sosBox.innerHTML = fs.length ? `<h4>Ou appeler un ami :</h4>` + fs.map(f => `<div class="amR"><span class="av${vieux(f) ? " old" : ""}" style="background:${f.col}">${esc(ini(f.nom))}</span><span class="tx"><b>${esc(f.nom)}</b><small>${f.ll ? vu(f.t) + " · " + esc(ou(f)) : esc(f.tel)}</small></span><a class="c" href="${telH(f)}">${PH}Appeler</a></div>`).join("") : "";
   }
   $("#sos").addEventListener("click", sosFill);
 
-  // ---------- boucle : toutes les 2 s (la vraie version reçoit les positions de la base en direct)
+  // ---------- boucle : toutes les 2 s (vraie version : lecture des amis toutes les 15 s, envoi de ma position toutes les 30 s)
   let lastT = Date.now(), lastCur = null;
   setInterval(() => {
     if (document.hidden) return;
     const t = Date.now(), dt = Math.min(5, (t - lastT) / 1000); lastT = t;
-    if (S.cur != lastCur) { lastCur = S.cur; if (!alpesOn) lay.clearLayers(), Object.keys(mk).forEach(k => delete mk[k]); }
-    if (sharing() == false && shareK) { shareK = null; }
-    step(dt); draw();
+    if (S.cur != lastCur) { lastCur = S.cur; if (!alpesOn) { lay.clearLayers(); Object.keys(mk).forEach(k => delete mk[k]); } }
+    if (!sharing() && shareK) shareK = null;
+    B.tick(dt); draw();
     if (S2.classList.contains("on") && !S2.contains(document.activeElement)) sheet();
   }, 2000);
-  step(0); draw();
-  S.toast("<b>Démo Amis</b> : touche <b>Amis</b> à droite. Dézoome pour voir tes amis des autres stations.", 6000);
+  // retour sur l'appli : on relit et on renvoie la position tout de suite
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { B.partage && sharing() && B.partage(); B.tick(0); } });
+  B.tick(0); draw();
+  if (B.demo) S.toast("<b>Démo Amis</b> : touche <b>Amis</b> à droite. Dézoome pour voir tes amis des autres stations.", 6000);
 })();
