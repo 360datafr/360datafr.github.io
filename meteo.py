@@ -240,7 +240,10 @@ for f in sorted(os.listdir("data/stations")) if os.path.isdir("data/stations") e
         if m[0] not in bra_cache:
             for essai in range(3):
                 try:
-                    bra_cache[m[0]] = parse_bra(get(f"{BASE}/DPBRA/v1/massif/BRA?id-massif={m[0]}&format=xml")); break
+                    raw = get(f"{BASE}/DPBRA/v1/massif/BRA?id-massif={m[0]}&format=xml")
+                    bra_cache[m[0]] = dict(parse_bra(raw), code=str(m[0]))
+                    os.makedirs("data/bra", exist_ok=True)   # bulletin complet du massif, affiché par bulletin.html#<code>
+                    open(f"data/bra/{m[0]}.xml", "wb").write(raw); break
                 except Exception as e:
                     bra_cache[m[0]] = {"erreur": str(e)[:80]}; time.sleep(4 * (essai + 1))
         o["bera"] = bra_cache[m[0]]
