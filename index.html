@@ -76,7 +76,7 @@
 .gauge i{height:6px;border-radius:3px;background:var(--line)}
 .ch .dot{width:10px;height:10px;border-radius:50%}
 /* risque avalanche : un peu plus grand que les autres pastilles */
-.ch.av{font-size:15.5px!important;padding:7px 13px!important;gap:8px!important;border-width:1.5px}.ch.av b{font-size:17px}.ch.av .gauge{grid-template-columns:repeat(5,12px)!important;gap:3px}.ch.av .gauge i{height:8px;border-radius:4px}
+a.ch.av{text-decoration:none;color:var(--soft)}a.ch.av:hover{border-color:var(--hover)}.ch.av .go{color:var(--acc);font-weight:800}.ch.av{font-size:15.5px!important;padding:7px 13px!important;gap:8px!important;border-width:1.5px}.ch.av b{font-size:17px}.ch.av .gauge{grid-template-columns:repeat(5,12px)!important;gap:3px}.ch.av .gauge i{height:8px;border-radius:4px}
 .now .skel{color:var(--mut);font-size:14px}
 .fc{margin-top:16px}
 .fch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;margin:0 2px 8px}.fch b,.fch small{white-space:nowrap}
@@ -119,6 +119,8 @@
 .fd .fp i{font-style:normal;font-size:11px;line-height:1}
 .fd .fp b{font-weight:700;color:var(--ink);min-width:21px;text-align:right}
 .fd .fp .past{opacity:.4}
+.ff{display:block;margin-top:10px;padding:10px 13px;border:1px dashed var(--line);border-radius:12px;text-decoration:none;color:var(--soft);font-size:13.5px;line-height:1.4}
+.ff b{color:var(--ink)}.ff small{display:block;margin-top:3px;font-size:11.5px;color:var(--mut)}.ff:hover{border-color:var(--hover)}
 .fine{font-size:12.5px;color:var(--mut);margin:10px 2px 0}
 .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
 .acts a{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:16px;padding:14px 18px;min-height:72px}
@@ -165,6 +167,7 @@
   <div class="now" id="now" aria-live="polite"></div>
   <a class="sosb" id="aSos" href="station.html#sfl-secours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span><b data-i="sosH">SECOURS</b><small data-i="sosS">Appeler les secours des pistes et donner ta position GPS</small></span><span class="arr" aria-hidden="true">→</span></a>
    <div class="fc" id="fc" hidden></div>
+   <a class="ff" id="ff" href="chiffres.html" hidden></a>
   <p class="fine" id="src" data-i="src">Météo et risque d'avalanche : Météo-France. Urgence vitale : 112.</p>
  </section>
 
@@ -249,11 +252,13 @@ L$.addEventListener("click",e=>{const b=e.target.closest(".sto");if(!b)return;if
 document.getElementById("stTog").onclick=()=>{if(L$.hidden){q$.focus()}else{q$.value=nameOf(sel);closeL()}};
 document.addEventListener("click",e=>{if(!P$.contains(e.target)&&!L$.hidden){q$.value=nameOf(sel);closeL()}});
 q$.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==q$&&!L$.hidden&&!nearMsg.startsWith(TR("Recherche","Finding"))){q$.value=nameOf(sel);closeL()}},150));
+// bulletin d'avalanche Météo-France de la région de la station
+const BRAU=d=>/^(04|05|06)$/.test(d||"")?"https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche":/^(73|74|38|26)$/.test(d||"")?"https://meteofrance.com/meteo-montagne/alpes-du-nord/risques-avalanche":"https://meteofrance.com/meteo-montagne";
 const draw=()=>{const nm=S.find(x=>x[0]==sel)[1];const gm=document.getElementById("goMap");gm.href="station.html#"+sel;gm.setAttribute("aria-label",TR("Voir la carte de ","See the map of ")+nm);document.getElementById("aSos").href="station.html#"+sel+"-secours";
  const box=document.getElementById("now");if(!MJ){box.innerHTML='<div class="skel">'+TR("Météo en cours de chargement…","Loading weather…")+'</div>';return}
  const s=MJ.stations&&MJ.stations[sel]||{},pv=sel=="sfl"&&MJ.prevision?MJ.prevision:s.prevision,br=sel=="sfl"&&MJ.bera?MJ.bera:s.bera,vg=sel=="sfl"&&MJ.vigilance?MJ.vigilance:s.vigilance,c=pv&&pv.current,lv=br?+(br.risquemaxi||br.risque1||0):0,v=vg&&vg.jours&&vg.jours[0];
  let h=c?`<span class="ch"><span class="ic" aria-hidden="true">${WI(c.weather_code)}</span><b>${Math.round(c.temperature_2m)}°</b>${WT(c.weather_code)}</span>`:"";
- h+=lv?`<span class="ch av" title="${TR("Bulletin Météo-France","Météo-France bulletin")}${br.massif?TR(" · massif "," · ")+E(br.massif):""}">Avalanche <b>${lv}/5 ${NM[lv]}</b><span class="gauge" aria-hidden="true">${[1,2,3,4,5].map(k=>`<i style="${k<=lv?"background:"+RC[lv-1]:""}"></i>`).join("")}</span></span>`:`<span class="ch">${TR("Avalanche : pas de bulletin pour ce massif","Avalanche: no bulletin for this area")}</span>`;
+ h+=lv?`<a class="ch av" href="${BRAU(vg&&vg.departement)}" target="_blank" rel="noopener" title="${TR("Bulletin Météo-France","Météo-France bulletin")}${br.massif?TR(" · massif "," · ")+E(br.massif):""}">Avalanche <b>${lv}/5 ${NM[lv]}</b><span class="gauge" aria-hidden="true">${[1,2,3,4,5].map(k=>`<i style="${k<=lv?"background:"+RC[lv-1]:""}"></i>`).join("")}</span><span class="go" aria-hidden="true">↗</span></a>`:`<span class="ch">${TR("Avalanche : pas de bulletin pour ce massif","Avalanche: no bulletin for this area")}</span>`;
  if(v&&VC[v.couleur])h+=`<span class="ch"><i class="dot" style="background:${VC[v.couleur]}"></i>${TR("Vigilance","Weather warning")} <b>${E(EN?VN[v.couleur]||v.couleur:v.couleur)}</b></span>`;
  box.innerHTML=h;
  const fc=document.getElementById("fc"),dl=pv&&pv.daily;
@@ -294,6 +299,22 @@ draw();fetch("data/meteo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).t
   document.querySelectorAll("[data-i]").forEach(e=>{const v=D[e.dataset.i];if(v!=null)e.innerHTML=v});
   [["#stQ","placeholder","Type your resort"],["#stTog","aria-label","See all resorts"],["#stList","aria-label","Resorts"],["#instX","aria-label","Hide"],[".tt","aria-label","Switch between light and dark theme"],[".tt","title","Light / dark theme"]].forEach(([s,a,v])=>document.querySelectorAll(s).forEach(e=>e.setAttribute(a,v)));
   document.title="360 data · slopes, weather and safety for your ski resort"}}
+</script>
+<script>
+// « Le savais-tu ? » : un chiffre par jour, tiré des avalanches passées du site (mêmes calculs que la page Chiffres)
+{const EN=document.documentElement.lang=="en",F=EN?[
+ ["44%","of the avalanches on this site whose danger level is known released at level 3 “Considerable” (88 out of 198). A level that sounds average."],
+ ["70%","of the avalanches on this site released on slopes steeper than 30° (239 out of 341)."],
+ ["38%","of the avalanches on this site whose danger level is known released at level 2 “Moderate” or lower: danger is never zero (75 out of 198)."],
+ ["Almost 1 in 3","avalanches on this site was triggered by a person (100 out of 341)."],
+ ["47%","of the avalanches on this site released on north-facing slopes (N, NE, NW: 159 out of 341)."]]:[
+ ["44 %","des avalanches du site dont on connaît le risque sont parties en risque 3 « Marqué » (88 sur 198). Un niveau qui paraît moyen."],
+ ["70 %","des avalanches du site sont parties sur des pentes de plus de 30° (239 sur 341)."],
+ ["38 %","des avalanches du site dont on connaît le risque sont parties en risque 2 « Limité » ou moins : le risque n'est jamais nul (75 sur 198)."],
+ ["Près d'1 sur 3","des avalanches du site a été déclenchée par une personne (100 sur 341)."],
+ ["47 %","des avalanches du site sont parties sur des versants nord (N, NE, NO : 159 sur 341)."]];
+ const d=Math.floor(Date.now()/864e5),f=F[d%F.length],el=document.getElementById("ff");
+ el.innerHTML=`${EN?"Did you know?":"Le savais-tu ?"} <b>${f[0]}</b> ${f[1]}<small>${EN?"Past avalanches reported on data-avalanche.org · See the figures →":"Avalanches passées déclarées sur data-avalanche.org · Voir les chiffres →"}</small>`;el.hidden=false}
 </script>
 <script data-goatcounter="https://360data.goatcounter.com/count" async src="vendor/goatcounter.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>

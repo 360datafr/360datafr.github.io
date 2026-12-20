@@ -768,7 +768,7 @@ a.call .tag{margin-left:auto;font-size:11px;font-weight:700;background:#ffffff2e
 #wx.on{display:flex}
 @media (max-width:820px){body.wxon #locate,body.wxon #legBtn{bottom:calc(200px + env(safe-area-inset-bottom))}body.wxon #legend{bottom:calc(248px + env(safe-area-inset-bottom))}body.wxon .leaflet-bottom.leaflet-right{bottom:calc(168px + env(safe-area-inset-bottom))}}
 #wx .ic{font-size:22px;line-height:1}
-#wx .rk{margin-left:auto;font-weight:800;font-size:13px;border-radius:9px;padding:3px 8px;color:#111;white-space:nowrap}#wx .rk.av{font-size:14.5px;padding:4px 9px;border-radius:10px}
+#wx .rk{margin-left:auto;font-weight:800;font-size:13px;border-radius:9px;padding:3px 8px;color:#111;white-space:nowrap}.brab{display:block;margin-top:10px;text-align:center;font-weight:800;font-size:14.5px;text-decoration:none;color:#fff;background:#e8561c;border-radius:12px;padding:11px 12px}#wx .rk.av{font-size:14.5px;padding:4px 9px;border-radius:10px}
 #wxs{position:fixed;inset:0;z-index:2000;display:none;background:#000a;align-items:flex-end;justify-content:center}
 #wxs.on{display:flex}
 #wxb{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
@@ -1166,7 +1166,7 @@ function wxSheet(){let h="";const s=SBY[cur];
   if(BR.risque2&&BR.altitude)h+=`<div style="margin-top:6px">${esc(BR.risque1)}/5 sous ${esc(BR.altitude)} m, ${esc(BR.risque2)}/5 au-dessus</div>`;
   if(BR.pentes&&BR.pentes.length)h+=`<div style="margin-top:4px">Pentes les plus touchées : <b>${esc(BR.pentes.map(x=>({SW:"SO",W:"O",NW:"NO"}[x]||x)).join(" "))}</b></div>`;
   if(BR.resume)h+=`<p style="margin:8px 0 0">${esc(BR.resume)}</p>`;
-  h+=`<div class="note2">Bulletin du ${esc((BR.date||"").replace("T"," ").slice(0,16))}. Le chiffre ne suffit pas : lis le bulletin complet.</div></div>`}
+  h+=`<div class="note2">Bulletin du ${esc((BR.date||"").replace("T"," ").slice(0,16))}. Le chiffre ne suffit pas : lis le bulletin complet.</div><a class="brab" href="${/^(04|05|06)$/.test(s.dep)?"https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche":/^(73|74|38|26)$/.test(s.dep)?"https://meteofrance.com/meteo-montagne/alpes-du-nord/risques-avalanche":"https://meteofrance.com/meteo-montagne"}" target="_blank" rel="noopener">Bulletin complet${BR.massif?" · massif "+esc(BR.massif):""} (Météo-France) ↗</a></div>`}
  else if(s.dep=="88")h+=`<div class="bera"><b>Pas de bulletin d'avalanche Météo-France ici.</b><div class="note2" style="margin-top:4px">Le bulletin (BERA) couvre les Alpes, les Pyrénées et la Corse. Renseigne-toi auprès du service des pistes avant de sortir du domaine.</div></div>`;
  else h+=`<div class="bera"><b>Bulletin d'avalanche momentanément indisponible.</b><div class="note2" style="margin-top:4px">Consulte-le directement sur le site de Météo-France (lien ci-dessous).</div></div>`;
  if(VG&&VG.jours){h+=`<div class="bera"><b>Vigilance Météo-France · ${esc(DEPN[s.dep]||s.dep)}</b>`+VG.jours.map(x=>`<div style="margin-top:6px;display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;flex:none;background:${VC[x.couleur]||"#34a853"}"></span><span>${x.echeance=="J"?"Aujourd'hui":"Demain"} : <b>${esc(x.couleur||"?")}</b>${x.phenomenes&&x.phenomenes.length?" · "+x.phenomenes.map(p=>esc(p.phenomene)+" ("+esc(p.couleur)+")").join(", "):""}</span></div>`).join("")+`</div>`}
