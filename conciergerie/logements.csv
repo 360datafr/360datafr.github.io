@@ -1,0 +1,29 @@
+﻿id;nom;secteur;type;gps;a_confirmer;code_entree;boite_a_cles;wifi_nom;wifi_code;parking;local_skis;poubelles;chauffage;arrivee_depart
+grand-pic;Le Grand Pic;Plan Mollaret 1650;Résidence;45.42048,6.36369;;;;;;;;;;
+grand-mas;Le Grand Mas;Plan Mollaret 1650;Résidence;45.42065,6.36311;;;;;;;;;;
+roc-rouge;Le Roc Rouge;Plan Mollaret 1650;Résidence;45.42062,6.3643;;;;;;;;;;
+sorbier;Le Sorbier;Plan Mollaret 1650;Résidence;45.42059,6.36495;;;;;;;;;;
+frene;Le Frêne;Plan Mollaret 1650;Résidence;45.42029,6.36536;;;;;;;;;;
+flachere;La Flachère;Plan Mollaret 1650;Résidence;45.42099,6.36276;;;;;;;;;;
+4-vallees;Les 4 Vallées;Plan Mollaret 1650;Résidence;45.42122,6.3636;;;;;;;;;;
+balcons-soleil-1;Balcons du Soleil 1;Pré Villiot et Pérelles;Résidence;45.42179,6.36152;;;;;;;;;;
+balcons-soleil-2;Balcons du Soleil 2;Pré Villiot et Pérelles;Résidence;45.42267,6.36181;;;;;;;;;;
+cret-villot;Le Crêt Villot;Pré Villiot et Pérelles;Résidence;45.42075,6.35927;;;;;;;;;;
+montjoie;Le Montjoie;Longchamp 1650, centre;Résidence;45.41849,6.36354;;;;;;;;;;
+alouette;L'Alouette;Longchamp 1650, centre;Résidence;45.41874,6.36472;;;;;;;;;;
+lauziere;La Lauzière;Longchamp 1650, centre;Résidence;45.41899,6.36536;;;;;;;;;;
+grenier;Le Grenier;Longchamp 1650, centre;Résidence;45.41776,6.36258;;;;;;;;;;
+madeleine-1;La Madeleine 1;Longchamp 1650, centre;Résidence;45.417,6.3625;oui;;;;;;;;;
+madeleine-2;La Madeleine 2;Longchamp 1650, centre;Résidence;45.4174,6.36252;;;;;;;;;;
+val-blanc-1;Val Blanc 1;Longchamp 1650, centre;Résidence;45.41675,6.3628;oui;;;;;;;;;
+val-blanc-2;Val Blanc 2;Longchamp 1650, centre;Résidence;45.41709,6.3629;;;;;;;;;;
+bellevue;Bellevue;Longchamp 1650, centre;Résidence;45.41714,6.36149;;;;;;;;;;
+grand-domaine;Le Grand Domaine;Les Raisins 1650;Résidence;45.41622,6.36326;;;;;;;;;;
+balcons-longchamp;Les Balcons de Longchamp;Les Raisins 1650;Résidence;45.41605,6.36321;;;;;;;;;;
+dame-blanche;La Dame Blanche;Les Raisins 1650;Résidence;45.41656,6.36372;;;;;;;;;;
+marquis;Le Marquis;Les Raisins 1650;Résidence;45.41553,6.3635;;;;;;;;;;
+roc-blanc;Le Roc Blanc;Les Longes 1600;Résidence;45.41554,6.36004;;;;;;;;;;
+arcos-1;Arcos 1;Les Longes 1600;Résidence;45.4154,6.359;oui;;;;;;;;;
+arcos-2;Arcos 2;Les Longes 1600;Résidence;45.41551,6.35936;;;;;;;;;;
+arcos-3;Arcos 3;Les Longes 1600;Résidence;45.41524,6.3588;;;;;;;;;;
+exemple-1;Exemple de livret rempli;Exemple fictif;Studio 4 personnes;45.4096,6.3478;;A-0000;0000, à gauche de la porte;Exemple-Flocon;motdepasse-exemple;Place n° 00, parking extérieur devant l'entrée;Rez-de-chaussée, casier n° 00, même code que l'entrée;Conteneurs au bord de la route, tri à côté;Thermostat dans le séjour. Laisser sur 19 °C, baisser à 16 °C au départ;Arrivée dès 17 h, départ avant 10 h
