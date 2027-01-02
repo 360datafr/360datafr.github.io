@@ -1,0 +1,25 @@
+Copyright © 2026 360 data (https://360data.fr). Tous droits réservés.
+
+Le nom et le logo 360 data, les textes, graphismes, mises en page, cartes,
+visualisations, le code du site et ses robots de mise à jour sont protégés par
+le Code de la propriété intellectuelle.
+
+Ce code n'est PAS sous licence libre, même là où il est lisible :
+aucune copie, modification, redistribution, publication ou réutilisation,
+totale ou partielle, n'est autorisée sans l'accord écrit de l'éditeur.
+
+All rights reserved. Even where this code can be read, no licence is granted to copy, modify, redistribute, publish or reuse any
+part of it without prior written permission.
+
+Composants et données de tiers, chacun sous sa propre licence :
+- vendor/leaflet.js : Leaflet 1.9.4, licence BSD-2-Clause,
+  © 2010-2023 Vladimir Agafonkin, © 2010-2011 CloudMade
+- vendor/three.min.js, vendor/OrbitControls.js : three.js, licence MIT,
+  © 2010-2021 three.js authors
+- vendor/goatcounter.js : script de comptage GoatCounter (count.js),
+  licence ISC, © Martin Tournoij, https://www.goatcounter.com
+- fonts/overpass-* : police Overpass, SIL Open Font License 1.1 (fonts/OFL.txt)
+- data/stations/*.json : dérivé d'OpenStreetMap, © contributeurs OpenStreetMap,
+  licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/)
+- Données Météo-France, IGN (Licence Ouverte Etalab 2.0), data-avalanche.org,
+  NASA SRTM : détail sur https://360data.fr/sources.html
